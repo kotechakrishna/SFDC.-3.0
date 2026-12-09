@@ -1,0 +1,187 @@
+.cap {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #514f4d;
+    letter-spacing: 0.3px;
+    margin: 0 0 10px;
+}
+/* header: info tiles across the full width */
+.info {
+    display: grid;
+    grid-template-columns: 2fr 1.4fr 0.8fr 0.7fr 2fr;
+    gap: 10px;
+    margin-top: 12px;
+    text-align: left;
+}
+.tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid #d8dde6;
+    border-left: 4px solid #0176d3;
+    border-radius: 0.375rem;
+    background: #f3f6fc;
+}
+.tile.wide {
+    border-left-color: #032d60;
+}
+.tl {
+    font-size: 10px;
+    font-weight: 700;
+    color: #54698d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.tv {
+    font-size: 14px;
+    font-weight: 700;
+    color: #032d60;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.tv small {
+    font-size: 11px;
+    font-weight: 400;
+    color: #54698d;
+}
+@media (max-width: 900px) {
+    .info {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* sync status pill (in the SAP Status tile) */
+.sync {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.sync.ok {
+    background: #ebf7ee;
+    color: #2e844a;
+    border: 1px solid #91db8b;
+}
+.sync.none {
+    background: #f3f3f3;
+    color: #514f4d;
+    border: 1px solid #dddbda;
+}
+
+.dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+    background: currentColor;
+}
+
+.ptbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.ptbl th,
+.ptbl td {
+    border: 1px solid #e5e5e5;
+    padding: 6px 10px;
+}
+.ptbl th {
+    background: #032d60;
+    color: #ffffff;
+    font-size: 12px;
+    text-align: center;
+}
+.ptbl th.left {
+    text-align: left;
+}
+.ptbl th.subcol {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.92;
+}
+/* Min/Max guardrail: Your Price outside the band */
+.inp.oob {
+    border: 1px solid #c23934 !important;
+    background: #fef1f0 !important;
+    color: #c23934;
+    font-weight: 700;
+}
+.oob-banner {
+    margin: 0 0 8px;
+    padding: 7px 11px;
+    font-size: 12px;
+    color: #8a1f1b;
+    background: #fef1f0;
+    border: 1px solid #f3c6c3;
+    border-radius: 6px;
+}
+.ta-r { text-align: right; }
+.ta-c { text-align: center; }
+.total td {
+    background: #eef4ff;
+    font-weight: 700;
+    color: #032d60;
+}
+.inp {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #c9c9c9;
+    border-radius: 0.25rem;
+    text-align: left;
+}
+.locked {
+    background: #f3f3f3;
+    border-color: #e5e5e5;
+    color: #3e3e3c;
+}
+.pending {
+    border-style: dashed;
+    border-color: #fe9339;
+    background: #fffaf3;
+}
+.capnote {
+    font-weight: 400;
+    text-transform: none;
+    color: #706e6b;
+}
+.ptbl th:first-child {
+    background: #021d3f;
+}
+.ptbl td {
+    padding: 8px 12px;
+}
+.total td.grand {
+    color: #0176d3;
+    font-size: 15px;
+}
+
+/* ===== Light Salesforce theme (05-Oct-2026): standard SLDS greys, no dark or bright fills ===== */
+.ptbl th,
+.ptbl th:first-child { background: #f3f3f3; color: #181818; border-color: #e5e5e5; }
+.tile, .tile.wide { border-left: 1px solid #e5e5e5; background: #fafaf9; }
+.tv { color: #181818; }
+.total td { background: #f3f9ff; color: #181818; }
+.total td.grand { color: #181818; }
+
+/* ===== Soft tint (05-Oct-2026 b): light SLDS blue on headers / totals - not white, no navy or bright fills ===== */
+.ptbl th,
+.ptbl th:first-child { background: #e3edfb; color: #032d60; border-color: #c9dcf5; }
+.tile, .tile.wide { background: #eef4ff; border: 1px solid #c9dcf5; border-left: 3px solid #0176d3; }
+.tv { color: #032d60; }
+.total td { background: #e6f0fb; color: #032d60; }
+.total td.grand { color: #2e844a; }
+
+/* ===== One header blue everywhere (06-Oct-2026 d) ===== */
+.ptbl th,
+.ptbl th:first-child { background: #dce8f8; border-color: #b8cfee; }

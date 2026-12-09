@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shipping_Instructions__c</fullName>
+    <description>SAP customer text: Shipping Instructions (defaulted from Sales Area)</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Shipping instructions for this order</inlineHelpText>
+    <label>Shipping Instructions</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

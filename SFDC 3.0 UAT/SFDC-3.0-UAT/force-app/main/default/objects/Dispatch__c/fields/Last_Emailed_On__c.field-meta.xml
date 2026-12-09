@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Emailed_On__c</fullName>
+    <description>When this invoice was last emailed from the Invoice Email To Customer button. Set by InvoiceEmailService.</description>
+    <inlineHelpText>Date and time this invoice was last emailed (Send Invoice button).</inlineHelpText>
+    <label>Last Emailed On</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

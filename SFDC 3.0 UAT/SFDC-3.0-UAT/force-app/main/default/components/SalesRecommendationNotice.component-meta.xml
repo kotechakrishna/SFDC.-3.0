@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexComponent xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>HTML body of the Sales Recommendation email to Finance (estimated annual sales value, recommended credit limit, payment terms, approval comments, account details and attached documents).</description>
+    <label>Sales Recommendation Notice</label>
+</ApexComponent>

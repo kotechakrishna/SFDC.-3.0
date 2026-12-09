@@ -1,0 +1,813 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description>Applies the changed Account Line of Business and Storage Terms to the current Opportunity (see OppSync* formulas) and collects it for one bulk update.</description>
+        <name>ASSIGN_Opp_Term_Values</name>
+        <label>ASSIGN Opp Term Values</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>LOOP_Opps_For_Term_Sync.LoB__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OppSyncLoB</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LOOP_Opps_For_Term_Sync.Storage_Terms_SAP__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OppSyncStorageTerms</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OppsToSyncTerms</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>LOOP_Opps_For_Term_Sync</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>LOOP_Opps_For_Term_Sync</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <name>Display_Error</name>
+        <label>Display Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>This element is used to check if the record is a Branch Account and any of its address fields (Address_Line_1__c, City__c, Country__c, Zip_Postal_Code__c) were changed by the user, so related Contacts can be synced.</description>
+        <name>Check_If_Address_Fields_Changed</name>
+        <label>Check If Address Fields Changed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_If_Port_Fields_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Check_If_Address_Fields_Changed_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Record_Type_Name__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Branch</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>AddressFieldsChanged</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Country_Label_For_Contact_Sync</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks if Line of Business or Storage Terms changed, so open pre-award Opportunities of this Account can be refreshed.</description>
+        <name>Check_If_Opp_Term_Fields_Changed</name>
+        <label>Check If Opp Term Fields Changed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Submit_Account_For_Approval</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Check_If_Opp_Term_Fields_Changed_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OppTermFieldsChanged</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Open_Opps_For_Term_Sync</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks if Country__c or Transportation_Zone__c changed, so open Opportunities that take Ship to Country and Nearest Port from this account can be refreshed.</description>
+        <name>Check_If_Port_Fields_Changed</name>
+        <label>Check If Port Fields Changed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_If_Opp_Term_Fields_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Check_If_Port_Fields_Changed_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>PortFieldsChanged</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UPDATE_Opportunities_By_Ship_To_Party</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks if the Consolidated Line of Business of the current parent Account must be recalculated (Branch Account created, moved, Line of Business or record type changed).</description>
+        <name>CHECK_Recalculate_New_Parent_LOB</name>
+        <label>CHECK Recalculate New Parent LOB</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Recalculate_Old_Parent_LOB</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Recalculate_New_Parent_LOB_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>LOBRecalcNeeded</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ParentId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>RECALCULATE_New_Parent_LOB</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks if a Branch Account was moved away from its previous parent Account, so the previous parent&apos;s Consolidated Line of Business must be recalculated.</description>
+        <name>CHECK_Recalculate_Old_Parent_LOB</name>
+        <label>CHECK Recalculate Old Parent LOB</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Recalculate_Old_Parent_LOB_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OldParentLOBRecalcNeeded</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>RECALCULATE_Old_Parent_LOB</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Submit_Account_For_Approval</name>
+        <label>Submit Account For Approval</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Recalculate_New_Parent_LOB</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Status_Change_to_Submit_for_Approval</name>
+            <conditionLogic>1 OR( 2 AND 3 AND 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Approval_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Approval_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Submitted For Approval</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.AccountNumber</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Accout_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Under Approval</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CHECK_Recalculate_New_Parent_LOB</targetReference>
+            </connector>
+            <label>Status Change to Submit for Approval</label>
+        </rules>
+    </decisions>
+    <description>This is after save flow for account object. Also pushes Country and Transportation Zone changes to open Opportunities (Ship to Country / Nearest Port) that source them from this account, and Line of Business / Storage Terms changes to open pre-award Opportunities. Sales Org, Payment Terms and Inco Terms are no longer pushed from the Account (retired; Sales_Area_After_Save_Sync_Opportunities syncs them from the Sales Area).</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>This formula returns true when the record is being updated (not created) and at least one of the address fields (Address_Line_1__c, City__c, Country__c, Region_SAP__c, Zip_Postal_Code__c, Address_Line_2__c, Address_Line_3__c, House_Number__c, Transportation_Zone__c) has changed.</description>
+        <name>AddressFieldsChanged</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISNEW()) &amp;&amp; (
+    ISCHANGED({!$Record.Address_Line_1__c}) ||
+    ISCHANGED({!$Record.City__c}) ||
+    ISCHANGED({!$Record.Country__c}) ||
+    ISCHANGED({!$Record.Region_SAP__c}) ||
+    ISCHANGED({!$Record.Zip_Postal_Code__c}) ||
+    ISCHANGED({!$Record.Address_Line_2__c}) ||
+    ISCHANGED({!$Record.Address_Line_3__c}) ||
+    ISCHANGED({!$Record.House_Number__c}) ||
+    ISCHANGED({!$Record.Transportation_Zone__c})
+)</expression>
+    </formulas>
+    <formulas>
+        <description>True when the record is or was a Branch Account and it was created, or its parent, Line of Business or record type changed.</description>
+        <name>LOBRecalcNeeded</name>
+        <dataType>Boolean</dataType>
+        <expression>({!$Record.Record_Type_Name__c} = &quot;Branch&quot; || {!$Record__Prior.Record_Type_Name__c} = &quot;Branch&quot;) &amp;&amp; (
+    ISNEW() ||
+    ISCHANGED({!$Record.ParentId}) ||
+    ISCHANGED({!$Record.Line_of_Business__c}) ||
+    ISCHANGED({!$Record.Record_Type_Name__c})
+)</expression>
+    </formulas>
+    <formulas>
+        <description>True when a Branch Account was moved away from a previous parent Account.</description>
+        <name>OldParentLOBRecalcNeeded</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISNEW()) &amp;&amp; ISCHANGED({!$Record.ParentId}) &amp;&amp; NOT(ISBLANK({!$Record__Prior.ParentId})) &amp;&amp; {!$Record__Prior.Record_Type_Name__c} = &quot;Branch&quot;</expression>
+    </formulas>
+    <formulas>
+        <description>Transportation_Zone__c for the Opportunity Nearest Port, or blank when OppShipToCountry is blank or the zone is listed in the Inactive_Transportation_Zones label (it would fail the restricted picklist). Mirrors PortSourceZone in Opportunity_Before_Save.</description>
+        <name>OppNearestPort</name>
+        <dataType>String</dataType>
+        <expression>IF(OR(ISBLANK({!OppShipToCountry}), CONTAINS({!$Label.Inactive_Transportation_Zones}, &quot;|&quot; &amp; TEXT({!$Record.Transportation_Zone__c}) &amp; &quot;|&quot;)), &quot;&quot;, TEXT({!$Record.Transportation_Zone__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>Country__c for the Opportunity Ship to Country when it is an active KAM_Country value (2-letter ISO code), otherwise blank. Mirrors PortSourceCountry in Opportunity_Before_Save.</description>
+        <name>OppShipToCountry</name>
+        <dataType>String</dataType>
+        <expression>IF(AND(LEN(TEXT({!$Record.Country__c})) = 2, TEXT({!$Record.Country__c}) &lt;&gt; &quot;UK&quot;), TEXT({!$Record.Country__c}), &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Account Line of Business when it changed and the Opportunity has no products yet (opp-15: once products exist the LOB follows the product, OpportunityLobFromProduct), otherwise the current Opportunity LoB.</description>
+        <name>OppSyncLoB</name>
+        <dataType>String</dataType>
+        <expression>IF(AND(ISCHANGED({!$Record.Line_of_Business__c}), NOT({!LOOP_Opps_For_Term_Sync.HasOpportunityLineItem})), TEXT({!$Record.Line_of_Business__c}), TEXT({!LOOP_Opps_For_Term_Sync.LoB__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>New Account value only if the Opportunity value is blank or still equals the old Account value (not negotiated on the deal); otherwise keeps the Opportunity value.</description>
+        <name>OppSyncStorageTerms</name>
+        <dataType>String</dataType>
+        <expression>IF(AND(ISCHANGED({!$Record.Storage_Terms_SAP__c}), OR(ISBLANK(TEXT({!LOOP_Opps_For_Term_Sync.Storage_Terms_SAP__c})), TEXT({!LOOP_Opps_For_Term_Sync.Storage_Terms_SAP__c}) = TEXT({!$Record__Prior.Storage_Terms_SAP__c}))), TEXT({!$Record.Storage_Terms_SAP__c}), TEXT({!LOOP_Opps_For_Term_Sync.Storage_Terms_SAP__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>True on update when Line of Business or Storage Terms changed (the Account fields still pushed to open Opportunities). Sales Org, Payment Terms and Inco Terms are synced from the Sales Area by Sales_Area_After_Save_Sync_Opportunities.</description>
+        <name>OppTermFieldsChanged</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISNEW()) &amp;&amp; (ISCHANGED({!$Record.Line_of_Business__c}) || ISCHANGED({!$Record.Storage_Terms_SAP__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>True on update when Country__c or Transportation_Zone__c changed.</description>
+        <name>PortFieldsChanged</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISNEW()) &amp;&amp; (ISCHANGED({!$Record.Country__c}) || ISCHANGED({!$Record.Transportation_Zone__c}))</expression>
+    </formulas>
+    <interviewLabel>After Account Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>After Account Save</label>
+    <loops>
+        <name>LOOP_Opps_For_Term_Sync</name>
+        <label>LOOP Opps For Term Sync</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>GET_Open_Opps_For_Term_Sync</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>ASSIGN_Opp_Term_Values</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>UPDATE_Opps_Term_Values</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Resolves the Branch Account&apos;s Country__c code (e.g. IN) to its display label (e.g. India), needed to look up the matching Region_Meta_Data__mdt record by its Mapped_Country__c label field.</description>
+        <name>Get_Country_Label_For_Contact_Sync</name>
+        <label>Get Country Label For Contact Sync</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Region_Label_For_Contact_Sync</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Country__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Country_Meta_Data__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Open Opportunities of this Account not yet Business Awarded or later (same stage list as Opportunity_Before_Save); awarded deals keep their terms.</description>
+        <name>GET_Open_Opps_For_Term_Sync</name>
+        <label>GET Open Opps For Term Sync</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>LOOP_Opps_For_Term_Sync</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Business Awarded</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Drawing under approval</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Sampling</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Re-sampling</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Samples under approval</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Under Commercial Molds</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Commercial in Pipeline</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Commercialized</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>HasOpportunityLineItem</queriedFields>
+        <queriedFields>LoB__c</queriedFields>
+        <queriedFields>Storage_Terms_SAP__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Resolves the Branch Account&apos;s Region_SAP__c code (e.g. IN_05) to its region name (e.g. Goa) via Region_Meta_Data__mdt.DeveloperName. Region_SAP__c and Region_Meta_Data__mdt share the same CountryKey_RegionCode key sourced from Docs/SAP Region Details.xlsx.</description>
+        <name>Get_Region_Label_For_Contact_Sync</name>
+        <label>Get Region Label For Contact Sync</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>UPDATE_Related_Contacts_Address_Records</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Region_SAP__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Region_Meta_Data__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>This element resets the validation-rule bypass flag back to false immediately after the address sync, so a future manual edit by a non-owner is correctly blocked by Corporate_Address_Owner_Only instead of being incorrectly exempted by a stale flag value.</description>
+        <name>RESET_Contact_Address_Validation_Bypass</name>
+        <label>RESET Contact Address Validation Bypass</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_If_Port_Fields_Changed</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Bypass_Corporate_Address_Validation__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Contact</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Refreshes Ship to Country and Nearest Port on open Opportunities of this Account that have neither Ship to Party nor Parent Account (same source precedence as Opportunity_Before_Save).</description>
+        <name>UPDATE_Opportunities_By_Account</name>
+        <label>UPDATE Opportunities By Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_If_Opp_Term_Fields_Changed</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Account__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Ship_to_Party__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Nearest_Port__c</field>
+            <value>
+                <elementReference>OppNearestPort</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Ship_to_Country__c</field>
+            <value>
+                <elementReference>OppShipToCountry</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Refreshes Ship to Country and Nearest Port on open Opportunities whose Parent Account is this account and Ship to Party is blank.</description>
+        <name>UPDATE_Opportunities_By_Parent_Account</name>
+        <label>UPDATE Opportunities By Parent Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>UPDATE_Opportunities_By_Account</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Ship_to_Party__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Nearest_Port__c</field>
+            <value>
+                <elementReference>OppNearestPort</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Ship_to_Country__c</field>
+            <value>
+                <elementReference>OppShipToCountry</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Refreshes Ship to Country and Nearest Port on open Opportunities whose Ship to Party is this account.</description>
+        <name>UPDATE_Opportunities_By_Ship_To_Party</name>
+        <label>UPDATE Opportunities By Ship To Party</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>UPDATE_Opportunities_By_Parent_Account</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Ship_to_Party__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Nearest_Port__c</field>
+            <value>
+                <elementReference>OppNearestPort</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Ship_to_Country__c</field>
+            <value>
+                <elementReference>OppShipToCountry</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Saves the refreshed terms on the collected Opportunities in one DML. On failure (e.g. Account Line of Business value missing from the restricted Opportunity picklist) the sync is skipped so the Account save is not blocked.</description>
+        <name>UPDATE_Opps_Term_Values</name>
+        <label>UPDATE Opps Term Values</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Submit_Account_For_Approval</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Submit_Account_For_Approval</targetReference>
+        </faultConnector>
+        <inputReference>OppsToSyncTerms</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>This element updates the address fields (Street__c from Address_Line_1__c, City__c, Country__c, Region2__c, Zip_Postal_Code__c, Address_Line_2__c, Address_Line_3__c, House_Number__c) on all Contacts related to this Branch Account, so they stay in sync with the Branch Account&apos;s current address.</description>
+        <name>UPDATE_Related_Contacts_Address_Records</name>
+        <label>UPDATE Related Contacts Address Records</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>RESET_Contact_Address_Validation_Bypass</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Address_Line_2__c</field>
+            <value>
+                <elementReference>$Record.Address_Line_2__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Address_Line_3__c</field>
+            <value>
+                <elementReference>$Record.Address_Line_3__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Bypass_Corporate_Address_Validation__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>City__c</field>
+            <value>
+                <elementReference>$Record.City__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Corporate_Country_Value__c</field>
+            <value>
+                <elementReference>$Record.Country__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Corporate_Region_Value__c</field>
+            <value>
+                <elementReference>$Record.Region_SAP__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Country__c</field>
+            <value>
+                <elementReference>$Record.Country__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>House_Number__c</field>
+            <value>
+                <elementReference>$Record.House_Number__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Region2__c</field>
+            <value>
+                <elementReference>Get_Region_Label_For_Contact_Sync.MasterLabel</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Street__c</field>
+            <value>
+                <elementReference>$Record.Address_Line_1__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Zip_Postal_Code__c</field>
+            <value>
+                <elementReference>$Record.Zip_Postal_Code__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contact</object>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_If_Address_Fields_Changed</targetReference>
+        </connector>
+        <filterFormula>NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Account_Flows__c})</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <description>Recalculates the Consolidated Line of Business of the current parent Account.</description>
+        <name>RECALCULATE_New_Parent_LOB</name>
+        <label>RECALCULATE New Parent LOB</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>CHECK_Recalculate_Old_Parent_LOB</targetReference>
+        </connector>
+        <flowName>Recalculate_Consolidated_LOB</flowName>
+        <inputAssignments>
+            <name>parentAccountId</name>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <description>Recalculates the Consolidated Line of Business of the previous parent Account after the Branch Account was moved.</description>
+        <name>RECALCULATE_Old_Parent_LOB</name>
+        <label>RECALCULATE Old Parent LOB</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>Recalculate_Consolidated_LOB</flowName>
+        <inputAssignments>
+            <name>parentAccountId</name>
+            <value>
+                <elementReference>$Record__Prior.ParentId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>OppsToSyncTerms</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+</Flow>

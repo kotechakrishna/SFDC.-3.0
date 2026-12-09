@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Terms_Change_During_Acct_Approval</fullName>
+    <active>true</active>
+    <description>acc-58: locks the record while the account approval is pending (was terms-only); applies to everyone incl. System Administrator except the SAP integration profile and system automation</description>
+    <errorConditionFormula>AND(
+    Approval_Pending__c,
+    NOT(ISBLANK($Profile.Name)),
+    $Profile.Name &lt;&gt; &quot;Minimum Access - API Only Integrations&quot;
+)</errorConditionFormula>
+    <errorMessage>This account is under approval. Fields can&apos;t be changed until the approvers decide.</errorMessage>
+</ValidationRule>

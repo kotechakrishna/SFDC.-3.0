@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Lead Config</label>
+    <protected>false</protected>
+    <values>
+        <field>Columns_Config__c</field>
+        <value xsi:type="xsd:string">[{&quot;label&quot;:&quot;Lead Name&quot;,&quot;fieldName&quot;:&quot;Name&quot;,&quot;soqlPath&quot;:&quot;Name&quot;,&quot;type&quot;:&quot;text&quot;,&quot;sortable&quot;:true},{&quot;label&quot;:&quot;Lead Type&quot;,&quot;fieldName&quot;:&quot;LeadType&quot;,&quot;soqlPath&quot;:&quot;Lead_Type__c&quot;,&quot;type&quot;:&quot;text&quot;,&quot;sortable&quot;:true},{&quot;label&quot;:&quot;Lead Status&quot;,&quot;fieldName&quot;:&quot;LeadStatus&quot;,&quot;soqlPath&quot;:&quot;Lead_Status__c&quot;,&quot;type&quot;:&quot;text&quot;,&quot;sortable&quot;:true},{&quot;label&quot;:&quot;Line of Business&quot;,&quot;fieldName&quot;:&quot;LOB&quot;,&quot;soqlPath&quot;:&quot;LOB__c&quot;,&quot;type&quot;:&quot;text&quot;,&quot;sortable&quot;:true}]</value>
+    </values>
+    <values>
+        <field>Filter_Scope__c</field>
+        <value xsi:type="xsd:string">OwnedByCurrentUser</value>
+    </values>
+    <values>
+        <field>Icon_Name__c</field>
+        <value xsi:type="xsd:string">standard:lead</value>
+    </values>
+    <values>
+        <field>Is_Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Name_Field__c</field>
+        <value xsi:type="xsd:string">Name</value>
+    </values>
+    <values>
+        <field>Object_Api_Name__c</field>
+        <value xsi:type="xsd:string">Lead</value>
+    </values>
+    <values>
+        <field>Page_Title__c</field>
+        <value xsi:type="xsd:string">Lead Owner Reassignment</value>
+    </values>
+    <values>
+        <field>Relationship_Field__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

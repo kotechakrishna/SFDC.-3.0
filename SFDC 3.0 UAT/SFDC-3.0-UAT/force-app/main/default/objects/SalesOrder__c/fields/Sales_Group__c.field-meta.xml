@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Group__c</fullName>
+    <label>Sales Group</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>I02</fullName>
+                <default>false</default>
+                <label>I02</label>
+            </value>
+            <value>
+                <fullName>I03</fullName>
+                <default>false</default>
+                <label>I03</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

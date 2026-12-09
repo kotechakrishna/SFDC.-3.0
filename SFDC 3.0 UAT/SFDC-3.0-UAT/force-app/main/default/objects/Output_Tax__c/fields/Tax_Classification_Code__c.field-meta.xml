@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tax_Classification_Code__c</fullName>
+    <description>Output Tax: Tax Classification (Picklist). Dependent on Tax Condition Type Code.</description>
+    <inlineHelpText>SAP tax classification code. Values depend on the selected Tax Condition Type Code.</inlineHelpText>
+    <label>Tax Classification Code</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Tax_Condition_Type_Code__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>0 - Tax Exempt</fullName>
+                <default>false</default>
+                <label>0 - Tax Exempt</label>
+            </value>
+            <value>
+                <fullName>1 - Liable for Taxes</fullName>
+                <default>false</default>
+                <label>1 - Liable for Taxes</label>
+            </value>
+            <value>
+                <fullName>0 - Not Taxable</fullName>
+                <default>false</default>
+                <label>0 - Not Taxable</label>
+            </value>
+            <value>
+                <fullName>1 - Normal Taxes</fullName>
+                <default>false</default>
+                <label>1 - Normal Taxes</label>
+            </value>
+            <value>
+                <fullName>2 - Zona Franca - ICMS</fullName>
+                <default>false</default>
+                <label>2 - Zona Franca - ICMS</label>
+            </value>
+            <value>
+                <fullName>0</fullName>
+                <default>false</default>
+                <label>0</label>
+            </value>
+            <value>
+                <fullName>1</fullName>
+                <default>false</default>
+                <label>1</label>
+            </value>
+            <value>
+                <fullName>2</fullName>
+                <default>false</default>
+                <label>2</label>
+            </value>
+            <value>
+                <fullName>0 - Registered</fullName>
+                <default>false</default>
+                <label>0 - Registered</label>
+            </value>
+            <value>
+                <fullName>1 - Non Registered</fullName>
+                <default>false</default>
+                <label>1 - Non Registered</label>
+            </value>
+            <value>
+                <fullName>2 - 50% Tax</fullName>
+                <default>false</default>
+                <label>2 - 50% Tax</label>
+            </value>
+            <value>
+                <fullName>3 - Exports with Duty</fullName>
+                <default>false</default>
+                <label>3 - Exports with Duty</label>
+            </value>
+            <value>
+                <fullName>4 - Exports without Duty</fullName>
+                <default>false</default>
+                <label>4 - Exports without Duty</label>
+            </value>
+            <value>
+                <fullName>5 - SEZ Customer</fullName>
+                <default>false</default>
+                <label>5 - SEZ Customer</label>
+            </value>
+            <value>
+                <fullName>6 - Merchant Export</fullName>
+                <default>false</default>
+                <label>6 - Merchant Export</label>
+            </value>
+            <value>
+                <fullName>7 - EOU</fullName>
+                <default>false</default>
+                <label>7 - EOU</label>
+            </value>
+            <value>
+                <fullName>8 - SEZ W/H Duty</fullName>
+                <default>false</default>
+                <label>8 - SEZ W/H Duty</label>
+            </value>
+            <value>
+                <fullName>0 - TCS Applicable</fullName>
+                <default>false</default>
+                <label>0 - TCS Applicable</label>
+            </value>
+            <value>
+                <fullName>1 - PAN NotAvlbl-TCS 1%</fullName>
+                <default>false</default>
+                <label>1 - PAN NotAvlbl-TCS 1%</label>
+            </value>
+            <value>
+                <fullName>2 - Govt Customer</fullName>
+                <default>false</default>
+                <label>2 - Govt Customer</label>
+            </value>
+            <value>
+                <fullName>3 - NO TCS Applicable</fullName>
+                <default>false</default>
+                <label>3 - NO TCS Applicable</label>
+            </value>
+            <value>
+                <fullName>0 - TCS Not Applicable</fullName>
+                <default>false</default>
+                <label>0 - TCS Not Applicable</label>
+            </value>
+            <value>
+                <fullName>1 - TCS Applicable</fullName>
+                <default>false</default>
+                <label>1 - TCS Applicable</label>
+            </value>
+            <value>
+                <fullName>1 - Full Tax</fullName>
+                <default>false</default>
+                <label>1 - Full Tax</label>
+            </value>
+            <value>
+                <fullName>0 - Do Not Check License</fullName>
+                <default>false</default>
+                <label>0 - Do Not Check License</label>
+            </value>
+            <value>
+                <fullName>1 - Check License</fullName>
+                <default>false</default>
+                <label>1 - Check License</label>
+            </value>
+            <value>
+                <fullName>2 - EU Customer</fullName>
+                <default>false</default>
+                <label>2 - EU Customer</label>
+            </value>
+            <value>
+                <fullName>3 - Spain Customer</fullName>
+                <default>false</default>
+                <label>3 - Spain Customer</label>
+            </value>
+            <value>
+                <fullName>1 - Tax Exempt</fullName>
+                <default>false</default>
+                <label>1 - Tax Exempt</label>
+            </value>
+            <value>
+                <fullName>0 - Exempt</fullName>
+                <default>false</default>
+                <label>0 - Exempt</label>
+            </value>
+            <value>
+                <fullName>1 - Taxable</fullName>
+                <default>false</default>
+                <label>1 - Taxable</label>
+            </value>
+            <value>
+                <fullName>3</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>3</label>
+            </value>
+            <value>
+                <fullName>4</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>4</label>
+            </value>
+            <value>
+                <fullName>5</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>5</label>
+            </value>
+            <value>
+                <fullName>6</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>6</label>
+            </value>
+            <value>
+                <fullName>7</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>7</label>
+            </value>
+            <value>
+                <fullName>8</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>8</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>LCIT</controllingFieldValue>
+            <controllingFieldValue>LCFR</controllingFieldValue>
+            <valueName>0 - Do Not Check License</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LCIT</controllingFieldValue>
+            <controllingFieldValue>LCFR</controllingFieldValue>
+            <valueName>1 - Check License</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MW01</controllingFieldValue>
+            <controllingFieldValue>MWS1</controllingFieldValue>
+            <controllingFieldValue>MWSI</controllingFieldValue>
+            <controllingFieldValue>MWST</controllingFieldValue>
+            <controllingFieldValue>NLNA</controllingFieldValue>
+            <controllingFieldValue>NLXN</controllingFieldValue>
+            <controllingFieldValue>JRC1</controllingFieldValue>
+            <controllingFieldValue>VST</controllingFieldValue>
+            <controllingFieldValue>JRC2</controllingFieldValue>
+            <controllingFieldValue>WUST</controllingFieldValue>
+            <controllingFieldValue>JRC3</controllingFieldValue>
+            <controllingFieldValue>JTX1</controllingFieldValue>
+            <controllingFieldValue>JTX2</controllingFieldValue>
+            <controllingFieldValue>JTX3</controllingFieldValue>
+            <controllingFieldValue>ATX1</controllingFieldValue>
+            <controllingFieldValue>CTX1</controllingFieldValue>
+            <controllingFieldValue>CTX2</controllingFieldValue>
+            <controllingFieldValue>CTX3</controllingFieldValue>
+            <controllingFieldValue>CTXJ</controllingFieldValue>
+            <controllingFieldValue>JTX4</controllingFieldValue>
+            <valueName>0 - Tax Exempt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MW01</controllingFieldValue>
+            <controllingFieldValue>MW15</controllingFieldValue>
+            <controllingFieldValue>MWS1</controllingFieldValue>
+            <controllingFieldValue>MWSI</controllingFieldValue>
+            <controllingFieldValue>MWST</controllingFieldValue>
+            <controllingFieldValue>JRC1</controllingFieldValue>
+            <controllingFieldValue>VST</controllingFieldValue>
+            <controllingFieldValue>JRC2</controllingFieldValue>
+            <controllingFieldValue>WUST</controllingFieldValue>
+            <controllingFieldValue>JRC3</controllingFieldValue>
+            <controllingFieldValue>ATX1</controllingFieldValue>
+            <controllingFieldValue>CTX1</controllingFieldValue>
+            <controllingFieldValue>CTX2</controllingFieldValue>
+            <controllingFieldValue>CTX3</controllingFieldValue>
+            <controllingFieldValue>CTXJ</controllingFieldValue>
+            <valueName>1 - Liable for Taxes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MWS1</controllingFieldValue>
+            <controllingFieldValue>MWST</controllingFieldValue>
+            <valueName>2 - EU Customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MWS1</controllingFieldValue>
+            <controllingFieldValue>MWST</controllingFieldValue>
+            <valueName>3 - Spain Customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NLNA</controllingFieldValue>
+            <controllingFieldValue>NLXN</controllingFieldValue>
+            <valueName>1 - Tax Exempt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UTX1</controllingFieldValue>
+            <controllingFieldValue>UTX2</controllingFieldValue>
+            <controllingFieldValue>UTX3</controllingFieldValue>
+            <controllingFieldValue>UTXJ</controllingFieldValue>
+            <controllingFieldValue>ZNBT</controllingFieldValue>
+            <controllingFieldValue>ZVAT</controllingFieldValue>
+            <valueName>0 - Exempt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UTX2</controllingFieldValue>
+            <controllingFieldValue>UTX3</controllingFieldValue>
+            <controllingFieldValue>UTXJ</controllingFieldValue>
+            <controllingFieldValue>ZNBT</controllingFieldValue>
+            <controllingFieldValue>ZVAT</controllingFieldValue>
+            <valueName>1 - Taxable</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JOIG</controllingFieldValue>
+            <controllingFieldValue>JOSG</controllingFieldValue>
+            <controllingFieldValue>ZGST</controllingFieldValue>
+            <controllingFieldValue>JOCG</controllingFieldValue>
+            <valueName>0 - Registered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JOIG</controllingFieldValue>
+            <controllingFieldValue>JOSG</controllingFieldValue>
+            <controllingFieldValue>ZGST</controllingFieldValue>
+            <controllingFieldValue>JOCG</controllingFieldValue>
+            <valueName>1 - Non Registered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JOIG</controllingFieldValue>
+            <controllingFieldValue>JOSG</controllingFieldValue>
+            <controllingFieldValue>ZGST</controllingFieldValue>
+            <controllingFieldValue>JTX1</controllingFieldValue>
+            <controllingFieldValue>JTX2</controllingFieldValue>
+            <controllingFieldValue>JTX3</controllingFieldValue>
+            <controllingFieldValue>JOCG</controllingFieldValue>
+            <controllingFieldValue>JTX4</controllingFieldValue>
+            <valueName>2 - 50% Tax</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JOIG</controllingFieldValue>
+            <controllingFieldValue>JOSG</controllingFieldValue>
+            <controllingFieldValue>ZEX1</controllingFieldValue>
+            <controllingFieldValue>ZEX2</controllingFieldValue>
+            <controllingFieldValue>ZGST</controllingFieldValue>
+            <controllingFieldValue>JOCG</controllingFieldValue>
+            <valueName>3 - Exports with Duty</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JOIG</controllingFieldValue>
+            <controllingFieldValue>JOSG</controllingFieldValue>
+            <controllingFieldValue>ZEX1</controllingFieldValue>
+            <controllingFieldValue>ZEX2</controllingFieldValue>
+            <controllingFieldValue>ZGST</controllingFieldValue>
+            <controllingFieldValue>JOCG</controllingFieldValue>
+            <valueName>4 - Exports without Duty</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JOIG</controllingFieldValue>
+            <controllingFieldValue>JOSG</controllingFieldValue>
+            <controllingFieldValue>ZEX1</controllingFieldValue>
+            <controllingFieldValue>ZEX2</controllingFieldValue>
+            <controllingFieldValue>ZGST</controllingFieldValue>
+            <controllingFieldValue>JOCG</controllingFieldValue>
+            <valueName>5 - SEZ Customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JOIG</controllingFieldValue>
+            <controllingFieldValue>JOSG</controllingFieldValue>
+            <controllingFieldValue>ZEX1</controllingFieldValue>
+            <controllingFieldValue>ZEX2</controllingFieldValue>
+            <controllingFieldValue>ZGST</controllingFieldValue>
+            <controllingFieldValue>JOCG</controllingFieldValue>
+            <valueName>6 - Merchant Export</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JOIG</controllingFieldValue>
+            <controllingFieldValue>JOSG</controllingFieldValue>
+            <controllingFieldValue>ZEX1</controllingFieldValue>
+            <controllingFieldValue>ZEX2</controllingFieldValue>
+            <controllingFieldValue>ZGST</controllingFieldValue>
+            <controllingFieldValue>JOCG</controllingFieldValue>
+            <valueName>7 - EOU</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JOIG</controllingFieldValue>
+            <controllingFieldValue>JOSG</controllingFieldValue>
+            <controllingFieldValue>ZEX1</controllingFieldValue>
+            <controllingFieldValue>ZEX2</controllingFieldValue>
+            <controllingFieldValue>ZGST</controllingFieldValue>
+            <controllingFieldValue>JOCG</controllingFieldValue>
+            <valueName>8 - SEZ W/H Duty</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JTC1</controllingFieldValue>
+            <valueName>0 - TCS Applicable</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JTC1</controllingFieldValue>
+            <valueName>1 - PAN NotAvlbl-TCS 1%</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JTC1</controllingFieldValue>
+            <valueName>2 - Govt Customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JTC1</controllingFieldValue>
+            <valueName>3 - NO TCS Applicable</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JTC2</controllingFieldValue>
+            <valueName>0 - TCS Not Applicable</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JTC2</controllingFieldValue>
+            <valueName>1 - TCS Applicable</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JTX1</controllingFieldValue>
+            <controllingFieldValue>JTX2</controllingFieldValue>
+            <controllingFieldValue>JTX3</controllingFieldValue>
+            <controllingFieldValue>JTX4</controllingFieldValue>
+            <valueName>1 - Full Tax</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>IBRX</controllingFieldValue>
+            <valueName>0 - Not Taxable</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>IBRX</controllingFieldValue>
+            <valueName>1 - Normal Taxes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>IBRX</controllingFieldValue>
+            <valueName>2 - Zona Franca - ICMS</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JCST</controllingFieldValue>
+            <controllingFieldValue>JLST</controllingFieldValue>
+            <valueName>0</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JCST</controllingFieldValue>
+            <controllingFieldValue>JLST</controllingFieldValue>
+            <valueName>1</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>JCST</controllingFieldValue>
+            <controllingFieldValue>JLST</controllingFieldValue>
+            <valueName>2</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

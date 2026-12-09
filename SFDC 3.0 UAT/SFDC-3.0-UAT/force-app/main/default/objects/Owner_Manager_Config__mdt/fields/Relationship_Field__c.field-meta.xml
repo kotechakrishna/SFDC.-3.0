@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Relationship_Field__c</fullName>
+    <description>Optional API name of a lookup/relationship field on this object that points back to the parent record shown on the Lightning Record Page hosting the Generic Owner Manager (e.g. AccountInternal__c on Account, pointing Branch records back to their Entity Account; or ParentId, or any other custom lookup). When set, and the component receives a recordId from record-page context, GenericOwnerManagerController.getRecords() adds a WHERE clause equating this field to recordId, to restrict results to records related to the current record. Leave blank for objects that don&apos;t need record-context filtering (e.g. Lead, which is scoped via Filter_Scope__c instead).</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Relationship Field</label>
+    <length>100</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

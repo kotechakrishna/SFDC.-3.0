@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Columns_Config__c</fullName>
+    <description>JSON array of column definitions, each with label, fieldName (flat alias used by the datatable and returned row map), soqlPath (dot-notation field/relationship path used in the dynamic SOQL query), type (lightning-datatable column type), and sortable (boolean). This single list is also used to build the SELECT field list, so there is one source of truth for &quot;fields to query&quot; and &quot;datatable columns&quot;.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Columns Config (JSON)</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>10</visibleLines>
+</CustomField>

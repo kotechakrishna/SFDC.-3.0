@@ -1,0 +1,12 @@
+/*
+ * The quotation sheet is built at A4 width with fixed-layout tables. When the
+ * component runs inside the "Create Price Quotation" ScreenAction modal (which
+ * is narrower than the record page), let the sheet scroll within its own box
+ * instead of stretching the whole modal.
+ */
+.quotation-sheet {
+    overflow-x: auto;
+}
+
+/* note beside Save as PDF (07-Oct-2026) */
+.files-note { margin-right: 12px; font-size: 12px; color: #2e844a; }

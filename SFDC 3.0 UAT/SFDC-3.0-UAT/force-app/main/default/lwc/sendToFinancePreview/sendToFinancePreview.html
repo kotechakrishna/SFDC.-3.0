@@ -1,0 +1,210 @@
+<template>
+  <div class="slds-is-relative">
+    <template if:true={isLoading}>
+      <lightning-spinner alternative-text="Loading preview" size="medium"></lightning-spinner>
+      <div class="slds-p-vertical_xx-large"></div>
+    </template>
+    <template if:true={isSending}>
+      <lightning-spinner alternative-text="Sending…" size="medium"></lightning-spinner>
+    </template>
+
+    <div class="content slds-p-horizontal_small slds-p-top_small">
+      <template if:true={hasError}>
+        <div class="slds-scoped-notification slds-media slds-media_center slds-scoped-notification_light" role="alert">
+          <div class="slds-media__figure">
+            <lightning-icon icon-name="utility:error" size="x-small" variant="error" alternative-text="Error"></lightning-icon>
+          </div>
+          <div class="slds-media__body"><p>{errorMessage}</p></div>
+        </div>
+      </template>
+
+      <template if:true={isBlocked}>
+        <div class="slds-scoped-notification slds-media slds-media_center slds-scoped-notification_light" role="alert">
+          <div class="slds-media__figure">
+            <lightning-icon icon-name="utility:warning" size="x-small" variant="warning" alternative-text="Warning"></lightning-icon>
+          </div>
+          <div class="slds-media__body"><p>{blockedMessage}</p></div>
+        </div>
+      </template>
+
+      <template if:true={isReady}>
+        <!-- Email header block -->
+        <div class="slds-form slds-m-bottom_small" role="list">
+          <div class="slds-form-element slds-form-element_stacked slds-form-element_readonly" role="listitem">
+            <span class="slds-form-element__label">To</span>
+            <div class="slds-form-element__control"><div class="slds-form-element__static wrap-text">{toRecipients}</div></div>
+          </div>
+          <template if:true={ccRecipients}>
+            <div class="slds-form-element slds-form-element_stacked slds-form-element_readonly" role="listitem">
+              <span class="slds-form-element__label">Cc</span>
+              <div class="slds-form-element__control"><div class="slds-form-element__static wrap-text">{ccRecipients}</div></div>
+            </div>
+          </template>
+          <div class="slds-form-element slds-form-element_stacked slds-form-element_readonly" role="listitem">
+            <span class="slds-form-element__label">Subject</span>
+            <div class="slds-form-element__control"><div class="slds-form-element__static wrap-text">{subject}</div></div>
+          </div>
+          <div class="slds-form-element slds-form-element_stacked slds-form-element_readonly" role="listitem">
+            <span class="slds-form-element__label">Account</span>
+            <div class="slds-form-element__control"><div class="slds-form-element__static">{accountName}</div></div>
+          </div>
+        </div>
+
+        <!-- Status banner -->
+        <div class="slds-scoped-notification slds-media slds-scoped-notification_light slds-m-bottom_small" role="status">
+          <div class="slds-media__figure">
+            <template if:true={hasMissing}>
+              <lightning-icon icon-name="utility:warning" size="x-small" variant="warning" alternative-text="Warning"></lightning-icon>
+            </template>
+            <template if:false={hasMissing}>
+              <lightning-icon icon-name="utility:success" size="x-small" variant="success" alternative-text="Success"></lightning-icon>
+            </template>
+          </div>
+          <div class="slds-media__body">
+            <template if:true={hasMissing}>
+              <p class="slds-text-title_bold">{bannerTitle}</p>
+              <ul class="slds-list_dotted">
+                <template for:each={missingItems} for:item="item">
+                  <li key={item.key}>
+                    <lightning-button variant="base" label={item.label} data-key={item.key} onclick={handleGoTo}></lightning-button>
+                  </li>
+                </template>
+              </ul>
+            </template>
+            <template if:false={hasMissing}>
+              <p>All details are filled in. Review and click Send.</p>
+            </template>
+          </div>
+        </div>
+
+        <!-- Documents section -->
+        <div class={documentsSection.sectionClass}>
+          <h3 class="slds-section__title slds-theme_shade">
+            <button type="button" class="slds-button slds-section__title-action" aria-expanded={documentsSection.expanded} data-key={documentsSection.key} onclick={handleToggle}>
+              <lightning-icon icon-name="utility:switch" size="x-small" class="slds-section__title-action-icon slds-button__icon_left" alternative-text={documentsSection.toggleLabel}></lightning-icon>
+              <span class="slds-truncate" title="Documents">Documents</span>
+            </button>
+          </h3>
+          <div class="slds-section__content">
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table_stacked">
+              <thead>
+                <tr class="slds-line-height_reset">
+                  <th scope="col"><div class="slds-truncate" title="Document Type">Document Type</div></th>
+                  <th scope="col"><div class="slds-truncate" title="File(s)">File(s)</div></th>
+                  <th scope="col"><div class="slds-truncate" title="Size">Size</div></th>
+                  <th scope="col"><div class="slds-truncate" title="Status">Status</div></th>
+                  <th scope="col"><div class="slds-truncate" title="Action">Action</div></th>
+                </tr>
+              </thead>
+              <tbody>
+                <template for:each={documents} for:item="doc">
+                  <tr key={doc.key} data-item={doc.key}>
+                    <th scope="row" data-label="Document Type"><div class="slds-cell-wrap">{doc.docType}</div></th>
+                    <td data-label="File(s)">
+                      <template if:true={doc.hasFiles}>
+                        <template for:each={doc.files} for:item="file">
+                          <div key={file.key} class="slds-cell-wrap">
+                            <a href={file.href} data-id={file.contentDocumentId} onclick={handleOpenFile}>{file.name}</a>
+                          </div>
+                        </template>
+                      </template>
+                    </td>
+                    <td data-label="Size">
+                      <template for:each={doc.files} for:item="file">
+                        <div key={file.key}>{file.size}</div>
+                      </template>
+                    </td>
+                    <td data-label="Status">
+                      <template if:true={doc.missing}>
+                        <span class="slds-text-color_error">
+                          <lightning-icon icon-name="utility:warning" size="x-small" variant="error" alternative-text="Warning" class="slds-m-right_xx-small"></lightning-icon>Missing
+                        </span>
+                      </template>
+                      <template if:false={doc.missing}>
+                        <lightning-icon icon-name="utility:success" size="x-small" variant="success" alternative-text="Success" class="slds-m-right_xx-small"></lightning-icon>Provided
+                        <template for:each={doc.files} for:item="file">
+                          <template if:true={file.tooLarge}>
+                            <div key={file.key} class="slds-text-color_weak slds-text-body_small">Too large to attach</div>
+                          </template>
+                        </template>
+                      </template>
+                    </td>
+                    <td data-label="Action">
+                      <template if:true={doc.missing}>
+                        <div class="slds-is-relative">
+                          <template if:true={doc.uploading}>
+                            <lightning-spinner alternative-text="Uploading" size="x-small"></lightning-spinner>
+                          </template>
+                          <lightning-button variant="neutral" label="Upload" icon-name="utility:upload" title={doc.uploadAlt} data-type={doc.docType} disabled={doc.uploadDisabled} onclick={handleUploadClick}></lightning-button>
+                        </div>
+                      </template>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+            <input type="file" class="file-input" accept=".pdf,.docx,.xlsx" aria-label="Choose a file to upload" onchange={handleFileSelected} />
+          </div>
+        </div>
+
+        <!-- Field sections -->
+        <template for:each={sectionViews} for:item="section">
+          <div class={section.sectionClass} key={section.key}>
+            <h3 class="slds-section__title slds-theme_shade">
+              <button type="button" class="slds-button slds-section__title-action" aria-expanded={section.expanded} data-key={section.key} onclick={handleToggle}>
+                <lightning-icon icon-name="utility:switch" size="x-small" class="slds-section__title-action-icon slds-button__icon_left" alternative-text={section.toggleLabel}></lightning-icon>
+                <span class="slds-truncate" title={section.title}>{section.title}</span>
+              </button>
+            </h3>
+            <div class="slds-section__content">
+              <div class="slds-form" role="list">
+                <template for:each={section.rowsOut} for:item="formRow">
+                  <div class="slds-form__row" key={formRow.key}>
+                    <template for:each={formRow.items} for:item="row">
+                      <div class="slds-form__item" role="listitem" key={row.key}>
+                        <div class="slds-form-element slds-form-element_stacked slds-form-element_readonly" data-item={row.key}>
+                          <span class="slds-form-element__label">
+                            {row.label}
+                            <template if:true={row.helptext}>
+                              <lightning-helptext content={row.helptext}></lightning-helptext>
+                            </template>
+                          </span>
+                          <div class="slds-form-element__control">
+                            <div class="slds-form-element__static wrap-text">
+                              <template if:true={row.missing}>
+                                <span class="slds-text-color_error">
+                                  <lightning-icon icon-name="utility:warning" size="x-small" variant="error" alternative-text="Warning" class="slds-m-right_xx-small"></lightning-icon>Missing
+                                </span>
+                              </template>
+                              <template if:false={row.missing}>
+                                <template if:true={row.showHint}>
+                                  <span class="slds-text-color_weak slds-text-font_italic">{row.hintText}</span>
+                                </template>
+                                <template if:false={row.showHint}>{row.value}</template>
+                              </template>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </template>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </div>
+        </template>
+      </template>
+    </div>
+
+    <!-- Footer -->
+    <div class="slds-modal__footer slds-m-top_small">
+      <template if:true={showCloseOnly}>
+        <lightning-button label="Close" onclick={handleCancel} disabled={isBusy}></lightning-button>
+      </template>
+      <template if:true={isReady}>
+        <lightning-button label="Cancel" onclick={handleCancel} disabled={isBusy} class="slds-m-right_x-small"></lightning-button>
+        <lightning-button variant="brand" label={sendLabel} onclick={handleSend} disabled={isBusy}></lightning-button>
+      </template>
+    </div>
+  </div>
+</template>

@@ -1,0 +1,178 @@
+<apex:component controller="QuoteApprovalEmailController" access="global">
+    <apex:attribute name="recordId" type="Id" assignTo="{!quoteId}" description="Quote being approved"/>
+    <apex:attribute name="approverId" type="Id" assignTo="{!approverUserId}" description="Approver (email recipient)"/>
+    <apex:attribute name="decision" type="String" assignTo="{!decisionMode}" description="Approved / Rejected for a decision notice; blank = approval request with buttons"/>
+    <apex:attribute name="preview" type="Boolean" default="false" assignTo="{!isPreview}" description="When true (preview), the Approve / Reject buttons render disabled (non-clickable)."/>
+    <!-- Email-client safe: tables and inline styles only (19-Oct-2026). -->
+    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f4f6f9;padding:16px 0;font-family:Arial,Helvetica,sans-serif;color:#1f2a37;font-size:13px">
+    <tr><td align="center">
+    <table cellpadding="0" cellspacing="0" border="0" width="680" style="background:#ffffff;border:1px solid #dde3ea">
+        <!-- header -->
+        <tr><td style="padding:18px 22px;border-bottom:3px solid {!IF(isApproved,'#2e844a',IF(isRejected,'#ba0517','#0176d3'))}">
+            <div style="font-size:11px;letter-spacing:1px;color:#5b6b7d;font-weight:bold">{!IF(isApproved,'QUOTE APPROVED',IF(isRejected,'QUOTE REJECTED','QUOTE APPROVAL REQUEST'))}</div>
+            <div style="font-size:19px;font-weight:bold;color:#0b3a6e;margin-top:4px">{!quote.Name}</div>
+            <div style="font-size:12.5px;color:#5b6b7d;margin-top:3px">Quote #{!quote.QuoteNumber} &middot; {!revisionText} &middot; Grand total <b style="color:#0b3a6e">{!grandTotal}</b></div>
+        </td></tr>
+        <!-- submitter -->
+        <tr><td style="padding:12px 22px;background:#f7f9fc;border-bottom:1px solid #eef1f5;font-size:12.5px">
+            Submitted by <b>{!submittedBy}</b>
+            <apex:outputPanel rendered="{!NOT(ISBLANK(submitComment))}" layout="none"><br/>Remarks: <i>{!submitComment}</i></apex:outputPanel>
+            <apex:outputPanel rendered="{!AND(NOT(ISBLANK(quote.Description)), quote.Revision_Number__c > 1)}" layout="none"><br/>Customer request: <i>{!quote.Description}</i></apex:outputPanel>
+        </td></tr>
+        <!-- decision banner (approved / rejected notice): replaces the buttons (02-Nov-2026) -->
+        <apex:outputPanel rendered="{!isApproved}" layout="none">
+        <tr><td style="padding:18px 22px 6px">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+                <td style="background:#eaf6ee;border:1px solid #bfe3cb;border-left:5px solid #2e844a;border-radius:6px;padding:14px 18px">
+                    <div style="font-size:16px;font-weight:bold;color:#1b7a3d">&#10004; Approved</div>
+                    <div style="font-size:12.5px;color:#2b5a3b;margin-top:5px;line-height:18px">This quotation has been reviewed and <b>approved by all required LOB approvers</b>. It is now at status <b>Costing Pricing Approved</b> and is ready to be presented to the customer.</div>
+                </td>
+            </tr></table>
+        </td></tr>
+        </apex:outputPanel>
+        <apex:outputPanel rendered="{!isRejected}" layout="none">
+        <tr><td style="padding:18px 22px 6px">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+                <td style="background:#fdecee;border:1px solid #f3c2c6;border-left:5px solid #ba0517;border-radius:6px;padding:14px 18px">
+                    <div style="font-size:16px;font-weight:bold;color:#ba0517">&#10006; Rejected</div>
+                    <div style="font-size:12.5px;color:#7a2a2f;margin-top:5px;line-height:18px">This quotation has been <b>rejected during LOB approval</b> and returned to the submitter for revision.</div>
+                    <div style="margin-top:10px;font-size:12.5px;color:#7a2a2f"><b>Reason / comments</b></div>
+                    <div style="margin-top:4px;font-size:12.5px;color:#1f2a37;background:#ffffff;border:1px solid #f3c2c6;border-radius:4px;padding:8px 10px">{!decisionReason}</div>
+                </td>
+            </tr></table>
+        </td></tr>
+        </apex:outputPanel>
+        <!-- buttons: Outlook-safe ("bulletproof") - only on the approval request (not a decision notice) -->
+        <apex:outputPanel rendered="{!NOT(isDecision)}" layout="none">
+        <tr><td style="padding:22px 22px 8px">
+            <apex:outputPanel rendered="{!NOT(ISBLANK(approveHref))}" layout="none">
+            <apex:outputPanel rendered="{!NOT(isPreview)}" layout="none">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td bgcolor="#2e844a" style="background:#2e844a;border:1px solid #2e844a;border-radius:6px;padding:12px 34px;mso-padding-alt:12px 34px">
+                    <a href="{!approveHref}" style="color:#ffffff;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;display:inline-block"><span style="color:#ffffff">Approve</span></a>
+                </td>
+                <td width="12" style="font-size:0;line-height:0">&nbsp;</td>
+                <td bgcolor="#ffffff" style="background:#ffffff;border:1px solid #ba0517;border-radius:6px;padding:12px 34px;mso-padding-alt:12px 34px">
+                    <a href="{!rejectHref}" style="color:#ba0517;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;display:inline-block"><span style="color:#ba0517">Reject</span></a>
+                </td>
+            </tr></table>
+            </apex:outputPanel>
+            <apex:outputPanel rendered="{!isPreview}" layout="none">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" title="Preview only - the buttons work in the email sent to the approver"><tr>
+                <td bgcolor="#aeb7c2" style="background:#aeb7c2;border:1px solid #aeb7c2;border-radius:6px;padding:12px 34px">
+                    <span style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;cursor:default">Approve</span>
+                </td>
+                <td width="12" style="font-size:0;line-height:0">&nbsp;</td>
+                <td bgcolor="#ffffff" style="background:#ffffff;border:1px solid #c4ccd6;border-radius:6px;padding:12px 34px">
+                    <span style="color:#aeb7c2;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;cursor:default">Reject</span>
+                </td>
+            </tr></table>
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:11.5px;color:#8a94a3;margin-top:7px"><i>Preview only &ndash; the Approve / Reject buttons are active in the email sent to the approver.</i></div>
+            </apex:outputPanel>
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#6b7785;margin-top:12px">
+                Opens a new email &ndash; add a comment if you like and press Send. You will get a confirmation.
+                &nbsp;&middot;&nbsp; <a href="{!quoteUrl}" style="color:#0176d3;text-decoration:none"><span style="color:#0176d3">Open in Salesforce</span></a>
+            </div>
+            </apex:outputPanel>
+            <apex:outputPanel rendered="{!ISBLANK(approveHref)}" layout="none">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td bgcolor="#0176d3" style="background:#0176d3;border-radius:6px;padding:12px 30px">
+                    <a href="{!quoteUrl}" style="color:#ffffff;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold"><span style="color:#ffffff">Open the quote to approve or reject</span></a>
+                </td>
+            </tr></table>
+            </apex:outputPanel>
+        </td></tr>
+        </apex:outputPanel>
+        <!-- details -->
+        <tr><td style="padding:14px 22px 4px">
+            <div style="font-size:12px;font-weight:bold;color:#0b3a6e;letter-spacing:0.5px;margin-bottom:6px">QUOTE &amp; CUSTOMER DETAILS</div>
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;font-size:12.5px">
+                <apex:repeat value="{!details}" var="r">
+                <tr>
+                    <td width="34%" style="padding:6px 10px;border:1px solid #e3e8ef;background:#f7f9fc;color:#5b6b7d">{!r.label}</td>
+                    <td style="padding:6px 10px;border:1px solid #e3e8ef">{!r.value}</td>
+                </tr>
+                </apex:repeat>
+            </table>
+        </td></tr>
+        <!-- lines: price comparison (UFRS #20, 29-Oct-2026) -->
+        <tr><td style="padding:14px 22px 4px">
+            <div style="font-size:12px;font-weight:bold;color:#0b3a6e;letter-spacing:0.5px;margin-bottom:6px">PRODUCTS (PRICES PER 1,000 PCS)</div>
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;font-size:12px">
+                <tr style="background:#eef3f9;color:#5b6b7d">
+                    <th align="left" style="padding:6px 8px;border:1px solid #e3e8ef">#</th>
+                    <th align="left" style="padding:6px 8px;border:1px solid #e3e8ef">Product</th>
+                    <th align="right" style="padding:6px 8px;border:1px solid #e3e8ef">Qty (pcs)</th>
+                    <th align="right" style="padding:6px 8px;border:1px solid #e3e8ef">Reference price</th>
+                    <th align="right" style="padding:6px 8px;border:1px solid #e3e8ef">Proposed price</th>
+                    <th align="right" style="padding:6px 8px;border:1px solid #e3e8ef" title="Total Qty Price = Proposed price per 1000 &#215; Quantity &#247; 1000">Total Qty Price</th>
+                </tr>
+                <apex:repeat value="{!lines}" var="l">
+                <tr>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef">{!l.num}</td>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef">{!l.product}</td>
+                    <td align="right" style="padding:6px 8px;border:1px solid #e3e8ef">{!l.quantity}</td>
+                    <td align="right" style="padding:6px 8px;border:1px solid #e3e8ef;color:#5b6b7d">{!l.refPrice}</td>
+                    <td align="right" style="padding:6px 8px;border:1px solid #e3e8ef">{!l.price}</td>
+                    <td align="right" style="padding:6px 8px;border:1px solid #e3e8ef;font-weight:bold">{!l.lineValue}</td>
+                </tr>
+                </apex:repeat>
+            </table>
+            <div style="font-size:11px;color:#6b7785;margin-top:4px">Reference price = SAP customer reference price (price master), else the standard price (material master).</div>
+        </td></tr>
+        <!-- lines: specification and tooling -->
+        <tr><td style="padding:10px 22px 4px">
+            <div style="font-size:12px;font-weight:bold;color:#0b3a6e;letter-spacing:0.5px;margin-bottom:6px">SPECIFICATION &amp; TOOLING</div>
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;font-size:12px">
+                <tr style="background:#eef3f9;color:#5b6b7d">
+                    <th align="left" style="padding:6px 8px;border:1px solid #e3e8ef">#</th>
+                    <th align="left" style="padding:6px 8px;border:1px solid #e3e8ef">Material No.</th>
+                    <th align="right" style="padding:6px 8px;border:1px solid #e3e8ef">Weight (g)</th>
+                    <th align="left" style="padding:6px 8px;border:1px solid #e3e8ef">Quality (glass type)</th>
+                    <th align="right" style="padding:6px 8px;border:1px solid #e3e8ef">Mould cost</th>
+                    <th align="right" style="padding:6px 8px;border:1px solid #e3e8ef">Deco tooling</th>
+                </tr>
+                <apex:repeat value="{!lines}" var="l">
+                <tr>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef">{!l.num}</td>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef">{!l.materialNo}</td>
+                    <td align="right" style="padding:6px 8px;border:1px solid #e3e8ef">{!l.weight}</td>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef">{!l.quality}</td>
+                    <td align="right" style="padding:6px 8px;border:1px solid #e3e8ef">{!l.mouldCost}</td>
+                    <td align="right" style="padding:6px 8px;border:1px solid #e3e8ef">{!l.decoTooling}</td>
+                </tr>
+                </apex:repeat>
+            </table>
+        </td></tr>
+        <!-- Quotation Summary (identical to the Quote PDF end summary) -->
+        <tr><td style="padding:12px 22px 18px">
+            <div style="font-size:13px;font-weight:bold;color:#0b3a6e;margin-bottom:6px">Quotation Summary</div>
+            <table cellpadding="0" cellspacing="0" border="0" width="60%" align="right" style="border-collapse:collapse;font-size:12.5px">
+                <apex:repeat value="{!totals}" var="t">
+                <tr>
+                    <td style="padding:5px 10px;border:1px solid #e3e8ef;color:#5b6b7d">{!t.label}</td>
+                    <td align="right" style="padding:5px 10px;border:1px solid #e3e8ef">{!t.value}</td>
+                </tr>
+                </apex:repeat>
+                <tr>
+                    <td style="padding:8px 10px;border:1px solid #9db5d3;background:#dde9f8;color:#0b3a6e;font-weight:bold">Total price after taxes</td>
+                    <td align="right" style="padding:8px 10px;border:1px solid #9db5d3;background:#dde9f8;color:#0b3a6e;font-weight:bold;font-size:14px">{!grandTotal}</td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="padding:5px 10px;border:1px solid #e3e8ef;color:#5b6b7d;font-size:10.5px">Amount in words: {!amountInWords}</td>
+                </tr>
+                <apex:outputPanel rendered="{!hasPalletCharge}" layout="none">
+                <tr>
+                    <td style="padding:5px 10px;border:1px solid #e3e8ef;color:#5b6b7d">Pallet charges (charged separately, not included in the total above)</td>
+                    <td align="right" style="padding:5px 10px;border:1px solid #e3e8ef">{!palletChargeTotal}</td>
+                </tr>
+                </apex:outputPanel>
+            </table>
+        </td></tr>
+        <tr><td style="padding:10px 22px 16px;border-top:1px solid #eef1f5;font-size:11.5px;color:#5b6b7d">
+            The full Price Quotation is attached as a PDF. PGP Glass Private Limited &middot; Commercially confidential.
+        </td></tr>
+    </table>
+    </td></tr>
+    </table>
+</apex:component>

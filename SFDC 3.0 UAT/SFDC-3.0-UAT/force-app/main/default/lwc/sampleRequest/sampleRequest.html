@@ -1,0 +1,369 @@
+<!--
+    sampleRequest.html
+    Sample Request form matching standard Salesforce layout.
+    Three sections: Sample Request Information, Shipping Address, Tracking Information.
+    Launched as Quick Action from Account/Opportunity or as New button override.
+-->
+<template>
+    <template lwc:if={isLoading}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+
+    <!-- Header: New Sample Request -->
+    <div class="slds-modal__header form-header">
+        <h2 class="slds-modal__title slds-hyphenate">New Sample Request</h2>
+    </div>
+
+    <div class="slds-p-around_medium">
+        <!-- ========== Section 1: Sample Request Information ========== -->
+        <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade">
+                <span class="slds-truncate slds-p-horizontal_small" title="Sample Request Information">Sample Request Information</span>
+            </h3>
+        </div>
+
+        <div class="slds-grid slds-gutters slds-wrap">
+            <!-- Row 1: Product / Account -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <template lwc:if={isOpportunityProductMode}>
+                    <template lwc:if={isOpportunityProductsReady}>
+                        <template lwc:if={hasOpportunityProducts}>
+                            <lightning-combobox
+                                label="Product"
+                                placeholder="Select a product from this Opportunity"
+                                value={productId}
+                                options={opportunityProductOptions}
+                                onchange={handleOpportunityProductChange}
+                                required>
+                            </lightning-combobox>
+                        </template>
+                        <template lwc:else>
+                            <lightning-input
+                                label="Product"
+                                placeholder="This Opportunity has no products"
+                                disabled>
+                            </lightning-input>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <lightning-input
+                            label="Product"
+                            placeholder="Loading products for this Opportunity..."
+                            disabled>
+                        </lightning-input>
+                    </template>
+                </template>
+                <template lwc:else>
+                    <lightning-record-picker
+                        label="Product"
+                        placeholder="Search Products..."
+                        object-api-name="Product2"
+                        value={productId}
+                        display-info={productDisplayConfig}
+                        filter={productFilter}
+                        onchange={handleProductChange}
+                        required>
+                    </lightning-record-picker>
+                </template>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <template lwc:if={isStandaloneOverride}>
+                    <lightning-record-picker
+                        label="Account"
+                        placeholder="Search Accounts..."
+                        object-api-name="Account"
+                        value={selectedAccountId}
+                        onchange={handleAccountSelection}
+                        required>
+                    </lightning-record-picker>
+                </template>
+                <template lwc:else>
+                    <lightning-input
+                        label="Account"
+                        value={accountName}
+                        read-only>
+                    </lightning-input>
+                </template>
+            </div>
+
+            <!-- Row 2: Plant / Opportunity -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-combobox
+                    label="Plant"
+                    value={plant}
+                    options={plantOptions}
+                    placeholder="--None--"
+                    onchange={handlePlantChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <template lwc:if={isStandaloneOverride}>
+                    <lightning-record-picker
+                        label="Opportunity"
+                        placeholder="Search Opportunities..."
+                        object-api-name="Opportunity"
+                        value={selectedOpportunityId}
+                        filter={opportunityFilter}
+                        onchange={handleOpportunitySelection}>
+                    </lightning-record-picker>
+                </template>
+                <template lwc:elseif={showOpportunityField}>
+                    <lightning-input
+                        label="Opportunity"
+                        value={opportunityName}
+                        read-only>
+                    </lightning-input>
+                </template>
+            </div>
+
+            <!-- Row 3: Quantity / Contact -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-input
+                    label="Quantity"
+                    type="number"
+                    value={quantity}
+                    min="1"
+                    required
+                    onchange={handleQuantityChange}>
+                </lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <c-lwc-custom-lookup
+                    label="Contact"
+                    placeholder="Search Contacts..."
+                    icon-name="standard:contact"
+                    search-handler={contactSearchHandler}
+                    no-results-message={contactNoResultsMessage}
+                    onchange={handleContactChange}>
+                </c-lwc-custom-lookup>
+            </div>
+
+            <!-- Row 4: Sample Quality / Requested By -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-combobox
+                    label="Sample Quality"
+                    value={sampleQuality}
+                    options={sampleQualityOptions}
+                    placeholder="--None--"
+                    onchange={handleSampleQualityChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-record-picker
+                    label="Requested By"
+                    placeholder="Search Users..."
+                    object-api-name="User"
+                    value={requestedById}
+                    display-info={userDisplayConfig}
+                    matching-info={userMatchingConfig}
+                    onchange={handleRequestedByChange}>
+                </lightning-record-picker>
+            </div>
+
+            <!-- Row 5: Status / Sample Manager -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-combobox
+                    label="Status"
+                    value={status}
+                    options={statusOptions}
+                    required
+                    disabled>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-input
+                    label="Sample Manager"
+                    value={sampleManager}
+                    read-only
+                    placeholder="Auto-populated based on Plant">
+                </lightning-input>
+            </div>
+
+            <!-- Row 6: Additional Email -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-textarea
+                    label="Additional Email"
+                    value={additionalEmail}
+                    field-level-help="Enter one or more email addresses separated by commas (e.g. user1@example.com, user2@example.com). These will be CC'd on request and cancellation notification emails."
+                    placeholder="e.g. user1@example.com, user2@example.com"
+                    max-length="1000"
+                    data-field="additionalEmail"
+                    onchange={handleFieldChange}>
+                </lightning-textarea>
+            </div>
+        </div>
+
+        <!-- ========== Section 2: Shipping Address ========== -->
+        <div class="slds-section slds-is-open slds-p-top_small">
+            <h3 class="slds-section__title slds-theme_shade">
+                <span class="slds-truncate slds-p-horizontal_small" title="Shipping Address">Shipping Address</span>
+            </h3>
+        </div>
+
+        <div class="slds-grid slds-gutters slds-wrap">
+            <!-- Row 1: Address Type / Postal Code -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-combobox
+                    label="Address Type"
+                    value={addressType}
+                    options={addressTypeOptions}
+                    placeholder="--None--"
+                    required
+                    onchange={handleAddressTypeChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-input
+                    label="Postal Code"
+                    value={postalCode}
+                    required
+                    data-field="postalCode"
+                    onchange={handleFieldChange}>
+                </lightning-input>
+            </div>
+
+            <!-- Row 1a: Ship To Account picker (only when Address Type = Ship To Address) -->
+            <template lwc:if={isShipToMode}>
+                <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                    <template lwc:if={isShipToAccountsReady}>
+                        <template lwc:if={hasShipToAccounts}>
+                            <lightning-combobox
+                                label="Ship To Account"
+                                placeholder="Select the Ship To account"
+                                value={selectedShipToAccountId}
+                                options={shipToAccountOptions}
+                                onchange={handleShipToAccountChange}
+                                required>
+                            </lightning-combobox>
+                        </template>
+                        <template lwc:else>
+                            <lightning-input
+                                label="Ship To Account"
+                                placeholder="No Ship To branches found under this Entity"
+                                disabled>
+                            </lightning-input>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <lightning-input
+                            label="Ship To Account"
+                            placeholder="Loading Ship To accounts..."
+                            disabled>
+                        </lightning-input>
+                    </template>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                </div>
+            </template>
+
+            <!-- Row 2: Street House Number / City -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-input
+                    label="Street House Number"
+                    value={streetHouseNumber}
+                    required
+                    data-field="streetHouseNumber"
+                    onchange={handleFieldChange}>
+                </lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-input
+                    label="City"
+                    value={city}
+                    required
+                    data-field="city"
+                    onchange={handleFieldChange}>
+                </lightning-input>
+            </div>
+
+            <!-- Row 3: Street 2 / Country -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-input
+                    label="Street 2"
+                    value={street2}
+                    data-field="street2"
+                    onchange={handleFieldChange}>
+                </lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-combobox
+                    label="Country"
+                    value={country}
+                    options={countryOptions}
+                    placeholder="--None--"
+                    onchange={handleCountryChange}>
+                </lightning-combobox>
+            </div>
+
+            <!-- Row 4: Street 3 / Region -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-input
+                    label="Street 3"
+                    value={street3}
+                    data-field="street3"
+                    onchange={handleFieldChange}>
+                </lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-combobox
+                    label="Region"
+                    value={region}
+                    options={regionOptions}
+                    placeholder="--None--"
+                    onchange={handleRegionChange}>
+                </lightning-combobox>
+            </div>
+
+            <!-- Row 5: Supplementary Address -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-input
+                    label="Supplementary Address"
+                    value={supplementaryAddress}
+                    data-field="supplementaryAddress"
+                    onchange={handleFieldChange}>
+                </lightning-input>
+            </div>
+        </div>
+
+        <!-- ========== Section 3: Tracking Information ========== -->
+        <div class="slds-section slds-is-open slds-p-top_small">
+            <h3 class="slds-section__title slds-theme_shade">
+                <span class="slds-truncate slds-p-horizontal_small" title="Tracking Information">Tracking Information</span>
+            </h3>
+        </div>
+
+        <div class="slds-grid slds-gutters slds-wrap">
+            <!-- Row 1: Remarks -->
+            <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                <lightning-textarea
+                    label="Remarks"
+                    value={remarks}
+                    max-length="5000"
+                    data-field="remarks"
+                    onchange={handleFieldChange}>
+                </lightning-textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer buttons -->
+    <div class="footer-actions">
+        <lightning-button
+            label="Cancel"
+            variant="neutral"
+            onclick={handleCancel}>
+        </lightning-button>
+        <lightning-button
+            label="Save as Draft"
+            variant="neutral"
+            onclick={handleSaveAsDraft}
+            class="slds-m-left_x-small">
+        </lightning-button>
+        <lightning-button
+            label="Save & Send Request"
+            variant="brand"
+            onclick={handleSendRequest}
+            class="slds-m-left_x-small">
+        </lightning-button>
+    </div>
+</template>

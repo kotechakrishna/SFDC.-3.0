@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Office__c</fullName>
+    <description>SAP sales office responsible for the customer.</description>
+    <inlineHelpText>Select the sales office responsible for this customer.</inlineHelpText>
+    <label>Sales Office</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Sales_Org__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>0001</fullName>
+                <default>false</default>
+                <label>0001 - Sales Office South</label>
+            </value>
+            <value>
+                <fullName>1100</fullName>
+                <default>false</default>
+                <label>1100 - PGP IN Sales Office</label>
+            </value>
+            <value>
+                <fullName>2100</fullName>
+                <default>false</default>
+                <label>2100 - PGP SL Sales Office</label>
+            </value>
+            <value>
+                <fullName>4100</fullName>
+                <default>false</default>
+                <label>4100 - PGP US Sales Office</label>
+            </value>
+            <value>
+                <fullName>5100</fullName>
+                <default>false</default>
+                <label>5100 - PGP FR Sales Office</label>
+            </value>
+            <value>
+                <fullName>9100</fullName>
+                <default>false</default>
+                <label>9100 - AD Sales Office</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>1100</controllingFieldValue>
+            <valueName>1100</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>2100</controllingFieldValue>
+            <valueName>2100</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>4100</controllingFieldValue>
+            <valueName>4100</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>5100</controllingFieldValue>
+            <valueName>5100</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>9100</controllingFieldValue>
+            <valueName>9100</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

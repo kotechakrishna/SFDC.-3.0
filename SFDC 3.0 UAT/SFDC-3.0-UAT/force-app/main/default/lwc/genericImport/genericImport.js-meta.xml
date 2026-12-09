@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Generic Import</masterLabel>
+    <description>Reusable CSV/Excel import component; behaviour is driven by the configKey (an Apex ImportObjectConfig).</description>
+    <targets>
+        <target>lightning__Tab</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__HomePage">
+            <property
+                name="configKey"
+                type="String"
+                label="Import Configuration Key"
+                description="Registered ImportObjectConfig key, e.g. Lead or Competitor__c."
+                default="Lead" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

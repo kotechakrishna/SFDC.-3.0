@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sample_Manager_Email__c</fullName>
+    <description>Auto-populated from Sample Manager Mapping based on the selected Plant value. Shows the email address of the Sample Manager who will receive the notification. Read-only on the form.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>This field is auto-populated based on the Plant selection. It shows the Sample Manager email from the mapping who will receive the notification.</inlineHelpText>
+    <label>Sample Manager Email</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Email</type>
+    <unique>false</unique>
+</CustomField>

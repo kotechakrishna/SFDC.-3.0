@@ -1,0 +1,50 @@
+lightning-accordion-section {
+    border-bottom: 1px solid #ecebea;
+}
+
+.pab-grid {
+    display: grid;
+    grid-template-columns: 1fr 10rem;
+    column-gap: 0.75rem;
+    row-gap: 0;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8125rem;
+}
+
+.pab-head {
+    font-weight: 600;
+    color: #3e3e3c;
+    border-bottom: 1px solid #d8dde6;
+    padding: 0.35rem 0.25rem;
+    text-transform: uppercase;
+    font-size: 0.6875rem;
+    letter-spacing: 0.03em;
+}
+
+.pab-row-wrap {
+    display: contents;
+}
+
+.pab-cell {
+    padding: 0.4rem 0.25rem;
+    border-bottom: 1px solid #f3f3f3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pab-row-wrap:hover .pab-cell {
+    background-color: #f7f9fb;
+}
+
+.pab-col-num {
+    color: #747474;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.pab-col-mat {
+    color: #2b2b2b;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 0.75rem;
+}

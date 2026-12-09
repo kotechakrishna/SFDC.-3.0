@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SAP_Field__c</fullName>
+    <description>SAP JSON field name this rule reads (RFQ_ID, RFQ_STATUS, DRAW_REQ, DECO_REQ, SAMPLE_REQ_YN, FEASB_STATUS, DECO_STATUS, DRW_STATUS, PACK_STATUS, PACK_FEAS_STAT, COST_STATUS, DECO_COST_STATUS).</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>SAP field name exactly as in the status JSON.</inlineHelpText>
+    <label>SAP Field</label>
+    <length>40</length>
+    <required>true</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

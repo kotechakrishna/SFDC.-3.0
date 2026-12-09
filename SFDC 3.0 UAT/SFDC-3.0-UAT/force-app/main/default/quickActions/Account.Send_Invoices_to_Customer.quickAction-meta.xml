@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>ScreenAction</actionSubtype>
+    <description>Opens the invoiceEmailSender LWC from a Branch Account: outstanding invoices per Opportunity, emailed to its Primary contact (optional CC). Replaces the Email_Invoices_to_Customer flow action.</description>
+    <label>Email Invoices to Customer</label>
+    <lightningWebComponent>invoiceEmailSender</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

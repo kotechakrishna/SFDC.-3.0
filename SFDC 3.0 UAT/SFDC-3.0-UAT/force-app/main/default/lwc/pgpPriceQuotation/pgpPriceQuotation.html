@@ -1,0 +1,32 @@
+<template>
+    <lightning-card title="Price Quotation" icon-name="standard:quotes">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading quotation" size="small"></lightning-spinner>
+        </template>
+
+        <template if:true={hasError}>
+            <div class="slds-p-around_medium">
+                <div class="slds-text-color_error">{error}</div>
+            </div>
+        </template>
+
+        <template if:true={isReady}>
+            <!--
+                The quotation markup is built in Apex (PgpQuotationHtml) and written here as raw
+                HTML, so the sheet, the saved PDF and the approval-email PDF are the same
+                document. Every value is escaped in Apex.
+            -->
+            <div class="slds-p-around_medium quotation-sheet"
+                 lwc:dom="manual"
+                 data-id="sheet"></div>
+        </template>
+
+        <div slot="footer" class="slds-grid slds-grid_align-end slds-grid_vertical-align-center">
+            <lightning-button label="Save as PDF"
+                              variant="brand"
+                              icon-name="utility:download"
+                              disabled={hasError}
+                              onclick={handleSaveAsPdf}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

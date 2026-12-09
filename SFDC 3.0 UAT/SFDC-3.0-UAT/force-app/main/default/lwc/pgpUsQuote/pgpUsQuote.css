@@ -1,0 +1,740 @@
+/* [NEW - Configure Quote][USA] US quote screen. BA review 04-Dec-2026: India-style label|value units,
+   fully fluid layout, full (wrapping) values, hover-only material spec, aligned competitor row. */
+:host {
+    display: block;
+    background: linear-gradient(180deg, #f6f8fb 0%, #eef1f6 100%);
+    --accent: #3b6ea5;
+    --accent-soft: #eaf1f8;
+    --ink: #1b2a3a;
+    --line: #e4e8ee;
+    --muted: #7a8595;
+    --lbl-bg: #f1f3f6;   /* label box (grey, like the India screen) */
+    --lbl-ink: #33404f;
+    --unit-line: #dde3ea;
+}
+
+.page {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 1.1rem 1.3rem 2.2rem;
+    color: var(--ink);
+    font-size: 0.82rem;
+    box-sizing: border-box;
+}
+.page *,
+.page *::before,
+.page *::after {
+    box-sizing: border-box;
+}
+
+/* ---------------- header ---------------- */
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.6rem;
+    padding: 0.7rem 1rem;
+    margin-bottom: 0.9rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.titlewrap {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+.title {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+.region-badge {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #2c6e49;
+    background: #e6f5ec;
+    border: 1px solid #c3e4cf;
+    border-radius: 11px;
+    padding: 0.12rem 0.6rem;
+}
+.headmeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.6rem;
+    min-width: 0;
+}
+.meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+.meta .k {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9aa3b0;
+}
+.meta .v {
+    font-size: 0.88rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+/* ---------------- buttons ---------------- */
+.btn {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #c8d0da;
+    border-radius: 6px;
+    padding: 0.42rem 1rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.btn:hover {
+    background: #f3f6fa;
+    border-color: #b4bfcb;
+}
+.btn.ghost {
+    color: #46525f;
+    border-color: #d5dbe2;
+}
+.btn.sm {
+    padding: 0.3rem 0.85rem;
+    font-size: 0.76rem;
+    flex: 0 0 auto;
+}
+.btn.primary {
+    color: #fff;
+    background: linear-gradient(180deg, #259257 0%, #1f7a44 100%);
+    border-color: #1b6b3b;
+    box-shadow: 0 1px 2px rgba(31, 122, 68, 0.25);
+}
+.btn.primary:hover {
+    background: linear-gradient(180deg, #1f8049 0%, #1a6b3b 100%);
+}
+.btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+    box-shadow: none;
+}
+
+/* ---------------- banners ---------------- */
+.warn,
+.locked {
+    margin: 0 0 0.9rem;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.78rem;
+    border-radius: 6px;
+}
+.warn {
+    color: #5a4600;
+    background: #fdf6e3;
+    border: 1px solid #f0e2b6;
+}
+.warn.err {
+    color: #8e030f;
+    background: #fef1ee;
+    border-color: #f4c3bd;
+}
+.locked {
+    color: #2f4a68;
+    background: #eef4fb;
+    border: 1px solid #c9dbef;
+    font-weight: 600;
+}
+.aqlfile {
+    margin: 0 0 0.9rem;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.aqlfile .linklike {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #0b5cab;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* ---------------- card rows: original arrangement (customer | quote | shipping, then full-width rows) ---------------- */
+.cardrow {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.cols-1 {
+    grid-template-columns: minmax(0, 1fr);
+}
+.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* MOQ grid (wide) next to Packing & containers (narrow) - #25 */
+.moqrow {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.card {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 0 1rem 0.95rem;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    min-width: 0;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+/* lift the hovered / focused card above its neighbours so the spec pop-up is never hidden */
+.card:hover,
+.card:focus-within {
+    z-index: 20;
+    box-shadow: 0 10px 24px rgba(16, 24, 40, 0.1);
+    border-color: #d2d9e3;
+}
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0 -1rem 0.8rem;
+    padding: 0.55rem 1rem;
+    background: linear-gradient(180deg, #f8fbfd 0%, #eef3f8 100%);
+    border-bottom: 1px solid #e2e8ef;
+    border-radius: 11px 11px 0 0;
+}
+.card-title {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #1b2a3a;
+}
+.card-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 1em;
+    margin-right: 0.55rem;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #4f87c2, #2f5e8f);
+}
+
+/* ---------------- field units: grey label box | white value box (BA review #3) ----------------
+   Original layout: two fields per row inside every card. Units are kept compact so both columns
+   fit; labels and values wrap rather than being cut off. */
+.card-body {
+    --gap-x: 8px;
+    --lbl-w: 44%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px var(--gap-x);
+}
+.cell {
+    display: grid;
+    grid-template-columns: var(--lbl-w) minmax(0, 1fr);
+    min-height: 32px;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--unit-line);
+    border-radius: 5px;
+    overflow: hidden;
+    transition: border-color 0.12s ease;
+}
+.cell:hover,
+.cell:focus-within {
+    border-color: #b8c6d6;
+}
+/* full-width rows keep their label box exactly as wide as the label boxes in the columns above */
+.cell.span {
+    grid-column: 1 / -1;
+    grid-template-columns: calc((100% - var(--gap-x)) / 2 * 0.44) minmax(0, 1fr);
+}
+.cell-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+    padding: 4px 7px;
+    background: var(--lbl-bg);
+    border-right: 1px solid var(--unit-line);
+    color: var(--lbl-ink);
+    font-size: 0.73rem;
+    font-weight: 600;
+    line-height: 1.2;
+    min-width: 0;
+}
+.lbl-text {
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+.lbl-icons {
+    display: inline-flex;
+    gap: 0.2rem;
+    flex: 0 0 auto;
+}
+.lock,
+.info {
+    font-size: 0.7rem;
+    color: #8b96a3;
+    cursor: help;
+}
+.cell-v {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 3px 4px;
+}
+.cell-v > * {
+    min-width: 0;
+    width: 100%;
+}
+
+/* read / auto values: always shown in full - wrap, never trimmed (BA review #5) */
+.cell-val {
+    padding: 1px 3px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+}
+/* empty values are a plain grey dash - no empty / disabled-looking controls (BA review #4/#6) */
+.cell-val.muted {
+    font-weight: 400;
+    color: #a3acb7;
+}
+.cell-val.calc {
+    font-weight: 500;
+    color: #4f647a;
+    font-style: italic;
+}
+.cell-val.calc.muted {
+    color: #a3acb7;
+    font-style: normal;
+}
+
+/* ---------------- editable inputs ---------------- */
+.inp {
+    width: 100%;
+    min-width: 0;
+    min-height: 26px;
+    padding: 0.16rem 0.4rem;
+    background: #fff;
+    border: 1px solid #ccd3db;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.inp:hover {
+    border-color: #b4bfcb;
+}
+.inp::placeholder {
+    color: #aab2bc;
+    font-weight: 400;
+}
+.inp:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 110, 165, 0.14);
+}
+.inp.area {
+    min-height: 3rem;
+    resize: vertical;
+    line-height: 1.35;
+    font-weight: 500;
+}
+.inp.create {
+    border: 1px dashed #e0b84a;
+    background: #fffdf4;
+}
+
+/* picklists: a native select laid over a wrapping label, so the chosen value is never cut off and the
+   dropdown list shows every option in full (BA review #2/#5) */
+.sel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0.16rem 1.3rem 0.16rem 0.4rem;
+    background: #fff;
+    border: 1px solid #ccd3db;
+    border-radius: 5px;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.sel:hover {
+    border-color: #b4bfcb;
+}
+.sel:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 110, 165, 0.14);
+}
+.sel-text {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.sel-text.ph {
+    font-weight: 400;
+    color: #aab2bc;
+}
+.caret {
+    position: absolute;
+    right: 0.45rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    color: #7a8595;
+    pointer-events: none;
+}
+.sel-native {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+/* ---------------- competitor row (BA review #9) ---------------- */
+.pickrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+.pickrow .picker {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* ---------------- product banner + hover spec (BA review #8, same pattern as India) ---------------- */
+.prodline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin: 0 0 0.85rem;
+    text-align: center;
+}
+.phwrap {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.5rem;
+    max-width: 100%;
+    padding: 0.35rem 0.9rem;
+    background: var(--accent-soft);
+    border: 1px solid #cfe0ef;
+    border-radius: 8px;
+    cursor: help;
+    outline: none;
+}
+.phwrap:focus-visible {
+    box-shadow: 0 0 0 3px rgba(59, 110, 165, 0.25);
+}
+.pname {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #1f3b5c;
+    overflow-wrap: anywhere;
+}
+.has-info {
+    border-bottom: 1px dashed #5b8fd0;
+}
+.pcode {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #3b6ea5;
+    background: #fff;
+    border: 1px solid #cfe0ef;
+    border-radius: 9px;
+    padding: 0.05rem 0.5rem;
+}
+.prodhint {
+    font-size: 0.66rem;
+    color: #9aa3ad;
+}
+.pop {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    width: 480px;
+    max-width: 90vw;
+    padding: 10px 14px 8px;
+    background: #fff;
+    border: 1px solid #b8cfee;
+    border-top: 3px solid #3b6ea5;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(3, 45, 96, 0.18);
+    text-align: left;
+    cursor: default;
+}
+.phwrap:hover .pop,
+.phwrap:focus .pop,
+.phwrap:focus-within .pop {
+    display: block;
+}
+.pop-h {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #3b6ea5;
+}
+.pop-title {
+    display: block;
+    margin: 2px 0 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1f3b5c;
+    text-align: center;
+}
+.pop-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+}
+.pop-r {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: 1px solid #eef2f7;
+    font-size: 0.76rem;
+    line-height: 1.3;
+}
+.pop-l {
+    color: #5b6b7d;
+}
+.pop-v {
+    color: #032d60;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ---------------- MOQ grid ---------------- */
+.moq-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+}
+.moq {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+.moq th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #4a5563;
+    background: linear-gradient(180deg, #f6f9fc, #eef3f8);
+    border-bottom: 2px solid #dbe3ec;
+    padding: 0.45rem 0.6rem;
+    white-space: nowrap;
+}
+.moq tbody tr:nth-child(even) {
+    background: #fbfcfe;
+}
+.moq tbody tr:hover {
+    background: var(--accent-soft);
+}
+.moq td {
+    padding: 0.35rem 0.6rem;
+    border-bottom: 1px solid #eef1f5;
+    white-space: nowrap;
+}
+.moq td .inp {
+    min-width: 6.5rem;
+    min-height: 1.75rem;
+    padding: 0.15rem 0.5rem;
+}
+.moq tbody tr:last-child td {
+    border-bottom: none;
+}
+.t-tier {
+    font-weight: 700;
+    color: var(--accent);
+}
+.t-num {
+    font-weight: 600;
+}
+.t-calc {
+    color: #2c5d8f;
+}
+.t-rm {
+    width: 1.5rem;
+    text-align: center;
+}
+.rm {
+    border: none;
+    background: transparent;
+    color: #b6bcc4;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0.2rem;
+}
+.rm:hover {
+    color: #c0392b;
+}
+.moq-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+    margin-top: 0.6rem;
+}
+.addmoq {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #cfe0ef;
+    border-radius: 6px;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+}
+.addmoq:hover {
+    background: #dfeaf6;
+}
+.addmoq:disabled {
+    color: #a7b0ba;
+    background: #f1f3f5;
+    border-color: var(--line);
+    cursor: not-allowed;
+}
+.moq-note {
+    font-size: 0.7rem;
+    color: #9aa3ad;
+}
+
+/* ---------------- footer ---------------- */
+.footbar {
+    position: sticky;
+    bottom: 0.5rem;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 0.65rem 1rem;
+    margin-top: 8px;
+    box-shadow: 0 2px 10px rgba(16, 24, 40, 0.1);
+}
+.footbar .btn {
+    padding: 0.5rem 1.4rem;
+    font-size: 0.84rem;
+}
+.foot-note {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #2f4a68;
+}
+.dirty {
+    margin-right: auto;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #8c4b02;
+    background: #fef6ec;
+    border: 1px solid #f9e3b6;
+    border-radius: 10px;
+    padding: 0.12rem 0.6rem;
+}
+
+/* ---------------- responsive (original stacking point) ---------------- */
+@media (max-width: 1100px) {
+    .cols-2,
+    .cols-3,
+    .moqrow {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+/* one field per row only when a card itself is too narrow for two (e.g. 3-across cards on a laptop) */
+.card {
+    container-type: inline-size;
+}
+@container (max-width: 400px) {
+    .card-body {
+        grid-template-columns: minmax(0, 1fr);
+        --lbl-w: 40%;
+    }
+    .cell.span {
+        grid-template-columns: var(--lbl-w) minmax(0, 1fr);
+    }
+}
+@media (max-width: 760px) {
+    .page {
+        padding: 0.75rem 0.7rem 1.6rem;
+    }
+    .actions {
+        margin-left: 0;
+    }
+    .pop-grid {
+        grid-template-columns: 1fr;
+    }
+    .footbar {
+        justify-content: stretch;
+    }
+    .footbar .btn {
+        flex: 1 1 auto;
+    }
+}
+/* phones: label box above the value box so neither is squeezed */
+@media (max-width: 480px) {
+    .cell,
+    .cell.span {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .cell-label {
+        border-right: none;
+        border-bottom: 1px solid var(--unit-line);
+    }
+}
+
+/* 04-Dec-2026 UAT: inline load errors, new-competitor note, previous-quote links */
+.cell-err { display: block; color: #ba0517; font-size: 0.75rem; margin-top: 2px; }
+.newcomp-note { display: block; color: #706e6b; font-size: 0.75rem; margin-top: 2px; }
+.t-tier a { color: #0b5cab; text-decoration: none; }
+.t-tier a:hover { text-decoration: underline; }
+.actions { display: flex; gap: 6px; }

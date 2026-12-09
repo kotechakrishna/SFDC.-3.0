@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Calls the invocable PoReceivedNotification to email the CSR, the Account approvers and the business head. The Opportunity Id is passed as a one-item list.</description>
+        <name>Send_PO_Received_Notification</name>
+        <label>Send PO Received Notification</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>PoReceivedNotification</actionName>
+        <actionType>apex</actionType>
+        <faultConnector>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>opportunityIds</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>PoReceivedNotification</nameSegment>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
+    <customErrors>
+        <description>Shown when the PO Received notification action fails, so the error is visible instead of silent.</description>
+        <name>Display_Error</name>
+        <label>Display Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>The PO Received notification could not be sent: {!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <description>UFRS acc-27: after save on Opportunity, emails the CSR, the Account approvers and the business head once when the Opportunity is Closed Won and its Status (Status__c) becomes PO Received. Runs only when the Opportunity changes into this condition, not on every save.</description>
+    <environments>Default</environments>
+    <interviewLabel>Opportunity After Save PO Received Notify {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity After Save PO Received Notify</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Send_PO_Received_Notification</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>AND(NOT(ISBLANK({!$Record.AccountId})), TEXT({!$Record.StageName}) = &quot;Closed Won&quot;, TEXT({!$Record.Status__c}) = &quot;PO Received&quot;)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

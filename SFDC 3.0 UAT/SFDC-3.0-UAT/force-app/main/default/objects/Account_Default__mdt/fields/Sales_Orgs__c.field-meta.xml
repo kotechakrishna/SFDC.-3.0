@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Orgs__c</fullName>
+    <description>Comma-separated Sales Org codes belonging to this entity. Used to skip the Sales Group default when the Account Sales Org belongs to another entity.</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Comma-separated Sales Org codes that belong to this entity (e.g. 1100). If the Account Sales Org is filled and not in this list, Sales Group is not defaulted. Blank = no Sales Org check.</inlineHelpText>
+    <label>Sales Orgs</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

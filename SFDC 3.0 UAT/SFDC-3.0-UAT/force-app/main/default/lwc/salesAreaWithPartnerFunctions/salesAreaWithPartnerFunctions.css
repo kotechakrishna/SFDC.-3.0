@@ -1,0 +1,17 @@
+:host {
+    width: 95vw !important;
+    max-width: 95vw !important;
+}
+
+.row-number {
+    width: 2.5rem;
+}
+
+.row-action {
+    width: 3.5rem;
+    text-align: center;
+}
+
+td {
+    vertical-align: top;
+}

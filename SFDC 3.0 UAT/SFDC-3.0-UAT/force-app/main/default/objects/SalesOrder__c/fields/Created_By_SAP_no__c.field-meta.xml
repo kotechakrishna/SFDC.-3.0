@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Created_By_SAP_no__c</fullName>
+    <label>Created By SAP no</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1110100075</fullName>
+                <default>false</default>
+                <label>1110100075</label>
+            </value>
+            <value>
+                <fullName>1110100058</fullName>
+                <default>false</default>
+                <label>Mr. MITHUN SUDHAKAR KAREKAR</label>
+            </value>
+            <value>
+                <fullName>1110100035</fullName>
+                <default>false</default>
+                <label>Mr. Nikita Lalwani</label>
+            </value>
+            <value>
+                <fullName>1110100006</fullName>
+                <default>false</default>
+                <label>Mr. Anita R Raut</label>
+            </value>
+            <value>
+                <fullName>1110100016</fullName>
+                <default>false</default>
+                <label>Mr. Lakshmana Kumar M</label>
+            </value>
+            <value>
+                <fullName>1110100023</fullName>
+                <default>false</default>
+                <label>Mr. Sanjay Ramchandra Rane</label>
+            </value>
+            <value>
+                <fullName>1110100031</fullName>
+                <default>false</default>
+                <label>Mr. Rajiv Ranjan</label>
+            </value>
+            <value>
+                <fullName>1110100033</fullName>
+                <default>false</default>
+                <label>Mr. Prerna Raposo</label>
+            </value>
+            <value>
+                <fullName>1110100044</fullName>
+                <default>false</default>
+                <label>Mr. Pardeep Chaudhary</label>
+            </value>
+            <value>
+                <fullName>1110100048</fullName>
+                <default>false</default>
+                <label>Mr. Santosh Dhadge</label>
+            </value>
+            <value>
+                <fullName>1110100050</fullName>
+                <default>false</default>
+                <label>Mr. Deepak Kumar Pandey</label>
+            </value>
+            <value>
+                <fullName>1110100051</fullName>
+                <default>false</default>
+                <label>Mr. Karen Christine Philips</label>
+            </value>
+            <value>
+                <fullName>1110100054</fullName>
+                <default>false</default>
+                <label>Mr. Akhlesh Dubey</label>
+            </value>
+            <value>
+                <fullName>1110100055</fullName>
+                <default>false</default>
+                <label>Mr. Umeshkumar Gupta</label>
+            </value>
+            <value>
+                <fullName>1110100059</fullName>
+                <default>false</default>
+                <label>Ms. SONIYA KADAM</label>
+            </value>
+            <value>
+                <fullName>1110100064</fullName>
+                <default>false</default>
+                <label>Mr. Harshad Raje</label>
+            </value>
+            <value>
+                <fullName>1110100065</fullName>
+                <default>false</default>
+                <label>Mr. Aman Sheth</label>
+            </value>
+            <value>
+                <fullName>1110100066</fullName>
+                <default>false</default>
+                <label>Mr. Harsh Sanjay Dharasandiya</label>
+            </value>
+            <value>
+                <fullName>1110100067</fullName>
+                <default>false</default>
+                <label>Ms. Amruta Sanjay Gangurde</label>
+            </value>
+            <value>
+                <fullName>1110100069</fullName>
+                <default>false</default>
+                <label>Mr. SIDDHESH MANJREKAR</label>
+            </value>
+            <value>
+                <fullName>1120100275</fullName>
+                <default>false</default>
+                <label>Mr. Anirban Ajitkumar Saha</label>
+            </value>
+            <value>
+                <fullName>1140100015</fullName>
+                <default>false</default>
+                <label>Mr. Viral Pravinsinh Limbachiya</label>
+            </value>
+            <value>
+                <fullName>1140100025</fullName>
+                <default>false</default>
+                <label>Mr. Jagvirsinh Jhala</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

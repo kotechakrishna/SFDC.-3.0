@@ -1,0 +1,14 @@
+/* acc-20: compact file rows - icon, title + date/size line on the left, Type on the right */
+.file-row {
+  padding: 0.25rem 0;
+  line-height: 1.25;
+}
+
+.file-type {
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--slds-g-color-neutral-base-30, #444);
+}

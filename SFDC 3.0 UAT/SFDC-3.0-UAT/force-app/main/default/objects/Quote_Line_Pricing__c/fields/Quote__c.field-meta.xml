@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quote__c</fullName>
+    <description>[NEW - Configure Quote] Source: set automatically by Configure Quote. Use: the quote this pricing belongs to (sharing and delete follow the quote).</description>
+    <inlineHelpText>Source: set automatically by Configure Quote. Use: the quote this pricing belongs to (sharing and delete follow the quote).</inlineHelpText>
+    <label>Quote</label>
+    <referenceTo>Quote</referenceTo>
+    <relationshipLabel>Quote Line Pricing</relationshipLabel>
+    <relationshipName>Quote_Line_Pricing</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

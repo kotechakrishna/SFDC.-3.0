@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentName>sampleRequestDispatch</componentName>
+                <identifier>c_sampleRequestDispatch</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>main</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>SampleRequestDispatch</masterLabel>
+    <template>
+        <name>clients:defaultMailAppTemplate</name>
+    </template>
+    <type>MailAppAppPage</type>
+</FlexiPage>

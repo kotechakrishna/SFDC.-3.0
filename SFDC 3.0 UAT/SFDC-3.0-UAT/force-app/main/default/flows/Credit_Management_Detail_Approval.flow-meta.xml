@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Credit_Management_Approval_Process</name>
+        <label>Credit Management Approval Process</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>standard_approvals__ProcSimpleAppvl</actionName>
+        <actionType>requestApproval</actionType>
+        <connector>
+            <targetReference>Is_Approved</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>submitter</name>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>firstApprover</name>
+            <value>
+                <elementReference>Get_User_Matrix.Approver1__r.Username</elementReference>
+            </value>
+        </inputParameters>
+        <isWaitUntilCompleted>true</isWaitUntilCompleted>
+        <nameSegment>standard_approvals__ProcSimpleAppvl</nameSegment>
+        <offset>1</offset>
+        <offsetUnit>Days</offsetUnit>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description>Notifies the Credit Management Detail owner that the record has been approved. Mirrors the Account Send Account Fully Approved Notification email alert.</description>
+        <name>Send_Credit_Management_Detail_Approved_Email</name>
+        <label>Send Credit Management Detail Approved Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Credit_Management_Detail__c.Send_Credit_Management_Detail_Approved_Notification</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Send_Finance_Approval_Notice</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Credit_Management_Detail__c.Send_Credit_Management_Detail_Approved_Notification</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <description>acc-30 Finance approval email to approvers + CSR</description>
+        <name>Send_Finance_Approval_Notice</name>
+        <label>Send Finance Approval Notice</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>FinanceApprovalNotifier</actionName>
+        <actionType>apex</actionType>
+        <faultConnector>
+            <targetReference>Finance_Notice_Failed</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>creditDetailIds</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FinanceApprovalNotifier</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <assignments>
+        <description>acc-30 Quiet end for a failed Finance approval email: the failure is captured and ignored so the approval is never affected.</description>
+        <name>Finance_Notice_Failed</name>
+        <label>Finance Notice Failed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>FinanceNoticeFaultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <customErrors>
+        <description>This element is used to display the error occurred.</description>
+        <name>Display_Error</name>
+        <label>Display Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>After the approval process completes, checks the approvalDecision output of the Process Simple Approval action (Approve or Reject). The approved email is sent only when the decision is Approve.</description>
+        <name>Is_Approved</name>
+        <label>Is Approved</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Not Approved</defaultConnectorLabel>
+        <rules>
+            <name>Is_Approved_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Credit_Management_Approval_Process.approvalDecision</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approve</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Credit_Management_Detail_Approved_Email</targetReference>
+            </connector>
+            <label>Approved</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Check whether an active User Matrix record with Approver1 was found and the record has no approval submission still in progress. A second submission while one is pending errors, so the flow skips instead.</description>
+        <name>Is_Approver_Found</name>
+        <label>Is Approver Found</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Is_Approver_Found_Approver_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_User_Matrix.Approver1__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Pending_Approval_Submission</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Credit_Management_Approval_Process</targetReference>
+            </connector>
+            <label>Approver Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>This decision element is used to check if the Credit Management Detail information is changed or not. A newly created record (no prior values) also qualifies, matching the ISNEW() entry condition.</description>
+        <name>Is_Credit_Management_Info_Changed</name>
+        <label>Is Credit Management Info Changed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Is_Credit_Management_Info_Changed_Yes</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Credit_Segment__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Credit_Group__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Limit_Defined__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Rules__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Risk_Class__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Check_Rule__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Account</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Sends the Credit Management Detail record for approval to Approver1 from User Matrix (matched on the related Account country and the Credit Line and Payment Terms Approval process) when the record is created or any credit field is changed, unless an approval is already in progress. After the approval completes, emails the record owner if the decision was Approve.</description>
+    <environments>Default</environments>
+    <interviewLabel>Credit Management Detail Approval {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Credit Management Detail Approval</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Retrieves the Account related to this Credit Management Detail. Its Country is used to pick the User Matrix approver, as Account Approvals does with the Account&apos;s own Country.</description>
+        <name>Get_Account</name>
+        <label>Get Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_User_Matrix</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Checks whether this Credit Management Detail record already has an approval submission in progress, so the flow does not submit it a second time while the first is pending.</description>
+        <name>Get_Pending_Approval_Submission</name>
+        <label>Get Pending Approval Submission</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Approver_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RelatedRecordId__NotFound</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>InProgress</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ApprovalSubmission</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Finds the active User Matrix rule for Credit Management Detail, matched on the related Account&apos;s Country and the Credit Line and Payment Terms Approval process (same matrix pattern as Account Approvals).</description>
+        <name>Get_User_Matrix</name>
+        <label>Get User Matrix</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Pending_Approval_Submission</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ObjectName__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Credit_Management_Detail__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Country__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.Country__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Process_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Credit Line and Payment Terms Approval</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User_Matrix__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Credit_Management_Info_Changed</targetReference>
+        </connector>
+        <filterFormula>AND(
+NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Credit_Management_Flows__c}),
+OR(
+ISNEW(),
+ISCHANGED({!$Record.Check_Rule__c}),
+ISCHANGED({!$Record.Credit_Block__c}),
+ISCHANGED({!$Record.Credit_Group__c}),
+ISCHANGED({!$Record.Credit_Segment__c}),
+ISCHANGED({!$Record.Limit_Defined__c}),
+ISCHANGED({!$Record.Risk_Class__c}),
+ISCHANGED({!$Record.Rules__c}),
+ISCHANGED({!$Record.Score__c}),
+ISCHANGED({!$Record.Valid_To__c})
+)
+)</filterFormula>
+        <object>Credit_Management_Detail__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>acc-30 Holds the fault message of a failed Finance approval email (not surfaced).</description>
+        <name>FinanceNoticeFaultMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

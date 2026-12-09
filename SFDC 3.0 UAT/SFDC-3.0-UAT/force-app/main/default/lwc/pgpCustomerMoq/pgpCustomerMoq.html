@@ -1,0 +1,32 @@
+<template>
+    <lightning-quick-action-panel header="Customer Selected MOQ">
+        <lightning-spinner lwc:if={loading} alternative-text="Loading" size="small"></lightning-spinner>
+        <div lwc:if={error} class="slds-text-color_error slds-m-bottom_small">{error}</div>
+
+        <template lwc:if={hasOptions}>
+            <p class="slds-m-bottom_small slds-text-color_weak">
+                Record the MOQ tier the customer chose. This is kept on the quote as the
+                Customer Selected MOQ.
+            </p>
+            <lightning-radio-group
+                name="customerMoq"
+                label="MOQ tiers"
+                options={radioOptions}
+                value={selectedId}
+                onchange={handleChange}
+                type="radio">
+            </lightning-radio-group>
+        </template>
+        <template lwc:if={loading}></template>
+        <template lwc:else>
+            <p lwc:if={hasOptions}></p>
+            <p lwc:else class="slds-text-color_weak">This quote has no MOQ tiers to choose from.</p>
+        </template>
+
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={close} class="slds-m-right_x-small"></lightning-button>
+            <lightning-button variant="brand" label="Save" onclick={handleSave}
+                disabled={saving} lwc:if={hasOptions}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

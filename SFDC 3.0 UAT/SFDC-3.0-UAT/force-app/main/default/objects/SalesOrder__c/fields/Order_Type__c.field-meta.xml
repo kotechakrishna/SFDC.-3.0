@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Type__c</fullName>
+    <label>Order Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ZDOM</fullName>
+                <default>false</default>
+                <label>Domestic (SAP)</label>
+            </value>
+            <value>
+                <fullName>ZEXO</fullName>
+                <default>false</default>
+                <label>Export (SAP)</label>
+            </value>
+            <value>
+                <fullName>ZQT</fullName>
+                <default>false</default>
+                <label>Planning Order (SAP)</label>
+            </value>
+            <value>
+                <fullName>ZQC</fullName>
+                <default>false</default>
+                <label>Quantity Contract (SAP)</label>
+            </value>
+            <value>
+                <fullName>ZDLZ</fullName>
+                <default>false</default>
+                <label>Just In Time (SAP)</label>
+            </value>
+            <value>
+                <fullName>ZSCH</fullName>
+                <default>false</default>
+                <label>On Demand Schedule (SAP)</label>
+            </value>
+            <value>
+                <fullName>Domestic</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Domestic</label>
+            </value>
+            <value>
+                <fullName>Export</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Export</label>
+            </value>
+            <value>
+                <fullName>Just In Time</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Just In Time</label>
+            </value>
+            <value>
+                <fullName>On Demand Schedule</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>On Demand Schedule</label>
+            </value>
+            <value>
+                <fullName>Planning Order</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Planning Order</label>
+            </value>
+            <value>
+                <fullName>Quantity Contract</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quantity Contract</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

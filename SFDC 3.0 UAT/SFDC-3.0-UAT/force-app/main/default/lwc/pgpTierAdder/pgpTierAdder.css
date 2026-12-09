@@ -1,0 +1,127 @@
+:host {
+    display: inline-block;
+}
+.trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #0176d3;
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    text-transform: none;
+    letter-spacing: normal;
+    box-shadow: 0 2px 6px rgba(1, 118, 211, 0.3);
+}
+.trigger:hover {
+    background: #014486;
+}
+.trigger:disabled {
+    background: #c9c9c9;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+.plus {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+}
+.panel {
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #0176d3;
+    border-radius: 0.5rem;
+    padding: 10px 12px;
+    box-shadow: 0 4px 14px rgba(1, 118, 211, 0.18);
+    min-width: 320px;
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 400;
+}
+.row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.row .plus {
+    color: #0176d3;
+}
+.qty {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid #c9c9c9;
+    border-radius: 0.25rem;
+    font-size: 13px;
+    text-align: right;
+}
+.qty:focus {
+    border-color: #1b96ff;
+    outline: none;
+    box-shadow: 0 0 3px #0176d3;
+}
+.btn {
+    padding: 6px 12px;
+    border-radius: 0.25rem;
+    border: 1px solid #c9c9c9;
+    background: #ffffff;
+    color: #0176d3;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+.btn.brand {
+    background: #0176d3;
+    border-color: #0176d3;
+    color: #ffffff;
+}
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+.hint,
+.meta {
+    font-size: 11px;
+    color: #54698d;
+}
+.meta {
+    margin-top: 6px;
+}
+.rule {
+    color: #014486;
+    font-weight: 700;
+}
+.chip {
+    border: 1px dashed #0176d3;
+    background: #eef4ff;
+    color: #014486;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+.chip:hover {
+    background: #0176d3;
+    color: #ffffff;
+}
+.err {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #ba0517;
+    font-weight: 600;
+}

@@ -1,0 +1,135 @@
+<template>
+  <!-- acc-46: typed card (Account record pages) — standard SLDS layout -->
+  <template lwc:if={showDocumentType}>
+    <lightning-card title={cardTitle} icon-name="standard:file">
+      <div class="slds-is-relative slds-p-horizontal_medium">
+        <template lwc:if={uploading}>
+          <lightning-spinner alternative-text="Uploading" size="small"></lightning-spinner>
+        </template>
+
+        <lightning-combobox
+          class="slds-m-bottom_small"
+          label="Document Type"
+          placeholder="Select document type"
+          options={documentTypeOptions}
+          value={selectedDocumentType}
+          field-level-help="The type is saved with the file and sent to SAP with the account."
+          disabled={uploading}
+          onchange={handleDocumentTypeChange}
+          required
+        ></lightning-combobox>
+
+        <template lwc:if={isCustomerAql}>
+          <div
+            class="slds-scoped-notification slds-scoped-notification_light slds-media slds-media_center slds-m-bottom_small"
+            role="status"
+          >
+            <div class="slds-media__figure">
+              <lightning-icon icon-name="utility:info" size="x-small" alternative-text="Information"></lightning-icon>
+            </div>
+            <div class="slds-media__body">
+              <p class="slds-text-body_small">
+                Uploading a Customer AQL document sets this account's Customer AQL to Customer.
+              </p>
+            </div>
+          </div>
+        </template>
+
+        <lightning-input
+          type="file"
+          label="File"
+          accept={acceptedFormats}
+          disabled={uploading}
+          onchange={handleFileChange}
+        ></lightning-input>
+        <div class="slds-form-element__help slds-text-color_weak">
+          PDF, DOCX or XLSX, up to {maxFileSizeLabel}
+        </div>
+
+        <template lwc:if={hasSelectedFiles}>
+          <div class="slds-m-top_small">
+            <template for:each={selectedFileItems} for:item="item">
+              <lightning-pill
+                key={item.key}
+                name={item.key}
+                label={item.label}
+                title={item.name}
+                class="slds-m-right_xx-small slds-m-bottom_xx-small"
+                onremove={handleRemoveFile}
+              >
+                <lightning-icon icon-name={item.icon} alternative-text={item.name}></lightning-icon>
+              </lightning-pill>
+            </template>
+          </div>
+        </template>
+
+        <div class="slds-grid slds-grid_align-end slds-m-top_medium">
+          <lightning-button
+            variant="brand"
+            label="Upload"
+            icon-name="utility:upload"
+            disabled={uploadDisabled}
+            onclick={handleUploadFiles}
+          ></lightning-button>
+        </div>
+      </div>
+
+      <!-- acc-20: the Account's files with their document Type (the standard Files list cannot show it) -->
+      <template lwc:if={filesLoaded}>
+        <div class="slds-border_top slds-m-top_medium slds-p-horizontal_medium slds-p-top_small">
+          <h3 class="slds-text-title_bold slds-m-bottom_x-small">{filesHeading}</h3>
+          <template lwc:if={hasAccountFiles}>
+            <ul>
+              <template for:each={accountFileItems} for:item="file">
+                <li key={file.id} class="file-row slds-grid slds-grid_vertical-align-center">
+                  <div class="slds-col slds-media slds-media_center slds-truncate">
+                    <div class="slds-media__figure slds-m-right_x-small">
+                      <lightning-icon icon-name={file.icon} size="x-small" alternative-text={file.extension}></lightning-icon>
+                    </div>
+                    <div class="slds-media__body slds-truncate">
+                      <a href="#" class="slds-truncate" title={file.title} data-id={file.id} onclick={handleOpenFile}>{file.title}</a>
+                      <div class="slds-text-body_small slds-text-color_weak slds-truncate">
+                        <lightning-formatted-date-time
+                          value={file.modifiedDate}
+                          day="2-digit"
+                          month="short"
+                          year="numeric"
+                        ></lightning-formatted-date-time>
+                        <span> • {file.size} • {file.extension}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="slds-col slds-no-flex slds-p-left_small slds-text-align_right file-type" title={file.docTypeLabel}>
+                    {file.docTypeLabel}
+                  </div>
+                </li>
+              </template>
+            </ul>
+            <div class="slds-text-align_center slds-p-vertical_x-small">
+              <a href="#" onclick={handleViewAllFiles}>View All</a>
+            </div>
+          </template>
+          <template lwc:else>
+            <p class="slds-text-body_small slds-text-color_weak slds-p-bottom_small">No files yet.</p>
+          </template>
+        </div>
+      </template>
+    </lightning-card>
+  </template>
+
+  <!-- Order, Credit Mgmt and Experience site: unchanged -->
+  <template lwc:else>
+    <lightning-card title={cardTitle}>
+      <div class="slds-p-around_medium">
+        <input type="file" accept={acceptedFormats} onchange={handleFileChange} />
+        <div class="slds-m-top_medium">
+          <lightning-button
+            label="Upload"
+            onclick={handleUploadFiles}
+            class="slds-m-top_small"
+          ></lightning-button>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+</template>

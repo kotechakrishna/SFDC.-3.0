@@ -1,0 +1,76 @@
+.stepper {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 8px;
+}
+.step {
+    display: flex;
+    align-items: center;
+}
+.dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    border: 2px solid #d8dde6;
+    color: #706e6b;
+    background: #ffffff;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+    font-family: inherit;
+    transition: transform 0.15s;
+}
+.dot:hover {
+    transform: scale(1.08);
+}
+.dot.done {
+    background: #2e844a;
+    border-color: #2e844a;
+    color: #ffffff;
+}
+.dot.now {
+    background: #0176d3;
+    border-color: #0176d3;
+    color: #ffffff;
+}
+.line {
+    width: 60px;
+    height: 2px;
+    background: #d8dde6;
+    margin: 0 4px;
+}
+.line.done {
+    background: #2e844a;
+}
+@media (max-width: 480px) {
+    .line {
+        width: 24px;
+    }
+}
+
+/* ===== Light Salesforce theme (05-Oct-2026): standard SLDS greys, no dark or bright fills ===== */
+.dot { border: 1px solid #c9c9c9; color: #444444; }
+.dot.done { background: #ebf7e6; border-color: #b6dfb0; color: #2e844a; }
+.dot.now { background: #eef4ff; border-color: #1b96ff; color: #014486; }
+.line { background: #e5e5e5; }
+.line.done { background: #b6dfb0; }
+
+/* ===== Soft tint (05-Oct-2026 b): light SLDS blue on headers / totals - not white, no navy or bright fills ===== */
+.dot { background: #f0f5fc; border-color: #b8cfee; color: #032d60; }
+
+/* ===== Current step stands out (06-Oct-2026): solid brand blue + ring; others stay light ===== */
+.dot { background: #ffffff; border: 1px solid #b8cfee; color: #3e5a7d; }
+.dot.done { background: #ebf7e6; border-color: #91c98a; color: #2e844a; }
+.dot.now {
+    background: #0176d3;
+    border: 1px solid #0176d3;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px #c9dcf5;
+    transform: scale(1.1);
+}

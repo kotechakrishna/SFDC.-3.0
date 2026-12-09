@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reapproval_Applies__c</fullName>
+    <description>True when changing Payment Terms / Incoterms on this record sends the account for re-approval (acc-58): the account is SAP-synced (Account Number set) and not already pending approval. Drives the warning on the record page and edit screens.</description>
+    <formula>NOT(ISBLANK(Account__r.AccountNumber)) &amp;&amp; NOT(ISPICKVAL(Account__r.Approval_Status__c, &quot;Submitted For Approval&quot;)) &amp;&amp; NOT(ISPICKVAL(Account__r.Approval_Status__c, &quot;Under Secondary Approval&quot;)) &amp;&amp; NOT(ISPICKVAL(Account__r.Approval_Status__c, &quot;Under Final Approval&quot;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>True when changing Payment Terms / Incoterms here sends the account for re-approval (acc-58)</inlineHelpText>
+    <label>Re-approval applies</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

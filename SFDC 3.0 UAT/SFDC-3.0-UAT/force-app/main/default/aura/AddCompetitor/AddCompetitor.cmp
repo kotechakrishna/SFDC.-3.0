@@ -1,0 +1,12 @@
+<aura:component implements="force:hasRecordId,flexipage:availableForRecordHome,force:appHostable,lightning:isUrlAddressable">
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="mode" type="String" />
+    <aura:attribute name="ready" type="Boolean" default="false" />
+    <aura:attribute name="pageReference" type="Object" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.doInit}" />
+    <!-- ready toggle re-creates the LWC when the cached tab is reused for Add vs Edit -->
+    <aura:if isTrue="{!v.ready}">
+        <c:pgpCompetitorDetails recordId="{!v.recordId}" mode="{!v.mode}"/>
+    </aura:if>
+</aura:component>

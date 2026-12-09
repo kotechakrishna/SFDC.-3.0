@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hot_Foil_Price__c</fullName>
+    <description>[NEW - Configure Quote] Source: SAP / costing, or entered manually. Use: hot foil stamping price per 1000 pcs.</description>
+    <inlineHelpText>Source: SAP / costing, or entered manually. Use: hot foil stamping price per 1000 pcs.</inlineHelpText>
+    <label>Hot Foil Price</label>
+    <precision>16</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

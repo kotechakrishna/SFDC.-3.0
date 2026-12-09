@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SAP_Partner_Synced__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>True once the Sold-To that owns this Sales Area was synced to SAP with this partner function (Sync Partner Functions on the Entity), or when the partner came from SAP, or when the partner is the Sold-To itself with a SAP code. Reset to false when Business Partner, Partner Function or Sales Area changes. Set only by PartnerFunctionSyncService.</description>
+    <inlineHelpText>Checked once this partner function has been pushed to SAP. Set by the system.</inlineHelpText>
+    <label>SAP partner synced</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

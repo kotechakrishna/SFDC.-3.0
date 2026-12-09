@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Name_Field__c</fullName>
+    <description>Optional API name of the field on this object that holds its display &quot;name&quot; (e.g. Name for Lead/Account/Opportunity). Drives the Generic Owner Manager&apos;s record search box: GenericOwnerManagerController always queries this field and flattens it into every row under this same key, so the LWC can filter client-side without any object-specific code. Must be a simple field on the object itself (no relationship/dotted path). Leave blank to default to &quot;Name&quot;, which covers every standard/custom object using the platform&apos;s normal Name field convention.</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Name Field</label>
+    <length>100</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

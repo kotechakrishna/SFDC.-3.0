@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Show_Currency_Symbol__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>[NEW - Configure Quote] When ON, money values show the currency symbol (Rs. / $) beside them on the quote screens, PDF and email. When OFF (default), only the number is shown. One org-wide flag. (17-Nov-2026)</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Show Currency Symbol</label>
+    <type>Checkbox</type>
+</CustomField>

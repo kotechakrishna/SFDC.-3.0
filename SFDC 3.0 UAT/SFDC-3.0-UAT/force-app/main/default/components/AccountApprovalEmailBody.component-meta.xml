@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexComponent xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>Body of the Account Approval Request email template (account details, commercial and credit information, sales recommendation, document links, Accept / Reject buttons).</description>
+    <label>Account Approval Email Body</label>
+</ApexComponent>

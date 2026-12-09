@@ -1,0 +1,253 @@
+<template>
+  <div class="aie-container">
+    <!-- Spinner overlay -->
+    <template if:true={isBusy}>
+      <lightning-spinner
+        alternative-text={spinnerText}
+        size="medium"
+        class="aie-spinner"
+      ></lightning-spinner>
+    </template>
+
+    <!-- Page header -->
+    <div class="slds-page-header aie-header">
+      <div class="slds-page-header__row">
+        <div class="slds-page-header__col-title">
+          <div class="slds-media">
+            <div class="slds-media__figure">
+              <lightning-icon
+                icon-name="standard:account"
+                size="medium"
+              ></lightning-icon>
+            </div>
+            <div class="slds-media__body">
+              <h1 class="slds-page-header__title slds-truncate">
+                Account Update and Export
+              </h1>
+              <p class="slds-page-header__name-meta">{headerSubtitle}</p>
+            </div>
+          </div>
+        </div>
+        <div class="slds-page-header__col-actions">
+          <lightning-button
+            label="Refresh"
+            icon-name="utility:refresh"
+            onclick={handleRefresh}
+          ></lightning-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export-only notice (Account Status doesn't allow CSV updates) -->
+    <template if:true={isExportOnly}>
+      <div class="aie-export-only-banner">
+        <lightning-icon
+          icon-name="utility:lock"
+          size="x-small"
+        ></lightning-icon>
+        <span>{exportOnlyMessage}</span>
+      </div>
+    </template>
+
+    <div class="slds-grid slds-gutters_large slds-wrap aie-main-row">
+      <!-- Upload CSV/Excel card: only for statuses that allow updates -->
+      <template if:true={canUpdate}>
+        <div
+          class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 aie-equal-col"
+        >
+          <div class="slds-card aie-card aie-upload-card">
+            <div class="slds-card__header slds-grid">
+              <header
+                class="slds-media slds-media_center slds-has-flexi-truncate"
+              >
+                <div class="slds-media__figure">
+                  <lightning-icon
+                    icon-name="utility:upload"
+                    size="small"
+                  ></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                  <h2 class="slds-card__header-title">Upload CSV/Excel</h2>
+                </div>
+              </header>
+            </div>
+            <div class="slds-card__body slds-card__body_inner aie-card-body">
+              <div
+                class={dropZoneClass}
+                ondragover={handleDragOver}
+                ondragleave={handleDragLeave}
+                ondrop={handleDrop}
+                onclick={handleBrowseClick}
+              >
+                <div class="aie-drop-icon-wrap">
+                  <lightning-icon
+                    icon-name="utility:upload"
+                    size="small"
+                    variant="inverse"
+                  ></lightning-icon>
+                </div>
+                <p class="aie-drop-text">
+                  Drag and drop a CSV or Excel file here, or click to browse
+                </p>
+                <p class="aie-drop-subtext">
+                  Accepts .csv, .xls, or .xlsx ; updates only this Account.
+                </p>
+                <p class="aie-drop-subtext">
+                  Account Name and Owner cannot be updated through this tool
+                </p>
+                <template if:true={selectedFileName}>
+                  <div class="aie-file-chip">
+                    <lightning-icon
+                      icon-name="utility:file"
+                      size="x-small"
+                    ></lightning-icon>
+                    <span class="aie-file-name">{selectedFileName}</span>
+                  </div>
+                </template>
+              </div>
+              <input
+                type="file"
+                class="aie-hidden-input"
+                accept=".csv,.xls,.xlsx"
+                onchange={handleFileSelected}
+              />
+
+              <div class="aie-import-actions">
+                <div class="aie-import-actions-left">
+                  <p class="aie-records-count">
+                    Records parsed: <strong>{totalRecords}</strong>
+                  </p>
+                  <a
+                    href="javascript:void(0);"
+                    class="aie-template-link"
+                    onclick={handleDownloadTemplate}
+                    >Download CSV template</a
+                  >
+                </div>
+                <lightning-button
+                  variant="brand"
+                  label="Update Account"
+                  icon-name="utility:upload"
+                  onclick={handleUpdateClick}
+                  disabled={isUpdateDisabled}
+                  class="aie-primary-button"
+                >
+                </lightning-button>
+              </div>
+
+              <p class="aie-template-note">
+                <lightning-icon
+                  icon-name="utility:info"
+                  size="xx-small"
+                ></lightning-icon>
+                <span
+                  >Transactional data fields are not included in the CSV
+                  template.</span
+                >
+              </p>
+
+              <template if:true={hasResults}>
+                <div class="aie-results">
+                  <template if:true={hasFailures}>
+                    <h3 class="slds-text-heading_small slds-m-bottom_x-small">
+                      Validation &amp; Update Errors
+                    </h3>
+                    <table
+                      class="slds-table slds-table_bordered slds-table_cell-buffer aie-error-table"
+                    >
+                      <thead>
+                        <tr>
+                          <th scope="col">Row #</th>
+                          <th scope="col">Error Message</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <template for:each={failedResults} for:item="row">
+                          <tr key={row.rowNumber}>
+                            <td>{row.rowNumber}</td>
+                            <td>{row.errorMessage}</td>
+                          </tr>
+                        </template>
+                      </tbody>
+                    </table>
+                  </template>
+                  <template if:false={hasFailures}>
+                    <div class="aie-success-banner">
+                      <lightning-icon
+                        icon-name="utility:success"
+                        size="x-small"
+                        variant="success"
+                      ></lightning-icon>
+                      <span>Account updated successfully.</span>
+                    </div>
+                  </template>
+                </div>
+              </template>
+              <div class="aie-spacer"></div>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- Download PDF card -->
+      <div class={pdfColumnClass}>
+        <div class="slds-card aie-card aie-compact-card">
+          <div class="slds-card__header slds-grid">
+            <header
+              class="slds-media slds-media_center slds-has-flexi-truncate"
+            >
+              <div class="slds-media__figure">
+                <lightning-icon
+                  icon-name="utility:download"
+                  size="small"
+                ></lightning-icon>
+              </div>
+              <div class="slds-media__body">
+                <h2 class="slds-card__header-title">Download PDF</h2>
+              </div>
+            </header>
+          </div>
+          <div class="slds-card__body slds-card__body_inner aie-card-body">
+            <p class="aie-compact-desc">
+              Click Download PDF to export the Account Details as a PDF.
+            </p>
+
+            <template if:true={hasPdfFieldPreview}>
+              <div class="aie-pdf-preview">
+                <lightning-icon
+                  icon-name="utility:filter"
+                  size="xx-small"
+                ></lightning-icon>
+                <span
+                  ><strong>{pdfFieldCount}</strong> field(s) from the
+                  “{pdfFieldSetLabel}” field set will be included.</span
+                >
+              </div>
+            </template>
+            <template if:true={hasPdfPreviewError}>
+              <div class="aie-pdf-preview aie-pdf-preview-error">
+                <lightning-icon
+                  icon-name="utility:warning"
+                  size="xx-small"
+                  variant="warning"
+                ></lightning-icon>
+                <span>{pdfPreviewErrorMessage}</span>
+              </div>
+            </template>
+            <div class="aie-spacer"></div>
+
+            <lightning-button
+              variant="brand"
+              label="Download PDF"
+              icon-name="utility:download"
+              onclick={handleDownloadPdf}
+              disabled={isDownloadPdfDisabled}
+              class="aie-primary-button"
+            >
+            </lightning-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

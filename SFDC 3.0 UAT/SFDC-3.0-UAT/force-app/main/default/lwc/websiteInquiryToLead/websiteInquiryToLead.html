@@ -1,0 +1,145 @@
+<template>
+    <!-- Shares the Outlook pane with other components: renders nothing on emails that are not inquiries -->
+    <div class="wi-container" lwc:if={isVisible}>
+
+        <template lwc:if={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+
+
+        <!-- Parse failure -->
+        <template lwc:if={isError}>
+            <div class="slds-text-color_error slds-text-body_small slds-m-bottom_small">{errorMessage}</div>
+            <lightning-button label="Try Again" onclick={handleRetry}></lightning-button>
+        </template>
+
+        <!-- Editable preview -->
+        <template lwc:if={isForm}>
+            <div class="wi-title slds-m-bottom_x-small">
+                <lightning-icon icon-name="standard:lead" size="small" class="slds-m-right_x-small"></lightning-icon>
+                <span class="slds-text-heading_small">Website Inquiry</span>
+            </div>
+            <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">
+                Review the details, select a Lead Type, then Accept to create the Lead.
+            </p>
+
+            <template lwc:if={configError}>
+                <div class="slds-text-color_error slds-text-body_small slds-m-bottom_small">{configError}</div>
+            </template>
+            <template lwc:if={isFormWaitingForConfig}>
+                <p class="slds-text-body_small slds-text-color_weak">Loading form...</p>
+            </template>
+
+            <template lwc:if={isFormReady}>
+                <lightning-input label="First Name" data-field="firstName" value={lead.firstName}
+                    max-length="40" onchange={handleFieldChange}></lightning-input>
+                <lightning-input label="Last Name" data-field="lastName" value={lead.lastName}
+                    max-length="80" required onchange={handleFieldChange}></lightning-input>
+                <lightning-input label="Company" data-field="company" value={lead.company}
+                    max-length="255" onchange={handleFieldChange}></lightning-input>
+                <lightning-input type="email" label="Email" data-field="email" value={lead.email}
+                    max-length="80" onchange={handleFieldChange}></lightning-input>
+                <lightning-input type="tel" label="Mobile" data-field="mobile" value={lead.mobile}
+                    max-length="40" onchange={handleFieldChange}></lightning-input>
+                <template lwc:if={showPhone}>
+                    <lightning-input type="tel" label="Phone" data-field="phone" value={lead.phone}
+                        max-length="40" onchange={handleFieldChange}></lightning-input>
+                </template>
+                <lightning-combobox label="Line of Business" data-field="lob" value={lead.lob}
+                    options={lobOptions} placeholder="Select Line of Business" required
+                    onchange={handleFieldChange}></lightning-combobox>
+                <template lwc:if={showLobHint}>
+                    <p class="slds-text-body_small slds-text-color_weak">{lobHint}</p>
+                </template>
+                <lightning-combobox label="Lead Type" data-field="leadType" value={lead.leadType}
+                    options={leadTypeOptions} placeholder="Select Lead Type" required
+                    onchange={handleFieldChange}></lightning-combobox>
+                <template lwc:if={showWebsite}>
+                    <lightning-input label="Company Website" data-field="website" value={lead.website}
+                        max-length="255" onchange={handleFieldChange}></lightning-input>
+                </template>
+                <template lwc:if={showCity}>
+                    <lightning-input label="City" data-field="city" value={lead.city}
+                        max-length="40" onchange={handleFieldChange}></lightning-input>
+                </template>
+                <template lwc:if={showRequiredQuantity}>
+                    <lightning-input label="Required Quantity" data-field="requiredQuantity" value={lead.requiredQuantity}
+                        max-length="50" onchange={handleFieldChange}></lightning-input>
+                </template>
+                <template lwc:if={showInterestedIn}>
+                    <lightning-input label="Interested In" data-field="interestedIn" value={lead.interestedIn}
+                        max-length="100" onchange={handleFieldChange}></lightning-input>
+                </template>
+                <lightning-combobox label="Country" data-field="country" value={lead.country}
+                    options={countryOptions} placeholder="Select Country"
+                    onchange={handleFieldChange}></lightning-combobox>
+                <template lwc:if={showCountryWarning}>
+                    <p class="slds-text-body_small wi-warning">This country is not a standard country; Lead assignment will use your user country.</p>
+                </template>
+                <lightning-input label="Lead Source" value={leadSourceLabel} read-only></lightning-input>
+                <lightning-textarea label="Description" data-field="description" value={lead.description}
+                    onchange={handleFieldChange}></lightning-textarea>
+
+                <template lwc:if={errorMessage}>
+                    <div class="slds-text-color_error slds-text-body_small slds-m-top_x-small">{errorMessage}</div>
+                </template>
+
+                <div class="wi-actions slds-m-top_small">
+                    <lightning-button variant="brand" label="Accept" onclick={handleAccept}
+                        disabled={disableActions} class="slds-m-right_x-small"></lightning-button>
+                    <lightning-button variant="neutral" label="Reject" onclick={handleReject}
+                        disabled={disableActions}></lightning-button>
+                </div>
+            </template>
+        </template>
+
+        <!-- Possible duplicates -->
+        <template lwc:if={isDuplicates}>
+            <div class="wi-title slds-m-bottom_x-small">
+                <lightning-icon icon-name="utility:warning" variant="warning" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                <span class="slds-text-heading_small">{duplicateHeading}</span>
+            </div>
+            <ul lwc:if={hasVisibleDuplicates} class="slds-m-bottom_small">
+                <template for:each={duplicates} for:item="dup">
+                    <li key={dup.id} class="wi-dup slds-p-vertical_x-small">
+                        <a href={dup.url} target="_blank" rel="noopener noreferrer" class="slds-text-title_bold">{dup.name}</a>
+                        <span class="slds-text-body_small slds-text-color_weak"> ({dup.objectType})</span>
+                        <div class="slds-text-body_small">{dup.displayCompany}</div>
+                        <div class="slds-text-body_small">{dup.displayEmail}</div>
+                        <div class="slds-text-body_small slds-text-color_weak">Owner: {dup.ownerName}</div>
+                    </li>
+                </template>
+            </ul>
+            <template lwc:if={hasHiddenDuplicates}>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">{hiddenDuplicateText}</p>
+            </template>
+            <template lwc:if={errorMessage}>
+                <div class="slds-text-color_error slds-text-body_small slds-m-bottom_small">{errorMessage}</div>
+            </template>
+            <div class="wi-actions">
+                <template lwc:if={canCreateAnyway}>
+                    <lightning-button variant="brand" label="Create Anyway" onclick={handleCreateAnyway}
+                        disabled={disableActions} class="slds-m-right_x-small"></lightning-button>
+                </template>
+                <lightning-button variant="neutral" label="Cancel" onclick={handleCancelDuplicates}
+                    disabled={disableActions}></lightning-button>
+            </div>
+        </template>
+
+        <!-- Created -->
+        <template lwc:if={isSuccess}>
+            <div class="wi-title slds-m-bottom_x-small">
+                <lightning-icon icon-name="utility:success" variant="success" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                <span class="slds-text-heading_small">Lead created</span>
+            </div>
+            <p class="slds-text-body_small slds-m-bottom_x-small">{successMessage}</p>
+            <a href={leadUrl} target="_blank" rel="noopener noreferrer">{leadLinkLabel}</a>
+        </template>
+
+        <!-- Rejected -->
+        <template lwc:if={isRejected}>
+            <p class="slds-text-body_small slds-m-bottom_small">Inquiry rejected — no Lead was created.</p>
+            <lightning-button variant="base" label="Undo" onclick={handleUndoReject}></lightning-button>
+        </template>
+    </div>
+</template>

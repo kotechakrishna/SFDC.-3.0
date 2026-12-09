@@ -1,0 +1,56 @@
+<template>
+    <c-pgp-section title="Branch Account Contacts" expanded flush>
+        <span slot="badge" class="count">{countLabel}</span>
+        <div slot="actions" class="search">
+            <lightning-icon icon-name="utility:search" size="xx-small" class="sicon"></lightning-icon>
+            <input type="search" placeholder="Search contacts..." aria-label="Search contacts" value={searchTerm} oninput={handleSearch} />
+        </div>
+
+        <div class="scroll" style={scrollStyle}>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <template for:each={viewColumns} for:item="c">
+                            <th key={c.key} scope="col" aria-sort={c.ariaSort}>
+                                <button type="button" class="sort" data-key={c.key} onclick={handleSort}>
+                                    <span>{c.label}</span>
+                                    <lightning-icon lwc:if={c.icon} icon-name={c.icon} size="xx-small" class="sarrow"></lightning-icon>
+                                </button>
+                            </th>
+                        </template>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={visibleRows} for:item="r">
+                        <tr key={r.key}>
+                            <td>
+                                <div class="who">
+                                    <span class="avatar" style={r.avatarStyle}>{r.initials}</span>
+                                    <a href={r.contactUrl} target="_blank" class="lnk strong">{r.contactName}</a>
+                                </div>
+                            </td>
+                            <td><a href={r.accountUrl} target="_blank" class="lnk">{r.accountName}</a></td>
+                            <td>
+                                <span lwc:if={r.roleLabel} class={r.roleClass}>{r.roleLabel}</span>
+                                <span lwc:else class="dash">&mdash;</span>
+                            </td>
+                            <td>
+                                <a lwc:if={r.emailHref} href={r.emailHref} class="lnk">{r.email}</a>
+                                <span lwc:else class="dash">&mdash;</span>
+                            </td>
+                            <td>
+                                <a lwc:if={r.mobileHref} href={r.mobileHref} class="lnk nowrap">{r.mobilePhone}</a>
+                                <span lwc:else class="dash">&mdash;</span>
+                            </td>
+                            <td>
+                                <a lwc:if={r.phoneHref} href={r.phoneHref} class="lnk nowrap">{r.phone}</a>
+                                <span lwc:else class="dash">&mdash;</span>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+            <div lwc:if={isEmpty} class="empty">{emptyText}</div>
+        </div>
+    </c-pgp-section>
+</template>

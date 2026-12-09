@@ -1,0 +1,10 @@
+<aura:component implements="lightning:actionOverride,lightning:isUrlAddressable">
+    <aura:attribute name="salesAreaId" type="String" default="" />
+    <aura:attribute name="businessPartnerId" type="String" default="" />
+    <aura:attribute name="isReady" type="Boolean" default="false" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.doInit}" />
+    <aura:if isTrue="{!v.isReady}">
+        <c:partnerFunctionCreate salesAreaId="{!v.salesAreaId}" businessPartnerId="{!v.businessPartnerId}" />
+    </aura:if>
+</aura:component>

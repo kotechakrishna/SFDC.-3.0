@@ -1,0 +1,125 @@
+<!-- customerMaterialInfo.html: Displays SAP customer-material info (customer part numbers per material) for an Account. -->
+<!-- Used on the Account record page (auto-fetch by Account Number) and as a standalone tab (customer number search box). -->
+<template>
+    <lightning-card title={cardTitle} icon-name={cardIcon}>
+        <!-- Expand button - opens the results in a modal -->
+        <lightning-button-icon
+            icon-name="utility:expand"
+            alternative-text="Expand"
+            slot="actions"
+            class="slds-m-right_xx-small"
+            onclick={handleExpand}>
+        </lightning-button-icon>
+
+        <!-- Refresh button -->
+        <lightning-button-icon
+            icon-name="utility:refresh"
+            alternative-text="Refresh"
+            slot="actions"
+            onclick={handleRefresh}>
+        </lightning-button-icon>
+
+        <div class="slds-p-around_medium">
+            <!-- Loading spinner -->
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <!-- Inline error message banner -->
+            <template lwc:if={hasError}>
+                    <h2 class="slds-text-heading_small">{errorMessage}</h2>
+            </template>
+
+            <!-- Tab Mode: Customer number search box and search button -->
+            <template lwc:if={isTabMode}>
+                <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_medium">
+                    <!-- Customer number input (I_CUSTOMER, char10) -->
+                    <div class="slds-col slds-size_8-of-12">
+                        <lightning-input
+                            type="text"
+                            label="Customer Number"
+                            placeholder="Enter SAP customer number"
+                            field-level-help="Enter the SAP customer number (Account Number) to list its customer material info records."
+                            max-length="10"
+                            value={customerNumber}
+                            onchange={handleCustomerNumberChange}
+                            onkeyup={handleKeyUp}>
+                        </lightning-input>
+                    </div>
+                    <!-- Search button -->
+                    <div class="slds-col slds-size_4-of-12">
+                        <lightning-button
+                            label="Search"
+                            variant="brand"
+                            onclick={handleSearch}
+                            disabled={isSearchDisabled}
+                            class="search-button">
+                        </lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Results datatable -->
+            <template lwc:if={hasResults}>
+                <lightning-datatable
+                    key-field="id"
+                    data={materialData}
+                    columns={columns}
+                    hide-checkbox-column
+                    wrap-table-header="all">
+                </lightning-datatable>
+            </template>
+
+            <!-- No results info message -->
+            <template lwc:if={showNoResults}>
+                <div class="slds-align_absolute-center slds-p-around_large slds-text-color_weak">
+                    {noResultsMessage}
+                </div>
+            </template>
+        </div>
+
+        <!-- Expanded view modal - reuses the already-fetched materialData -->
+        <template lwc:if={isModalOpen}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                aria-label={cardTitle}
+                class="slds-modal slds-fade-in-open slds-modal_large"
+                onkeydown={handleModalKeyDown}>
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                        <h2 class="slds-text-heading_medium slds-hyphenate">{cardTitle}</h2>
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            variant="bare"
+                            size="large"
+                            onclick={handleCloseModal}>
+                        </lightning-button-icon>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <template lwc:if={hasResults}>
+                            <!-- Height fits the rows (capped at 60vh) so rows scroll under sticky headers and the horizontal scrollbar stays visible -->
+                            <div class="modal-table-container" style={modalTableStyle}>
+                                <lightning-datatable
+                                    key-field="id"
+                                    data={materialData}
+                                    columns={columns}
+                                    hide-checkbox-column
+                                    wrap-table-header="all">
+                                </lightning-datatable>
+                            </div>
+                        </template>
+                        <template lwc:else>
+                            <div class="slds-align_absolute-center slds-p-around_large slds-text-color_weak">
+                                {noResultsMessage}
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+    </lightning-card>
+</template>

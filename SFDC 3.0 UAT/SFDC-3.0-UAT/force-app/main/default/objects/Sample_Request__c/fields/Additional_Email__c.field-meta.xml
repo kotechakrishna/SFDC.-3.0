@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Additional_Email__c</fullName>
+    <description>Comma-separated list of additional email addresses to CC on sample request notifications (Requested and Cancelled emails). These recipients receive a copy alongside the Sample Manager.</description>
+    <inlineHelpText>Enter one or more email addresses separated by commas (e.g. user1@example.com, user2@example.com). These will be CC&apos;d on request and cancellation notification emails.</inlineHelpText>
+    <label>Additional Email</label>
+    <length>1000</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>2</visibleLines>
+</CustomField>

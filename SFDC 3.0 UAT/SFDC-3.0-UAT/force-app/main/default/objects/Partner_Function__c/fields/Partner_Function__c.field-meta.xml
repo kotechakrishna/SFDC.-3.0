@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Function__c</fullName>
+    <description>SAP partner function assigned to the business partner for the sales area.</description>
+    <inlineHelpText>Select the SAP partner function (e.g. Sold-to, Ship-to, Bill-to, Payer).</inlineHelpText>
+    <label>Partner Function</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>A1</fullName>
+                <default>false</default>
+                <label>A1 - Contact person</label>
+            </value>
+            <value>
+                <fullName>AA</fullName>
+                <default>false</default>
+                <label>AA - SP Contract rel. ord</label>
+            </value>
+            <value>
+                <fullName>SP</fullName>
+                <default>false</default>
+                <label>SP - Sold-to party</label>
+            </value>
+            <value>
+                <fullName>CP</fullName>
+                <default>false</default>
+                <label>CP - Contact person</label>
+            </value>
+            <value>
+                <fullName>AW</fullName>
+                <default>false</default>
+                <label>AW - SH Contract rel. ord</label>
+            </value>
+            <value>
+                <fullName>BC</fullName>
+                <default>false</default>
+                <label>BC - Back up CSR</label>
+            </value>
+            <value>
+                <fullName>BH</fullName>
+                <default>false</default>
+                <label>BH - Business Unit head</label>
+            </value>
+            <value>
+                <fullName>BS</fullName>
+                <default>false</default>
+                <label>BS - Back up Sales</label>
+            </value>
+            <value>
+                <fullName>C1</fullName>
+                <default>false</default>
+                <label>C1 - Commission Agent</label>
+            </value>
+            <value>
+                <fullName>ED</fullName>
+                <default>false</default>
+                <label>ED - EDI mail recipient</label>
+            </value>
+            <value>
+                <fullName>BU</fullName>
+                <default>false</default>
+                <label>BU - Buyer</label>
+            </value>
+            <value>
+                <fullName>EU</fullName>
+                <default>false</default>
+                <label>EU - Enduser for F.Trade</label>
+            </value>
+            <value>
+                <fullName>ES</fullName>
+                <default>false</default>
+                <label>ES - External Agent</label>
+            </value>
+            <value>
+                <fullName>GC</fullName>
+                <default>false</default>
+                <label>GC - Group Customer</label>
+            </value>
+            <value>
+                <fullName>VN</fullName>
+                <default>false</default>
+                <label>VN - Vendor</label>
+            </value>
+            <value>
+                <fullName>Q1</fullName>
+                <default>false</default>
+                <label>Q1 - QtyCertRec/shpTo pt</label>
+            </value>
+            <value>
+                <fullName>Q2</fullName>
+                <default>false</default>
+                <label>Q2 - QtyCertRec/soldTo pt</label>
+            </value>
+            <value>
+                <fullName>QA</fullName>
+                <default>false</default>
+                <label>QA - Quality Rep.</label>
+            </value>
+            <value>
+                <fullName>BP</fullName>
+                <default>false</default>
+                <label>BP - Bill-to party</label>
+            </value>
+            <value>
+                <fullName>PY</fullName>
+                <default>false</default>
+                <label>PY - Payer</label>
+            </value>
+            <value>
+                <fullName>SA</fullName>
+                <default>false</default>
+                <label>SA - Sales Agent</label>
+            </value>
+            <value>
+                <fullName>SB</fullName>
+                <default>false</default>
+                <label>SB - Spec.stock partner</label>
+            </value>
+            <value>
+                <fullName>CR</fullName>
+                <default>false</default>
+                <label>CR - Forwarding Agent</label>
+            </value>
+            <value>
+                <fullName>SR</fullName>
+                <default>false</default>
+                <label>SR - Sales Rep</label>
+            </value>
+            <value>
+                <fullName>TK</fullName>
+                <default>false</default>
+                <label>TK - TK</label>
+            </value>
+            <value>
+                <fullName>UC</fullName>
+                <default>false</default>
+                <label>UC - CSR</label>
+            </value>
+            <value>
+                <fullName>SH</fullName>
+                <default>false</default>
+                <label>SH - Ship-to party</label>
+            </value>
+            <value>
+                <fullName>ZQ</fullName>
+                <default>false</default>
+                <label>ZQ - Quality Service Rep</label>
+            </value>
+            <value>
+                <fullName>ZT</fullName>
+                <default>false</default>
+                <label>ZT - Freight Bill to</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

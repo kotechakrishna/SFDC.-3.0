@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>ShamoniSharingByCP_Lead</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Records sharing as per LOB-CP for Shamoni</description>
+        <label>ShamoniSharingByCP_Lead</label>
+        <sharedTo>
+            <managers>shamoni.mulay@pgpfirst.com.pgp</managers>
+        </sharedTo>
+        <criteriaItems>
+            <field>LOB__c</field>
+            <operation>equals</operation>
+            <value>Cosmetic &amp; Perfume (CP)</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>Edit_access_to_Gautam</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Edit access to Gautam</label>
+        <sharedTo>
+            <managers>gautam.savkar@pgpfirst.com.pgp</managers>
+        </sharedTo>
+        <sharedFrom>
+            <group>Doug_Team</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Read_Only</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Lead Read Only</label>
+        <sharedTo>
+            <group>Master_Visibility_Access</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Doug_Team</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Shakthi</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Shakthi</label>
+        <sharedTo>
+            <managers>shakti.shenava@pgpfirst.com</managers>
+        </sharedTo>
+        <sharedFrom>
+            <group>Master_Visibility_Access</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Sharing_Edit_access_with_Jatin</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Sharing Edit access with Jatin</label>
+        <sharedTo>
+            <managers>jatin.arora@pgpfirst.com.pgp</managers>
+        </sharedTo>
+        <sharedFrom>
+            <group>Doug_Team</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

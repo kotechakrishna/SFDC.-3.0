@@ -1,0 +1,61 @@
+<template>
+    <template lwc:if={showLabel}>
+        <label class="slds-form-element__label" for={inputId}>{label}</label>
+    </template>
+    <div class={comboboxClass}>
+        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+            <template lwc:if={isSearching}>
+                <lightning-icon icon-name="utility:spinner" size="x-small" class="gom-lookup-icon"></lightning-icon>
+            </template>
+            <input
+                id={inputId}
+                type="text"
+                class="slds-input slds-combobox__input"
+                placeholder={placeholder}
+                value={searchTerm}
+                disabled={disabled}
+                onfocus={handleFocus}
+                onblur={handleBlur}
+                oninput={handleInput}
+                autocomplete="off"
+            />
+            <template lwc:if={selectedOwnerId}>
+                <button class="slds-button slds-button_icon gom-lookup-clear" title="Clear selection" onclick={handleClearClick}>
+                    <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                </button>
+            </template>
+        </div>
+        <template lwc:if={showDropdown}>
+            <div class="gom-lookup-dropdown" role="listbox">
+                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                    <template lwc:if={hasSuggestions}>
+                        <template for:each={suggestions} for:item="user">
+                            <li key={user.userId} class="slds-listbox__item" role="presentation">
+                                <div
+                                    class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small gom-lookup-option"
+                                    data-id={user.userId}
+                                    data-name={user.name}
+                                    onmousedown={handleSelect}
+                                >
+                                    <span class="slds-media__figure slds-listbox__option-icon">
+                                        <lightning-icon icon-name={resultIconName} size="x-small"></lightning-icon>
+                                    </span>
+                                    <span class="slds-media__body">
+                                        <span class="slds-truncate">{user.name}</span>
+                                    </span>
+                                </div>
+                            </li>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <li class="slds-listbox__item" role="presentation">
+                            <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small">
+                                <span class="slds-text-color_weak slds-p-around_x-small">{noResultsText}</span>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+    </div>
+</template>

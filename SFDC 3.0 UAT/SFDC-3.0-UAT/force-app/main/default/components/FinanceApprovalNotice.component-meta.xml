@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexComponent xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>HTML body of the Finance credit approval notice (approved Credit Management Detail, Payment Terms and credit limits of the account).</description>
+    <label>Finance Approval Notice</label>
+</ApexComponent>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Area__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Output Tax: Sales Area this record belongs to.</description>
+    <inlineHelpText>Sales Area this output tax record belongs to.</inlineHelpText>
+    <label>Sales Area</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <errorMessage>The Sales Area must belong to the selected Account.</errorMessage>
+        <filterItems>
+            <field>Sales_Area__c.Account__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.Account__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>$Source.Account__c</field>
+            <operation>equals</operation>
+            <value></value>
+        </filterItems>
+        <infoMessage>Only Sales Areas of the selected Account are shown.</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Sales_Area__c</referenceTo>
+    <relationshipLabel>Output Taxes</relationshipLabel>
+    <relationshipName>Output_Taxes</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

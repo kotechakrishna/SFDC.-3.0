@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Group1__c</fullName>
+    <description>Customer group 1 for this sales area (SAP EXT_VIEW CUST_GROUP1). Moved here from Account.</description>
+    <inlineHelpText>Enter the customer group 1 value.</inlineHelpText>
+    <label>Customer Group1</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ACM</fullName>
+                <default>false</default>
+                <label>Accessory Manufa</label>
+            </value>
+            <value>
+                <fullName>AG</fullName>
+                <default>false</default>
+                <label>Agent</label>
+            </value>
+            <value>
+                <fullName>COS</fullName>
+                <default>false</default>
+                <label>Cosmetics</label>
+            </value>
+            <value>
+                <fullName>DE</fullName>
+                <default>false</default>
+                <label>Deemed Exporter</label>
+            </value>
+            <value>
+                <fullName>DIR</fullName>
+                <default>false</default>
+                <label>Direct</label>
+            </value>
+            <value>
+                <fullName>DIS</fullName>
+                <default>false</default>
+                <label>Distributor</label>
+            </value>
+            <value>
+                <fullName>FB</fullName>
+                <default>false</default>
+                <label>Food &amp; Beverage</label>
+            </value>
+            <value>
+                <fullName>PH</fullName>
+                <default>false</default>
+                <label>Pharma</label>
+            </value>
+            <value>
+                <fullName>PGE</fullName>
+                <default>false</default>
+                <label>Piramal Glass En</label>
+            </value>
+            <value>
+                <fullName>SPL</fullName>
+                <default>false</default>
+                <label>Specialty</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

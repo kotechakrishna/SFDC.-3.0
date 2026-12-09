@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Canada</label>
+    <protected>false</protected>
+    <values>
+        <field>Entity_Address__c</field>
+        <value xsi:type="xsd:string">[Canada entity address - pending Finance]</value>
+    </values>
+    <values>
+        <field>Entity_Name__c</field>
+        <value xsi:type="xsd:string">[Canada entity name - pending Finance]</value>
+    </values>
+    <values>
+        <field>Logo_URL__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Payment_Terms_Text__c</field>
+        <value xsi:type="xsd:string">[Canada payment terms - pending Finance]</value>
+    </values>
+    <values>
+        <field>Region_Code__c</field>
+        <value xsi:type="xsd:string">Canada</value>
+    </values>
+    <values>
+        <field>Signatory__c</field>
+        <value xsi:type="xsd:string">[Authorised signatory], [title] - pending Finance</value>
+    </values>
+    <values>
+        <field>TC_Template_Label__c</field>
+        <value xsi:type="xsd:string">Canada terms</value>
+    </values>
+    <values>
+        <field>Tax_Currency_Note__c</field>
+        <value xsi:type="xsd:string">[Canada tax &amp; currency wording (GST/HST, CAD) - pending Finance]</value>
+    </values>
+    <values>
+        <field>Terms_And_Conditions__c</field>
+        <value xsi:type="xsd:string">[Canada terms and conditions - pending Finance]</value>
+    </values>
+</CustomMetadata>

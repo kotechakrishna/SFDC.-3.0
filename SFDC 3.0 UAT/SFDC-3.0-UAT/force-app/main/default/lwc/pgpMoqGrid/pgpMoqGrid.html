@@ -1,0 +1,113 @@
+<template>
+    <div class="scroll">
+        <table class="mtbl" style={tableStyle}>
+            <thead>
+                <tr>
+                    <th class="pcol">Glass MOQ</th>
+                    <th class="fix">Standard / Budgeted Price</th>
+                    <th class="fix">Customer Reference Price</th>
+                    <template for:each={viewColumns} for:item="c">
+                        <th key={c.key} class={c.thClass}>
+                            <div class="mh">
+                                <span>{c.label}</span>
+                                <button
+                                    lwc:if={c.canRemove}
+                                    type="button"
+                                    class="xbtn"
+                                    title="Remove this MOQ"
+                                    aria-label="Remove this MOQ"
+                                    data-index={c.index}
+                                    onclick={handleRemove}
+                                >&times;</button>
+                            </div>
+                            <input
+                                class={c.qtyClass}
+                                type="number"
+                                min="1"
+                                step="1"
+                                value={c.qty}
+                                placeholder={c.qtyPlaceholder}
+                                title={c.qtyTitle}
+                                aria-label={c.label}
+                                data-index={c.index}
+                                disabled={readOnly}
+                                onchange={handleQty}
+                            />
+                            <button type="button" class={c.selClass} data-index={c.index} disabled={c.selDisabled} onclick={handleSelect}>{c.selLabel}</button>
+                        </th>
+                    </template>
+                    <th lwc:if={showAdd} class="addcol">
+                        <button type="button" class="addbtn" onclick={handleAdd} disabled={addDisabled} title={addTitle}>+ MOQ</button>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={viewRows} for:item="row">
+                    <tr key={row.key} class={row.rowClass}>
+                        <td class="plabel">
+                            {row.label}
+                            <span lwc:if={row.hint} class="hint">{row.hint}</span>
+                            <c-pgp-source-badge help={row.help}></c-pgp-source-badge>
+                        </td>
+                        <template lwc:if={row.isSpan}>
+                            <td colspan={spanCols}>
+                                <c-pgp-field-input variant="cell" cell={row.cell} data-row={row.key} onvaluechange={handleRowChange}></c-pgp-field-input>
+                            </td>
+                        </template>
+                        <template lwc:elseif={row.isTotal}>
+                            <td class="tstd">{row.stdLabel}</td>
+                            <td class="tstd">{row.refLabel}</td>
+                            <template for:each={row.cells} for:item="cell">
+                                <td key={cell.key}>{cell.display}</td>
+                            </template>
+                            <td lwc:if={showAdd}></td>
+                        </template>
+                        <template lwc:else>
+                            <td>
+                                <c-pgp-field-input variant="cell" lwc:if={row.std} cell={row.std} data-row={row.key} onvaluechange={handleRowChange}></c-pgp-field-input>
+                                <div lwc:else class="ro ta-c">&mdash;</div>
+                            </td>
+                            <td><div class="ro">{row.refLabel}</div></td>
+                            <template for:each={row.cells} for:item="cell">
+                                <td key={cell.key}>
+                                    <div lwc:if={cell.readOnly} class="ro" title={cell.title}>{cell.display}</div>
+                                    <span lwc:elseif={cell.currencySymbol} class="curwrap">
+                                        <span class="cur" aria-hidden="true">{cell.currencySymbol}</span>
+                                        <input
+                                            class={cell.inputClass}
+                                            type="number"
+                                            step="any"
+                                            min="0"
+                                            value={cell.value}
+                                            placeholder={cell.placeholder}
+                                            aria-label={cell.ariaLabel}
+                                            data-row={row.key}
+                                            data-index={cell.index}
+                                            onchange={handleCell}
+                                        />
+                                    </span>
+                                    <input
+                                        lwc:else
+                                        class={cell.inputClass}
+                                        type="number"
+                                        step="any"
+                                        min="0"
+                                        value={cell.value}
+                                        placeholder={cell.placeholder}
+                                        aria-label={cell.ariaLabel}
+                                        data-row={row.key}
+                                        data-index={cell.index}
+                                        onchange={handleCell}
+                                    />
+                                </td>
+                            </template>
+                            <td lwc:if={showAdd}></td>
+                        </template>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+    <div lwc:if={error} class="err" role="alert">{error}</div>
+    <div lwc:if={note} class="note">{note}</div>
+</template>

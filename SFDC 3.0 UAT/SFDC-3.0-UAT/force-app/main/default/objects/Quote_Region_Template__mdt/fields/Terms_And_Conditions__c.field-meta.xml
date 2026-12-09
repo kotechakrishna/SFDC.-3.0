@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Terms_And_Conditions__c</fullName>
+    <description>[NEW - Configure Quote][USA] Full terms and conditions text printed on the quote&apos;s T&amp;C page. Canada T&amp;C pending Finance. (18-Nov-2026)</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Terms And Conditions</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>10</visibleLines>
+</CustomField>

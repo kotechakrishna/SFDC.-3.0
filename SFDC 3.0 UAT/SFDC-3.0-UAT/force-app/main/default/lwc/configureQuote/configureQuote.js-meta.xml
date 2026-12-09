@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Configure Quote</masterLabel>
+    <description>Product-based and MOQ-based quote configuration with SAP pricing. Full page at /lightning/cmp/c__configureQuote?c__recordId=QuoteId (opened by the Quote "Configure Quote" action).</description>
+    <targets>
+        <target>lightning__UrlAddressable</target>
+    </targets>
+</LightningComponentBundle>

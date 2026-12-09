@@ -1,0 +1,14 @@
+/* Layout only: scrolling content area with an always-visible footer. No colours. */
+.content {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.file-input {
+  display: none;
+}
+
+.wrap-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

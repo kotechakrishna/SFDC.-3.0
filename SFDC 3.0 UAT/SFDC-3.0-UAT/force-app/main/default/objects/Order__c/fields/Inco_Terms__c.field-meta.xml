@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inco_Terms__c</fullName>
+    <label>Inco Terms</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CFR</fullName>
+                <default>false</default>
+                <label>Costs and freight</label>
+            </value>
+            <value>
+                <fullName>CIF</fullName>
+                <default>false</default>
+                <label>Costs, insurance &amp; freight</label>
+            </value>
+            <value>
+                <fullName>CIP</fullName>
+                <default>false</default>
+                <label>Carriage and insurance paid to</label>
+            </value>
+            <value>
+                <fullName>CPT</fullName>
+                <default>false</default>
+                <label>Carriage paid to</label>
+            </value>
+            <value>
+                <fullName>DAF</fullName>
+                <default>false</default>
+                <label>Delivered at frontier</label>
+            </value>
+            <value>
+                <fullName>DAP</fullName>
+                <default>false</default>
+                <label>Delivered At Place</label>
+            </value>
+            <value>
+                <fullName>DAT</fullName>
+                <default>false</default>
+                <label>Domestic At Terminal</label>
+            </value>
+            <value>
+                <fullName>DDP</fullName>
+                <default>false</default>
+                <label>Delivered Duty Paid</label>
+            </value>
+            <value>
+                <fullName>DDU</fullName>
+                <default>false</default>
+                <label>Delivered Duty Unpaid</label>
+            </value>
+            <value>
+                <fullName>DEQ</fullName>
+                <default>false</default>
+                <label>Delivered ex quay (duty paid)</label>
+            </value>
+            <value>
+                <fullName>DES</fullName>
+                <default>false</default>
+                <label>Delivered ex ship</label>
+            </value>
+            <value>
+                <fullName>EXW</fullName>
+                <default>false</default>
+                <label>Ex Works</label>
+            </value>
+            <value>
+                <fullName>FAS</fullName>
+                <default>false</default>
+                <label>Free Alongside Ship</label>
+            </value>
+            <value>
+                <fullName>FCA</fullName>
+                <default>false</default>
+                <label>Free Carrier</label>
+            </value>
+            <value>
+                <fullName>FCO</fullName>
+                <default>false</default>
+                <label>FOB Origin - Freight Collect</label>
+            </value>
+            <value>
+                <fullName>FH</fullName>
+                <default>false</default>
+                <label>Free house</label>
+            </value>
+            <value>
+                <fullName>FOB</fullName>
+                <default>false</default>
+                <label>Free on board</label>
+            </value>
+            <value>
+                <fullName>FOR</fullName>
+                <default>false</default>
+                <label>Free on Road</label>
+            </value>
+            <value>
+                <fullName>FPD</fullName>
+                <default>false</default>
+                <label>FOB Destination - Freight Paid</label>
+            </value>
+            <value>
+                <fullName>FRE</fullName>
+                <default>false</default>
+                <label>FOB Dest.Frght Equalizatn/diff</label>
+            </value>
+            <value>
+                <fullName>PAD</fullName>
+                <default>false</default>
+                <label>FOB Desti-Freight Prepay &amp; Add</label>
+            </value>
+            <value>
+                <fullName>TPO</fullName>
+                <default>false</default>
+                <label>FOB Origin-ThirdpartyFreightCO</label>
+            </value>
+            <value>
+                <fullName>UN</fullName>
+                <default>false</default>
+                <label>Not Free</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,34 @@
+/*
+ * requestSample.css
+ * Styles for the Request Sample LWC component.
+ * Uses scoped custom styles only - does not override SLDS classes.
+ */
+
+/* White background for the entire component */
+:host {
+    background-color: #ffffff;
+    display: block;
+    padding-bottom: 4rem;
+}
+
+/* Header - New Sample Request */
+.form-header {
+    background-color: #ffffff;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dddbda;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+/* Footer buttons - sticky at bottom with space above utility bar */
+.footer-actions {
+    text-align: right;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #dddbda;
+    background-color: #ffffff;
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}

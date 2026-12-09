@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sort_Key__c</fullName>
+    <description>SAP sort key used to determine the default allocation number for line items.</description>
+    <inlineHelpText>Enter the SAP sort key.</inlineHelpText>
+    <label>Sort Key</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>000</fullName>
+                <default>false</default>
+                <label>000 - Allocation number</label>
+            </value>
+            <value>
+                <fullName>001</fullName>
+                <default>false</default>
+                <label>001 - Posting date</label>
+            </value>
+            <value>
+                <fullName>002</fullName>
+                <default>false</default>
+                <label>002 - Doc.no., fiscal year</label>
+            </value>
+            <value>
+                <fullName>003</fullName>
+                <default>false</default>
+                <label>003 - Document date</label>
+            </value>
+            <value>
+                <fullName>004</fullName>
+                <default>false</default>
+                <label>004 - Branch account</label>
+            </value>
+            <value>
+                <fullName>005</fullName>
+                <default>false</default>
+                <label>005 - Loc.currency amount</label>
+            </value>
+            <value>
+                <fullName>006</fullName>
+                <default>false</default>
+                <label>006 - Doc.currency amount</label>
+            </value>
+            <value>
+                <fullName>007</fullName>
+                <default>false</default>
+                <label>007 - Bill/exch.due date</label>
+            </value>
+            <value>
+                <fullName>008</fullName>
+                <default>false</default>
+                <label>008 - Cost center</label>
+            </value>
+            <value>
+                <fullName>009</fullName>
+                <default>false</default>
+                <label>009 - External doc.number</label>
+            </value>
+            <value>
+                <fullName>010</fullName>
+                <default>false</default>
+                <label>010 - Purchase order no.</label>
+            </value>
+            <value>
+                <fullName>011</fullName>
+                <default>false</default>
+                <label>011 - Plant number</label>
+            </value>
+            <value>
+                <fullName>012</fullName>
+                <default>false</default>
+                <label>012 - Vendor number</label>
+            </value>
+            <value>
+                <fullName>014</fullName>
+                <default>false</default>
+                <label>014 - Purchase order</label>
+            </value>
+            <value>
+                <fullName>015</fullName>
+                <default>false</default>
+                <label>015 - Personnel number</label>
+            </value>
+            <value>
+                <fullName>016</fullName>
+                <default>false</default>
+                <label>016 - Settlement period</label>
+            </value>
+            <value>
+                <fullName>017</fullName>
+                <default>false</default>
+                <label>017 - Settl.per., pers.no.</label>
+            </value>
+            <value>
+                <fullName>018</fullName>
+                <default>false</default>
+                <label>018 - Asset number</label>
+            </value>
+            <value>
+                <fullName>021</fullName>
+                <default>false</default>
+                <label>021 - Segment text</label>
+            </value>
+            <value>
+                <fullName>022</fullName>
+                <default>false</default>
+                <label>022 - One-time name / city</label>
+            </value>
+            <value>
+                <fullName>023</fullName>
+                <default>false</default>
+                <label>023 - One-time city / name</label>
+            </value>
+            <value>
+                <fullName>024</fullName>
+                <default>false</default>
+                <label>024 - Document header text</label>
+            </value>
+            <value>
+                <fullName>025</fullName>
+                <default>false</default>
+                <label>025 - CPU date</label>
+            </value>
+            <value>
+                <fullName>026</fullName>
+                <default>false</default>
+                <label>026 - Pmnt per.bslne date</label>
+            </value>
+            <value>
+                <fullName>027</fullName>
+                <default>false</default>
+                <label>027 - Value date</label>
+            </value>
+            <value>
+                <fullName>028</fullName>
+                <default>false</default>
+                <label>028 - Asset number</label>
+            </value>
+            <value>
+                <fullName>029</fullName>
+                <default>false</default>
+                <label>029 - Pstng month, vendor</label>
+            </value>
+            <value>
+                <fullName>031</fullName>
+                <default>false</default>
+                <label>031 - Customer number</label>
+            </value>
+            <value>
+                <fullName>032</fullName>
+                <default>false</default>
+                <label>032 - Pstng yr,month,curr.</label>
+            </value>
+            <value>
+                <fullName>033</fullName>
+                <default>false</default>
+                <label>033 - Cost center</label>
+            </value>
+            <value>
+                <fullName>034</fullName>
+                <default>false</default>
+                <label>034 - Month, cost center</label>
+            </value>
+            <value>
+                <fullName>035</fullName>
+                <default>false</default>
+                <label>035 - Contract number</label>
+            </value>
+            <value>
+                <fullName>036</fullName>
+                <default>false</default>
+                <label>036 - Order</label>
+            </value>
+            <value>
+                <fullName>037</fullName>
+                <default>false</default>
+                <label>037 - Currency key</label>
+            </value>
+            <value>
+                <fullName>039</fullName>
+                <default>false</default>
+                <label>039 - Project number</label>
+            </value>
+            <value>
+                <fullName>055</fullName>
+                <default>false</default>
+                <label>055 - Fiscal year, month</label>
+            </value>
+            <value>
+                <fullName>101</fullName>
+                <default>false</default>
+                <label>101 - Cash discnt clearing</label>
+            </value>
+            <value>
+                <fullName>999</fullName>
+                <default>false</default>
+                <label>999 - Billing+Fiscal Year</label>
+            </value>
+            <value>
+                <fullName>Z01</fullName>
+                <default>false</default>
+                <label>Z01 - Document number+Year</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

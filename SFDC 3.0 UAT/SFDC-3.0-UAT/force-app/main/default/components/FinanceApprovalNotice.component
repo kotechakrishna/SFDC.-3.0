@@ -1,0 +1,31 @@
+<apex:component controller="FinanceApprovalNoticeController" access="global">
+  <apex:attribute name="creditDetailId" type="Id" assignTo="{!cmdId}" description="Approved Credit Management Detail" />
+  <!-- Standard email card (EmailCard kit); same look as every other Salesphere email. -->
+  <c:EmailCard headerLabel="Salesphere · Credit Approval" title="{!accountName}" badgeText="Approved by Finance" badgeTone="success" intro="Finance has approved the credit for this account. The updated Payment Terms and credit information are below." buttonLabel="View credit record" recordId="{!cmdId}" footerText="This is an automated Salesphere notification. You are receiving it because you are an approver or the CSR of this account. Please do not reply to this email.">
+    <p style="margin: 16px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">Account</p>
+    <c:EmailRow label="Account" value="{!accountName}" />
+    <c:EmailRow label="SAP customer" value="{!sapCustomer}" />
+    <c:EmailRow label="Approval date" value="{!approvalDate}" />
+
+    <p style="margin: 18px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">Approved credit</p>
+    <c:EmailRow label="Credit segment" value="{!creditSegment}" />
+    <c:EmailRow label="Credit limit" value="{!creditLimit}" />
+    <c:EmailRow label="Credit group" value="{!creditGroup}" />
+    <c:EmailRow label="Risk class" value="{!riskClass}" />
+    <c:EmailRow label="Score" value="{!score}" />
+    <c:EmailRow label="Valid to" value="{!validTo}" />
+    <c:EmailRow label="Credit block" value="{!creditBlock}" />
+    <c:EmailRow label="Check rule" value="{!checkRule}" />
+    <c:EmailRow label="Rules" value="{!rules}" />
+
+    <p style="margin: 18px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">Payment Terms</p>
+    <apex:repeat value="{!paymentTermRows}" var="p">
+      <c:EmailRow label="{!p.label}" value="{!p.value}" />
+    </apex:repeat>
+
+    <p style="margin: 18px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">Credit limits on the account</p>
+    <apex:repeat value="{!creditLimitRows}" var="c">
+      <c:EmailRow label="{!c.label}" value="{!c.value}" />
+    </apex:repeat>
+  </c:EmailCard>
+</apex:component>

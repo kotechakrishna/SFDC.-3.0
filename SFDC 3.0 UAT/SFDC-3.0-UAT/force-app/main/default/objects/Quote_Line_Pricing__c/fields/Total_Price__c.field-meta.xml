@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Price__c</fullName>
+    <description>[NEW - Configure Quote] Source: calculated. Use: Plain Glass + all decoration prices + Packing / Palletisation, per 1000 pcs.</description>
+    <formula>BLANKVALUE(Plain_Glass_Price__c, 0) + BLANKVALUE(Printing_Price__c, 0) + BLANKVALUE(Coating_Price__c, 0) + BLANKVALUE(Hot_Foil_Price__c, 0) + BLANKVALUE(Metallization_Price__c, 0) + BLANKVALUE(Frosting_Price__c, 0) + BLANKVALUE(Other_Decoration_1_Price__c, 0) + BLANKVALUE(Other_Decoration_2_Price__c, 0) + BLANKVALUE(Packing_Palletisation_Price__c, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Source: calculated. Use: Plain Glass + all decoration prices + Packing / Palletisation, per 1000 pcs.</inlineHelpText>
+    <label>Total Price</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

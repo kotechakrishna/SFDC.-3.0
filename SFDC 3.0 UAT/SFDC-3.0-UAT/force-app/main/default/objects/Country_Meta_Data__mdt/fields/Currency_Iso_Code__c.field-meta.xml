@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Currency_Iso_Code__c</fullName>
+    <description>ISO 4217 currency code that the Before_Account_Save flow defaults onto a new Account. The flow matches this row first on the Account&apos;s Country2 (Account.Country__c = this row&apos;s Country_Name__c), then falls back to the running user&apos;s country (User.CountryCode = this row&apos;s DeveloperName). Leave blank for countries that should keep the org/user default currency.</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>3-letter ISO currency code (e.g. INR, USD, EUR, GBP, LKR) used to default the Currency on new Accounts for users in this country. Blank = no defaulting.</inlineHelpText>
+    <label>Currency ISO Code</label>
+    <length>3</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

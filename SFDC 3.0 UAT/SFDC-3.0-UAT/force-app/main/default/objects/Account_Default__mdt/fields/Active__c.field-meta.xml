@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Only active rows are used by the Account default flow.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Untick to stop this row from defaulting values.</inlineHelpText>
+    <label>Active</label>
+    <type>Checkbox</type>
+</CustomField>

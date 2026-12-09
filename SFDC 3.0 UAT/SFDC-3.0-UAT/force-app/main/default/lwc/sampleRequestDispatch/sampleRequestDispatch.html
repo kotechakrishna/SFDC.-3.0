@@ -1,0 +1,83 @@
+<template>
+    <div class="srd-container" lwc:if={canDispatch}>
+
+        <template lwc:if={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+
+        <template lwc:if={isNotFound}>
+            <p class="slds-text-color_weak slds-text-body_small">No sample request found for this email.</p>
+        </template>
+
+        <template lwc:if={isError}>
+            <div class="slds-text-color_error slds-text-body_small slds-m-bottom_small">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={isCancelled}>
+            <div class="srd-title slds-m-bottom_x-small">
+                <lightning-icon icon-name="utility:ban" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                <span class="slds-text-heading_small">Request cancelled</span>
+            </div>
+            <p class="slds-text-body_small">{cancelledMessage}</p>
+        </template>
+
+        <template lwc:if={isAlreadyDispatched}>
+            <div class="srd-title slds-m-bottom_x-small">
+                <lightning-icon icon-name="utility:info" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                <span class="slds-text-heading_small">Already dispatched</span>
+            </div>
+            <div class="srd-summary slds-box slds-box_x-small slds-m-bottom_small">
+                <p class="slds-text-body_small">{request.Name} was already sent for dispatch.</p>
+                <p class="slds-text-body_small"><strong>Dispatch Date:</strong> {previousDispatchDate}</p>
+                <p class="slds-text-body_small"><strong>Tracking Link:</strong> {request.Tracking_Link__c}</p>
+                <p class="slds-text-body_small"><strong>Tracking Number:</strong> {request.Tracking_Number__c}</p>
+            </div>
+            <p class="slds-text-body_small slds-m-bottom_small">Do you want to send it again?</p>
+            <lightning-button variant="brand" label="Yes, Dispatch Again" onclick={handleDispatchAgain}></lightning-button>
+        </template>
+
+        <template lwc:if={isForm}>
+            <div class="srd-title slds-m-bottom_x-small">
+                <lightning-icon icon-name="standard:orders" size="small" class="slds-m-right_x-small"></lightning-icon>
+                <span class="slds-text-heading_small">Confirm Sample Dispatch</span>
+            </div>
+
+            <div class="srd-summary slds-box slds-box_x-small slds-m-bottom_small">
+                <p class="slds-text-body_small"><strong>Request Number:</strong> {request.Name}</p>
+                <p class="slds-text-body_small"><strong>Product:</strong> {productName}</p>
+                <p class="slds-text-body_small"><strong>Quantity:</strong> {request.Quantity__c}</p>
+                <p class="slds-text-body_small"><strong>Plant:</strong> {request.Plant__c}</p>
+                <p class="slds-text-body_small"><strong>Customer:</strong> {customerName}</p>
+                <p class="slds-text-body_small"><strong>Delivery Address:</strong> {deliveryAddress}</p>
+            </div>
+
+            <div class="srd-form">
+                <lightning-input type="url" label="Tracking Link" value={trackingLink}
+                    onchange={handleTrackingLinkChange} required></lightning-input>
+                <lightning-input type="date" label="Dispatch Due Date" value={dispatchDate}
+                    onchange={handleDispatchDateChange} required></lightning-input>
+                <lightning-input type="text" label="Tracking Number" value={trackingNumber}
+                    onchange={handleTrackingNumberChange}></lightning-input>
+                <lightning-combobox label="Courier" value={courier} options={courierOptions}
+                    placeholder="Select courier" onchange={handleCourierChange}></lightning-combobox>
+            </div>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-text-color_error slds-text-body_small slds-m-top_x-small">{errorMessage}</div>
+            </template>
+
+            <div class="srd-actions slds-m-top_small">
+                <lightning-button variant="brand" label="Confirm Dispatch"
+                    onclick={handleConfirmDispatch} disabled={saveDisabled}></lightning-button>
+            </div>
+        </template>
+
+        <template lwc:if={isSuccess}>
+            <div class="srd-title slds-m-bottom_x-small">
+                <lightning-icon icon-name="utility:success" variant="success" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                <span class="slds-text-heading_small slds-text-color_success">Dispatch confirmed</span>
+            </div>
+            <p class="slds-text-body_small">{successMessage}</p>
+        </template>
+    </div>
+</template>

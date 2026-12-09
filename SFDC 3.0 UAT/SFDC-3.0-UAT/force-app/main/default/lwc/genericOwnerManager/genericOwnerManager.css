@@ -1,0 +1,184 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gom-container {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 12rem;
+  background-color: #f3f3f6;
+  border-radius: 0.5rem;
+  font-family: inherit;
+}
+
+/*
+ * The component's own container already stretches to 100% of whatever width/height the host
+ * gives it (Quick Action modal, App Page region, Tab, etc.) - there is no Salesforce-supported
+ * API to resize the Quick Action modal chrome itself from inside the component (only
+ * lightning-quick-action-panel's "header" attribute is exposed; it has no size/width/height
+ * attribute), so this stylesheet only ever reclaims space *within* whatever the platform grants,
+ * never reaches outside the component's shadow DOM. On narrower viewports (split screen, smaller
+ * laptop resolutions) the fixed slds-p-around_large/medium padding on the header and card
+ * sections eats into that already-limited width more than it needs to, so it's tightened here -
+ * still using standard CSS, not overriding SLDS tokens globally.
+ */
+@media (max-width: 48rem) {
+  .gom-header {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .gom-content-section {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .gom-footer {
+    padding: 0.5rem;
+  }
+}
+
+.gom-spinner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 0.5rem;
+}
+
+/* ---- header ---- */
+.gom-header {
+  background: linear-gradient(135deg, #eaf4ff 0%, #cfe6fb 100%);
+  border-radius: 0.5rem 0.5rem 0 0;
+  color: #032d60;
+}
+
+.gom-header-icon {
+  background-color: rgba(1, 118, 211, 0.12);
+  border-radius: 0.25rem;
+  padding: 0.25rem;
+}
+
+.gom-title {
+  color: #032d60;
+  margin: 0;
+}
+
+.gom-subtitle {
+  color: #3a5f7d;
+  margin-top: 0.125rem;
+}
+
+/* ---- card container (owner picker, global controls, search box) ----
+ * Compact padding (0.5rem vertical) so the header, filters, transfer options, search, 8 table
+ * rows and pagination fit the Quick Action modal on desktop without the modal body scrolling. */
+.gom-card {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e5e5e5;
+  transition: box-shadow 0.15s ease;
+  height: 100%;
+}
+
+.gom-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ---- datatable ---- */
+/*
+ * overflow-x: auto (not hidden) is the actual fix for columns getting clipped inside a Quick
+ * Action modal: lightning-datatable renders at its natural (sum-of-columns) width, which can
+ * exceed the modal's available width, and `hidden` was silently cropping whatever didn't fit
+ * with no way to reach it. `auto` instead lets ONLY this wrapper - not the header, bulk
+ * controls, search bar, pagination, or footer, all of which live outside it in the markup -
+ * scroll horizontally, and only when the columns genuinely don't fit.
+ * overflow-y stays hidden because lightning-datatable already manages its own vertical scroll
+ * internally via the fixed height set on .gom-datatable below (sticky header + scrolling rows);
+ * without this, a second, redundant vertical scrollbar could appear on this wrapper too.
+ */
+.gom-table-wrapper {
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e5e5;
+  background-color: #ffffff;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/*
+ * No fixed height here on purpose - lightning-datatable then sizes itself naturally to however
+ * many rows are on the current page (up to pageSize), instead of reserving a tall fixed box that
+ * shows its own internal vertical scrollbar even when there's nothing to scroll to.
+ * Zebra-striped rows and header background are applied through the SLDS2 datatable
+ * styling hooks below; on orgs/browsers that don't yet resolve these custom
+ * properties they are simply ignored, so the table still renders correctly.
+ */
+.gom-datatable {
+  --slds-c-table-header-color-background: #f3f3f3;
+  --slds-c-table-row-color-background-alt: #fafbfc;
+  --slds-c-table-row-color-background-hover: #eef4fb;
+}
+
+.gom-pagination-info {
+  color: #444;
+}
+
+/*
+ * Equal-width filter columns (Current Owner Type / Current Owner / New Owner / Status / Line of
+ * Business). The parent .gom-card is already an slds-grid (display:flex) with slds-wrap - flex-grow:1
+ * with a shared flex-basis is what actually produces equal widths, not an explicit percentage: as
+ * long as every column has the same grow/basis, the row divides itself evenly among however many
+ * columns are present (5 for Lead, 3 for every other object) with no per-object-count math needed.
+ * min-width is the only thing standing between "equal width" and "unusably narrow" - once 5 columns
+ * can no longer all fit above that minimum, slds-wrap (already on the parent) naturally drops the
+ * excess onto additional rows with no media query breakpoints required.
+ */
+.gom-filter-col {
+  flex: 1 1 12rem;
+  min-width: 12rem;
+}
+
+/*
+ * All 7 transfer options sit on one horizontal, vertically-centred row with balanced spacing.
+ * On desktop widths every option stays on a single line (nowrap on the row + nowrap on each
+ * label). On narrower viewports the row wraps onto additional lines rather than overflowing.
+ */
+.gom-transfer-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.gom-transfer-option-item {
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+
+.gom-transfer-option-item lightning-input {
+  white-space: nowrap;
+}
+
+.gom-empty-state {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  border: 1px dashed #c9c9c9;
+}
+
+.gom-empty-icon {
+  opacity: 0.6;
+}
+
+.gom-footer {
+  border-top: 1px solid #e5e5e5;
+  background-color: #ffffff;
+  border-radius: 0 0 0.5rem 0.5rem;
+  position: sticky;
+  bottom: 0;
+}

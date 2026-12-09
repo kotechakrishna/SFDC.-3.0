@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <customErrors>
+        <description>Blocks the delete while the parent Account is under approval.</description>
+        <name>Block_Delete_Under_Approval</name>
+        <label>Block Delete Under Approval</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>This account is under approval. Fields can&apos;t be changed until the approvers decide.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>All users with a profile, including System Administrator, are blocked while the parent Account is under approval. Only the API integration profile and automation without a profile (Automated Process) may delete.</description>
+        <name>Is_Normal_User</name>
+        <label>Is Normal User</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Exempt</defaultConnectorLabel>
+        <rules>
+            <name>Normal_User</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Approval_Pending__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Minimum Access - API Only Integrations</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Block_Delete_Under_Approval</targetReference>
+            </connector>
+            <label>Normal User</label>
+        </rules>
+    </decisions>
+    <description>acc-58 approval lock. Before delete flow for Output Tax: blocks deletes by all profile users while the parent Account is Submitted For Approval, Under Secondary Approval or Under Final Approval (Approval_Pending__c). Hard lock: System Administrator is NOT exempt; only the API integration profile and automation without a profile (Automated Process) are exempt.</description>
+    <environments>Default</environments>
+    <interviewLabel>Output Tax Before Delete Approval Lock {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Output Tax Before Delete Approval Lock</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Normal_User</targetReference>
+        </connector>
+        <object>Output_Tax__c</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

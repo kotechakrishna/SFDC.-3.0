@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bill_to_Party__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Bill-To party. Restricted to the Sold-To or approved Branch accounts with a Bill To grouping pushed to SAP as a partner (SAP partner synced); integration user exempt. SalesOrderPartnerValidation also checks it is a synced partner of this Sold-To and Sales Area. Billing Address is copied from it by SalesOrderPartnerValidation (Order trigger).</description>
+    <inlineHelpText>Only the Sold-To, or an approved branch pushed to SAP as a partner function of the Sold-To, can be selected. A new Bill-To must first be created as an Account, approved and synced to SAP.</inlineHelpText>
+    <label>Bill to Party</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>(1 AND 2 AND 3 AND 4 AND (6 OR 7)) OR 5</booleanFilter>
+        <errorMessage>Bill-To must be the Sold-To or an approved Branch pushed to SAP as a partner function (SAP partner synced). Add the partner on the Sold-To&apos;s Sales Area and run Sync Partner Functions on the Entity first.</errorMessage>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Branch</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.Accout_Status__c</field>
+            <operation>equals</operation>
+            <value>Active</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.AccountNumber</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </filterItems>
+        <filterItems>
+            <field>Account.Partner_Function_Grouping__c</field>
+            <operation>equals</operation>
+            <value>Branch - Sold To/Bill To/Ship To, Branch - Only Bill To</value>
+        </filterItems>
+        <filterItems>
+            <field>$Profile.Name</field>
+            <operation>equals</operation>
+            <value>Minimum Access - API Only Integrations</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.SAP_Partner_Synced__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.Id</field>
+            <operation>equals</operation>
+            <valueField>$Source.Sold_to_Party__c</valueField>
+        </filterItems>
+        <infoMessage>Only the Sold-To and approved branches pushed to SAP as partners are shown.</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Orders (Bill to Party)</relationshipLabel>
+    <relationshipName>Orders_Bill_To</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

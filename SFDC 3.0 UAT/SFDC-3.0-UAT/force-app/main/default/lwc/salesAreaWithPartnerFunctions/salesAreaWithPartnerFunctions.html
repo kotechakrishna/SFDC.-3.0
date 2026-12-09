@@ -1,0 +1,164 @@
+<template>
+    <lightning-quick-action-panel header={panelHeader}>
+        <template lwc:if={isBusy}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                <h2>{errorMessage}</h2>
+            </div>
+        </template>
+
+        <template lwc:if={showApprovalLock}>
+            <div class="slds-notify slds-notify_alert slds-alert_error approval-lock-alert slds-m-bottom_small" role="alert">
+                <lightning-icon icon-name="utility:lock" size="x-small" variant="inverse" alternative-text="Locked" class="slds-m-right_x-small"></lightning-icon>
+                <h2>This account is under approval. Fields can't be changed until the approvers decide.</h2>
+            </div>
+        </template>
+
+        <template lwc:if={showReapprovalWarning}>
+            <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_small" role="alert">
+                <h2>This customer is active in SAP. Changing Payment Terms or Incoterms sends the account for re-approval, and the change is not sent to SAP until it is approved.</h2>
+            </div>
+        </template>
+
+        <!-- Sales Area fields; saved through Apex together with the Partner Functions -->
+        <lightning-record-edit-form object-api-name="Sales_Area__c" record-id={salesAreaId}>
+            <template for:each={sections} for:item="section">
+                <div key={section.label} class="slds-m-bottom_small">
+                    <h3 class="slds-section__title slds-theme_shade slds-p-horizontal_small slds-m-bottom_x-small">
+                        {section.label}
+                    </h3>
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                        <template for:each={section.fields} for:item="field">
+                            <div key={field.name} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2" data-field={field.name} onclick={handleIncoLocationClick}>
+                                <lightning-input-field
+                                    data-field={field.name}
+                                    field-name={field.name}
+                                    value={field.defaultValue}
+                                    required={field.required}
+                                    disabled={field.readOnly}
+                                    onchange={handleFieldChange}>
+                                </lightning-input-field>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </lightning-record-edit-form>
+
+        <!-- Partner Functions editable table -->
+        <div class="slds-m-top_medium">
+            <div class="slds-grid slds-grid_vertical-align-center slds-theme_shade slds-p-around_x-small slds-m-bottom_x-small">
+                <h3 class="slds-col slds-text-heading_small">Partner Functions ({partnerFunctionCount})</h3>
+                <div class="slds-col slds-no-flex">
+                    <lightning-button
+                        label="Add Partner Function"
+                        icon-name="utility:add"
+                        onclick={handleAddRow}
+                        disabled={isBusy}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <template lwc:if={showGroupCustomerSkipped}>
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_x-small" role="alert">
+                    <h2>GC (Group Customer) was not added because this Branch Account has no Parent Account. You can still add it with "Add Partner Function".</h2>
+                </div>
+            </template>
+
+            <template lwc:if={hasRows}>
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-no-row-hover" aria-label="Partner Functions">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th scope="col" class="row-number">#</th>
+                            <th scope="col">Partner Function</th>
+                            <th scope="col">Business Partner / BP User</th>
+                            <th scope="col" class="row-action"><span class="slds-assistive-text">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key}>
+                                <td class="row-number">{row.rowNumber}</td>
+                                <td>
+                                    <lightning-combobox
+                                        data-key={row.key}
+                                        label="Partner Function"
+                                        variant="label-hidden"
+                                        placeholder="Select Partner Function"
+                                        options={functionOptions}
+                                        value={row.partnerFunction}
+                                        onchange={handleFunctionChange}
+                                        dropdown-alignment="auto"
+                                        required>
+                                    </lightning-combobox>
+                                </td>
+                                <td>
+                                    <!-- SR / SA / A1 / CP: the partner is a person, so a User lookup replaces the Account lookup -->
+                                    <template lwc:if={row.isUserFunction}>
+                                        <lightning-record-picker
+                                            data-key={row.key}
+                                            label="BP User"
+                                            variant="label-hidden"
+                                            placeholder="Search by user name or employee number..."
+                                            object-api-name="User"
+                                            filter={bpUserFilter}
+                                            display-info={bpUserDisplayInfo}
+                                            matching-info={bpUserMatchingInfo}
+                                            value={row.bpUserId}
+                                            onchange={handleBpUserChange}
+                                            required>
+                                        </lightning-record-picker>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-record-picker
+                                            data-key={row.key}
+                                            label="Business Partner"
+                                            variant="label-hidden"
+                                            placeholder="Search by account name or SAP code..."
+                                            object-api-name="Account"
+                                            filter={businessPartnerFilter}
+                                            display-info={businessPartnerDisplayInfo}
+                                            matching-info={businessPartnerMatchingInfo}
+                                            value={row.businessPartnerId}
+                                            onchange={handlePartnerChange}
+                                            required>
+                                        </lightning-record-picker>
+                                    </template>
+                                </td>
+                                <td class="row-action">
+                                    <lightning-button-icon
+                                        data-key={row.key}
+                                        icon-name="utility:delete"
+                                        alternative-text="Remove row"
+                                        title="Remove row"
+                                        variant="border-filled"
+                                        onclick={handleDeleteRow}>
+                                    </lightning-button-icon>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+            <template lwc:else>
+                <p class="slds-text-color_weak slds-p-around_small">
+                    No Partner Functions yet. Click "Add Partner Function" to add one.
+                </p>
+            </template>
+        </div>
+
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={handleCancel} disabled={isSaving}></lightning-button>
+            <lightning-button
+                class="slds-m-left_x-small"
+                variant="brand"
+                label="Save"
+                onclick={handleSave}
+                disabled={isBusy}>
+            </lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

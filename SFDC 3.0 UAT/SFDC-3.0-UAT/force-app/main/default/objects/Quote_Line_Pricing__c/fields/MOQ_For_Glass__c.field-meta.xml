@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MOQ_For_Glass__c</fullName>
+    <description>[NEW - Configure Quote] Source: defaults to the MOQ Quantity, editable. Use: Decoration MOQ - minimum quantity for decoration (label MOQ For Glass -&gt; MOQ of Deco 14-Oct-2026 -&gt; Decoration MOQ 30-Oct-2026).</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Source: defaults to the MOQ Quantity, editable. Use: Decoration MOQ - minimum quantity for decoration.</inlineHelpText>
+    <label>Decoration MOQ</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

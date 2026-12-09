@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Storage_Location__c</fullName>
+    <label>Storage Location</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CR01</fullName>
+                <default>false</default>
+                <label>Customer return</label>
+            </value>
+            <value>
+                <fullName>CY01</fullName>
+                <default>false</default>
+                <label>External Cullet</label>
+            </value>
+            <value>
+                <fullName>CY02</fullName>
+                <default>false</default>
+                <label>Internal Cullet</label>
+            </value>
+            <value>
+                <fullName>FG01</fullName>
+                <default>false</default>
+                <label>Finished Goods s</label>
+            </value>
+            <value>
+                <fullName>FG03</fullName>
+                <default>false</default>
+                <label>KSB-FG-OutsideWH</label>
+            </value>
+            <value>
+                <fullName>FX01</fullName>
+                <default>false</default>
+                <label>Extra for FG</label>
+            </value>
+            <value>
+                <fullName>HU02</fullName>
+                <default>false</default>
+                <label>Handling Unit</label>
+            </value>
+            <value>
+                <fullName>JW01</fullName>
+                <default>false</default>
+                <label>Job Work</label>
+            </value>
+            <value>
+                <fullName>PP01</fullName>
+                <default>false</default>
+                <label>Production store</label>
+            </value>
+            <value>
+                <fullName>QABL</fullName>
+                <default>false</default>
+                <label>Deco Rej Blocked</label>
+            </value>
+            <value>
+                <fullName>QAUN</fullName>
+                <default>false</default>
+                <label>QA OK Fin Goods</label>
+            </value>
+            <value>
+                <fullName>RB01</fullName>
+                <default>false</default>
+                <label>Resort-Block FG</label>
+            </value>
+            <value>
+                <fullName>RSTD</fullName>
+                <default>false</default>
+                <label>Restricted Stock</label>
+            </value>
+            <value>
+                <fullName>RSUN</fullName>
+                <default>false</default>
+                <label>Resorting OK-FG</label>
+            </value>
+            <value>
+                <fullName>SM01</fullName>
+                <default>false</default>
+                <label>Sample Room</label>
+            </value>
+            <value>
+                <fullName>RPCK</fullName>
+                <default>false</default>
+                <label>REPACKING</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

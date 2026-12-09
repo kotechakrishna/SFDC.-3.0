@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MOQ_Number__c</fullName>
+    <description>[NEW - Configure Quote] Source: set by Configure Quote. Use: MOQ number 1, 2, 3, 4 (MOQ 1-4 on the MOQ screen) - filter or sort by it, e.g. MOQ Number = 2; blank when Is MOQ is unchecked.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Source: set by Configure Quote. Use: MOQ number 1, 2, 3, 4 (MOQ 1-4); blank when Is MOQ is unchecked.</inlineHelpText>
+    <label>MOQ Number</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

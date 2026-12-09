@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>false</isExposed>
+    <description>New Sales Area popup (LightningModal) opened by salesAreaModalInvoker. Hosts salesAreaWithPartnerFunctions for the parent Account and closes with the new Sales Area Id after Save.</description>
+</LightningComponentBundle>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Volume_Unit__c</fullName>
+    <label>Volume Unit</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>&quot;3</fullName>
+                <default>false</default>
+                <label>Cubic inch</label>
+            </value>
+            <value>
+                <fullName>003</fullName>
+                <default>false</default>
+                <label>003</label>
+            </value>
+            <value>
+                <fullName>004</fullName>
+                <default>false</default>
+                <label>004</label>
+            </value>
+            <value>
+                <fullName>005</fullName>
+                <default>false</default>
+                <label>005</label>
+            </value>
+            <value>
+                <fullName>006</fullName>
+                <default>false</default>
+                <label>006</label>
+            </value>
+            <value>
+                <fullName>007</fullName>
+                <default>false</default>
+                <label>007</label>
+            </value>
+            <value>
+                <fullName>CCM</fullName>
+                <default>false</default>
+                <label>Cubic centimeter</label>
+            </value>
+            <value>
+                <fullName>CD3</fullName>
+                <default>false</default>
+                <label>Cubic decimeter</label>
+            </value>
+            <value>
+                <fullName>CL</fullName>
+                <default>false</default>
+                <label>Centiliter</label>
+            </value>
+            <value>
+                <fullName>FOZ</fullName>
+                <default>false</default>
+                <label>Fluid Ounce US</label>
+            </value>
+            <value>
+                <fullName>FT3</fullName>
+                <default>false</default>
+                <label>Cubic foot</label>
+            </value>
+            <value>
+                <fullName>GAL</fullName>
+                <default>false</default>
+                <label>US gallon</label>
+            </value>
+            <value>
+                <fullName>HL</fullName>
+                <default>false</default>
+                <label>Hectoliter</label>
+            </value>
+            <value>
+                <fullName>L</fullName>
+                <default>false</default>
+                <label>Liter</label>
+            </value>
+            <value>
+                <fullName>M3</fullName>
+                <default>false</default>
+                <label>Cubic meter</label>
+            </value>
+            <value>
+                <fullName>ML</fullName>
+                <default>false</default>
+                <label>Milliliter</label>
+            </value>
+            <value>
+                <fullName>MM3</fullName>
+                <default>false</default>
+                <label>Cubic millimeter</label>
+            </value>
+            <value>
+                <fullName>PT</fullName>
+                <default>false</default>
+                <label>Pint, US liquid</label>
+            </value>
+            <value>
+                <fullName>QT</fullName>
+                <default>false</default>
+                <label>Quart, US liquid</label>
+            </value>
+            <value>
+                <fullName>YD3</fullName>
+                <default>false</default>
+                <label>Cubic yard</label>
+            </value>
+            <value>
+                <fullName>scf</fullName>
+                <default>false</default>
+                <label>Standard Cubic Foot</label>
+            </value>
+            <value>
+                <fullName>µL</fullName>
+                <default>false</default>
+                <label>Microliter</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

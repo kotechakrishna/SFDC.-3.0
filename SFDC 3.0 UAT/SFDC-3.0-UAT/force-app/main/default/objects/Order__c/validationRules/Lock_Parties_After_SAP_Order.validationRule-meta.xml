@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lock_Parties_After_SAP_Order</fullName>
+    <active>true</active>
+    <description>Sold-To, Ship-To and Bill-To can&apos;t change once the Sales Order exists in SAP (SO number filled) or has moved past Open, because SAP would not receive the change. The SAP integration user is exempt.</description>
+    <errorConditionFormula>AND(
+  $Profile.Name &lt;&gt; &quot;Minimum Access - API Only Integrations&quot;,
+  NOT(ISNEW()),
+  OR(
+    ISCHANGED(Sold_to_Party__c),
+    ISCHANGED(Ship_to_Party__c),
+    ISCHANGED(Bill_to_Party__c)
+  ),
+  OR(
+    NOT(ISBLANK(SO_Reference_Id__c)),
+    AND(
+      NOT(ISBLANK(TEXT(Status__c))),
+      NOT(ISPICKVAL(Status__c, &quot;Open&quot;))
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage>Sold-To, Ship-To and Bill-To can&apos;t be changed after the Sales Order has been created in SAP or is no longer Open.</errorMessage>
+</ValidationRule>

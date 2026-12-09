@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>ScreenAction</actionSubtype>
+    <description>This custom LWC component is used to reassign Account ownership. The quick action is available from the Branch Account Record Page Highlights Panel.</description>
+    <label>Bulk Reassignment New</label>
+    <lightningWebComponent>genericOwnerManager</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

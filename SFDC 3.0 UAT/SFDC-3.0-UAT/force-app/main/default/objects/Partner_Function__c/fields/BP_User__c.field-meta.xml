@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_User__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Purpose of this filed is to save Sales Rep, Sales Agent etc partner function role which can be person as a business partner</description>
+    <inlineHelpText>Used instead of Business Partner for SR - Sales Rep, SA - Sales Agent, A1 and CP - Contact person. Only active users with an Employee Number (sent to SAP) can be selected.</inlineHelpText>
+    <label>BP User</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>1 AND 2</booleanFilter>
+        <errorMessage>BP User must be an active user with an Employee Number.</errorMessage>
+        <filterItems>
+            <field>User.IsActive</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>User.EmployeeNumber</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </filterItems>
+        <infoMessage>Only active users with an Employee Number are shown.</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Partner_Functions</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

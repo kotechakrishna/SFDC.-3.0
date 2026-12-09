@@ -1,0 +1,173 @@
+:host {
+    display: block;
+}
+
+.rom-container {
+    position: relative;
+    min-height: 12rem;
+    background-color: #f3f3f6;
+    border-radius: 0.5rem;
+    font-family: inherit;
+}
+
+.rom-header {
+    background: linear-gradient(135deg, #032d60 0%, #0176d3 100%);
+    border-radius: 0.5rem 0.5rem 0 0;
+    color: #ffffff;
+}
+
+.rom-header-icon {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 0.25rem;
+    padding: 0.25rem;
+}
+
+.rom-title {
+    color: #ffffff;
+    margin: 0;
+}
+
+.rom-subtitle {
+    color: #d8e6f3;
+}
+
+.rom-record-count .slds-badge_lightest {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #032d60;
+    font-weight: 600;
+}
+
+.rom-card {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    padding: 0.9rem 1.1rem;
+    border: 1px solid #e5e5e5;
+    transition: box-shadow 0.15s ease;
+}
+
+.rom-card:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.rom-card-value {
+    margin-top: 0.25rem;
+    color: #032d60;
+    font-weight: 700;
+}
+
+/* ---- lookup dropdowns (shared by global + row lookups) ---- */
+.slds-combobox {
+    position: relative;
+}
+
+.slds-dropdown {
+    z-index: 8000;
+    max-height: 14rem;
+    overflow-y: auto;
+}
+
+.rom-lookup-option:hover {
+    background-color: #f3f2f2;
+    cursor: pointer;
+}
+
+.rom-lookup-clear {
+    position: absolute;
+    right: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.rom-lookup-icon {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* ---- datatable section ---- */
+.rom-table-wrapper {
+    max-height: 30rem;
+    overflow: auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e5e5;
+    background-color: #ffffff;
+}
+
+.rom-table {
+    width: 100%;
+}
+
+.rom-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: #f3f3f3;
+    color: #444;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    padding: 0.75rem;
+    box-shadow: inset 0 -1px 0 #d8d8d8;
+}
+
+.rom-table tbody td {
+    padding: 0.6rem 0.75rem;
+    vertical-align: middle;
+}
+
+.rom-table tbody tr:nth-child(even) {
+    background-color: #fafbfc;
+}
+
+.rom-table tbody tr:hover {
+    background-color: #eef4fb;
+}
+
+.rom-checkbox-col {
+    width: 2.75rem;
+    text-align: center;
+}
+
+.rom-new-owner-col {
+    min-width: 14rem;
+}
+
+.rom-row-lookup {
+    min-width: 12rem;
+}
+
+.rom-row-dropdown {
+    max-height: 10rem;
+}
+
+.rom-empty-state {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    border: 1px dashed #c9c9c9;
+}
+
+.rom-empty-icon {
+    opacity: 0.6;
+}
+
+.rom-footer {
+    border-top: 1px solid #e5e5e5;
+    background-color: #ffffff;
+    border-radius: 0 0 0.5rem 0.5rem;
+    position: sticky;
+    bottom: 0;
+}
+
+@media (max-width: 48em) {
+    .rom-record-count {
+        margin-top: 0.5rem;
+    }
+
+    .rom-table-wrapper {
+        overflow-x: auto;
+    }
+}

@@ -1,0 +1,77 @@
+<template>    
+    <lightning-card title="Account Owner Manager">    
+        <div class="slds-m-around_medium">    
+            <!-- Step 1: Select Current Owner -->    
+            <template if:true={isStep1}>    
+                <p>Please select the user whose accounts you want to reassign to a new user.</p>    
+                <lightning-combobox    
+                    name="currentOwner"    
+                    label="Select Current Account Owner"    
+                    options={users}    
+                    value={selectedUserId}    
+                    onchange={handleUserChange}>    
+                </lightning-combobox>    
+                <lightning-button    
+                    label="Next"    
+                    onclick={handleNext}    
+                    class="slds-m-top_medium green-button">    
+                </lightning-button>    
+            </template>    
+    
+            <!-- Step 2: Select Accounts -->    
+            <template if:true={isStep2}>    
+                <p><strong>Please select the accounts you want to reassign.</strong></p>    
+                <template if:true={accounts.length}>  
+                    <lightning-input    
+                        type="checkbox"    
+                        label="Select All"    
+                        checked={selectAll}    
+                        onchange={handleSelectAllChange}>    
+                    </lightning-input>    
+                    <lightning-checkbox-group    
+                        name="accounts"    
+                        label="Select Accounts"    
+                        options={accounts}    
+                        value={selectedAccountIds}    
+                        onchange={handleAccountSelection}>    
+                    </lightning-checkbox-group>  
+                </template>  
+                <template if:false={accounts.length}>  
+                    <p><br/><strong>No accounts available for the selected owner.</strong></p>  
+                </template>  
+                <lightning-button    
+                    label="Back"    
+                    onclick={handleBack}    
+                    class="slds-m-top_medium green-button">    
+                </lightning-button>    
+                <lightning-button    
+                    label="Next"    
+                    onclick={handleNext}    
+                    class="slds-m-top_medium green-button">    
+                </lightning-button>    
+            </template>    
+    
+            <!-- Step 3: Select New Owner -->    
+            <template if:true={isStep3}>    
+                <p>Please select the new owner to whom you want to reassign the accounts.</p>    
+                <lightning-combobox    
+                    name="newOwner"    
+                    label="Select New Account Owner"    
+                    options={users}    
+                    value={newOwnerId}    
+                    onchange={handleNewOwnerChange}>    
+                </lightning-combobox>    
+                <lightning-button    
+                    label="Back"    
+                    onclick={handleBack}    
+                    class="slds-m-top_medium green-button">    
+                </lightning-button>    
+                <lightning-button    
+                    label="Done"    
+                    onclick={handleDone}    
+                    class="slds-m-top_medium green-button">    
+                </lightning-button>    
+            </template>    
+        </div>    
+    </lightning-card>    
+</template>

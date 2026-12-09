@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Name__c</fullName>
+    <label>Customer Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Zydus Lifesciences Limited</fullName>
+                <default>false</default>
+                <label>Zydus Lifesciences Limited</label>
+            </value>
+            <value>
+                <fullName>ZENEX ANIMAL HEALTH INDIA PVT.LTD.</fullName>
+                <default>false</default>
+                <label>ZENEX ANIMAL HEALTH INDIA PVT.LTD.</label>
+            </value>
+            <value>
+                <fullName>VIRGIN OIL INTERNATIONAL PVT LTD</fullName>
+                <default>false</default>
+                <label>VIRGIN OIL INTERNATIONAL PVT LTD</label>
+            </value>
+            <value>
+                <fullName>VINAYAK ENTERPRISES ( RUDRAPUR)</fullName>
+                <default>false</default>
+                <label>VINAYAK ENTERPRISES ( RUDRAPUR)</label>
+            </value>
+            <value>
+                <fullName>VINAYAK ENTERPRISES - JAMMU</fullName>
+                <default>false</default>
+                <label>VINAYAK ENTERPRISES - JAMMU</label>
+            </value>
+            <value>
+                <fullName>VINAYAK ENTERPRISES</fullName>
+                <default>false</default>
+                <label>VINAYAK ENTERPRISES</label>
+            </value>
+            <value>
+                <fullName>VETGROW (PVT) LTD.</fullName>
+                <default>false</default>
+                <label>VETGROW (PVT) LTD.</label>
+            </value>
+            <value>
+                <fullName>VERITIV OPERATING COMPANY</fullName>
+                <default>false</default>
+                <label>VERITIV OPERATING COMPANY</label>
+            </value>
+            <value>
+                <fullName>UNIQUE PHARMACEUTICAL LABS</fullName>
+                <default>false</default>
+                <label>UNIQUE PHARMACEUTICAL LABS</label>
+            </value>
+            <value>
+                <fullName>UNION GLASS COMPANY (Pharma)</fullName>
+                <default>false</default>
+                <label>UNION GLASS COMPANY (Pharma)</label>
+            </value>
+            <value>
+                <fullName>TRICORBRAUN WINEPAK - FAIRFIELD</fullName>
+                <default>false</default>
+                <label>TRICORBRAUN WINEPAK - FAIRFIELD</label>
+            </value>
+            <value>
+                <fullName>TRICORBRAUN - ST. LOUIS</fullName>
+                <default>false</default>
+                <label>TRICORBRAUN - ST. LOUIS</label>
+            </value>
+            <value>
+                <fullName>TRICORBRAUN - SAN ANTONIO</fullName>
+                <default>false</default>
+                <label>TRICORBRAUN - SAN ANTONIO</label>
+            </value>
+            <value>
+                <fullName>TRICORBRAUN - PORTLAND</fullName>
+                <default>false</default>
+                <label>TRICORBRAUN - PORTLAND</label>
+            </value>
+            <value>
+                <fullName>TRICORBRAUN - ELMWOOD PARK</fullName>
+                <default>false</default>
+                <label>TRICORBRAUN - ELMWOOD PARK</label>
+            </value>
+            <value>
+                <fullName>TRICORBRAUN - COLORADO</fullName>
+                <default>false</default>
+                <label>TRICORBRAUN - COLORADO</label>
+            </value>
+            <value>
+                <fullName>TRICORBRAUN - BOSTON</fullName>
+                <default>false</default>
+                <label>TRICORBRAUN - BOSTON</label>
+            </value>
+            <value>
+                <fullName>TRICORBRAUN - ATLANTA</fullName>
+                <default>false</default>
+                <label>TRICORBRAUN - ATLANTA</label>
+            </value>
+            <value>
+                <fullName>TRESCHO PACK</fullName>
+                <default>false</default>
+                <label>TRESCHO PACK</label>
+            </value>
+            <value>
+                <fullName>Thermo Fisher Scientific India Pvt.</fullName>
+                <default>false</default>
+                <label>Thermo Fisher Scientific India Pvt.</label>
+            </value>
+            <value>
+                <fullName>test-Uat8</fullName>
+                <default>false</default>
+                <label>test-Uat8</label>
+            </value>
+            <value>
+                <fullName>Test-Branch-Country-Region-11</fullName>
+                <default>false</default>
+                <label>Test-Branch-Country-Region-11</label>
+            </value>
+            <value>
+                <fullName>TAJ COROMANDEL</fullName>
+                <default>false</default>
+                <label>TAJ COROMANDEL</label>
+            </value>
+            <value>
+                <fullName>Sunberg Lifesciences Pvt Ltd</fullName>
+                <default>false</default>
+                <label>Sunberg Lifesciences Pvt Ltd</label>
+            </value>
+            <value>
+                <fullName>Sunbel Alloys Co. of India Limited</fullName>
+                <default>false</default>
+                <label>Sunbel Alloys Co. of India Limited</label>
+            </value>
+            <value>
+                <fullName>SUN PHARMACEUTICAL INDUSTRIES LTD.</fullName>
+                <default>false</default>
+                <label>SUN PHARMACEUTICAL INDUSTRIES LTD.</label>
+            </value>
+            <value>
+                <fullName>SUN PHARMACEUTICAL INDUSTRIES LTD</fullName>
+                <default>false</default>
+                <label>SUN PHARMACEUTICAL INDUSTRIES LTD</label>
+            </value>
+            <value>
+                <fullName>SUN PHARMACEUTICAL IND. LTD.</fullName>
+                <default>false</default>
+                <label>SUN PHARMACEUTICAL IND. LTD.</label>
+            </value>
+            <value>
+                <fullName>SIMSON PHARMA LTD.</fullName>
+                <default>false</default>
+                <label>SIMSON PHARMA LTD.</label>
+            </value>
+            <value>
+                <fullName>SHREEJI BOTTLES WORKS PLTD</fullName>
+                <default>false</default>
+                <label>SHREEJI BOTTLES WORKS PLTD</label>
+            </value>
+            <value>
+                <fullName>SHREEJI BOTTLE TRADING COMPANY-Ah&apos;b</fullName>
+                <default>false</default>
+                <label>SHREEJI BOTTLE TRADING COMPANY-Ah&apos;b</label>
+            </value>
+            <value>
+                <fullName>SHREEJI BOTTLE TRADING COMPANY</fullName>
+                <default>false</default>
+                <label>SHREEJI BOTTLE TRADING COMPANY</label>
+            </value>
+            <value>
+                <fullName>SENIKMA HOLDINGS (PVT) LTD</fullName>
+                <default>false</default>
+                <label>SENIKMA HOLDINGS (PVT) LTD</label>
+            </value>
+            <value>
+                <fullName>SAYA INTERNATIONAL TEA</fullName>
+                <default>false</default>
+                <label>SAYA INTERNATIONAL TEA</label>
+            </value>
+            <value>
+                <fullName>SAVI HEALTH SCIENCE</fullName>
+                <default>false</default>
+                <label>SAVI HEALTH SCIENCE</label>
+            </value>
+            <value>
+                <fullName>SATYENDRA FINE CHEM</fullName>
+                <default>false</default>
+                <label>SATYENDRA FINE CHEM</label>
+            </value>
+            <value>
+                <fullName>ROYAL PAINT LANKA (PRIVATE) LIMITED</fullName>
+                <default>false</default>
+                <label>ROYAL PAINT LANKA (PRIVATE) LIMITED</label>
+            </value>
+            <value>
+                <fullName>RETAIL WATER BOTTLE MARKET</fullName>
+                <default>false</default>
+                <label>RETAIL WATER BOTTLE MARKET</label>
+            </value>
+            <value>
+                <fullName>RAINBOW FOODS (PVT) LTD</fullName>
+                <default>false</default>
+                <label>RAINBOW FOODS (PVT) LTD</label>
+            </value>
+            <value>
+                <fullName>RADIANT CHEMTECH</fullName>
+                <default>false</default>
+                <label>RADIANT CHEMTECH</label>
+            </value>
+            <value>
+                <fullName>Procter &amp; Gamble Health Limited</fullName>
+                <default>false</default>
+                <label>Procter &amp; Gamble Health Limited</label>
+            </value>
+            <value>
+                <fullName>PINE LANKA CANNERIES LTD</fullName>
+                <default>false</default>
+                <label>PINE LANKA CANNERIES LTD</label>
+            </value>
+            <value>
+                <fullName>Pfizer Healthcare India Pvt. Ltd.</fullName>
+                <default>false</default>
+                <label>Pfizer Healthcare India Pvt. Ltd.</label>
+            </value>
+            <value>
+                <fullName>PETTAH ESSENCE SUPPLIERS</fullName>
+                <default>false</default>
+                <label>PETTAH ESSENCE SUPPLIERS</label>
+            </value>
+            <value>
+                <fullName>PARFUMS CHRISTIAN DIOR</fullName>
+                <default>false</default>
+                <label>PARFUMS CHRISTIAN DIOR</label>
+            </value>
+            <value>
+                <fullName>P.E FABRIC PARK (PVT) LTD.</fullName>
+                <default>false</default>
+                <label>P.E FABRIC PARK (PVT) LTD.</label>
+            </value>
+            <value>
+                <fullName>Nyasa Enterprises Pvt Ltd</fullName>
+                <default>false</default>
+                <label>Nyasa Enterprises Pvt Ltd</label>
+            </value>
+            <value>
+                <fullName>NICHEPHARM LIFESCIENCES PVT. LTD.</fullName>
+                <default>false</default>
+                <label>NICHEPHARM LIFESCIENCES PVT. LTD.</label>
+            </value>
+            <value>
+                <fullName>Nice Chemicals Pvt Ltd</fullName>
+                <default>false</default>
+                <label>Nice Chemicals Pvt Ltd</label>
+            </value>
+            <value>
+                <fullName>NEW SHREE ASHTVINAYAK APNA BAZAR</fullName>
+                <default>false</default>
+                <label>NEW SHREE ASHTVINAYAK APNA BAZAR</label>
+            </value>
+            <value>
+                <fullName>NEDUMAL AGENCY</fullName>
+                <default>false</default>
+                <label>NEDUMAL AGENCY</label>
+            </value>
+            <value>
+                <fullName>Naxpar Pharma Pvt.Ltd.</fullName>
+                <default>false</default>
+                <label>Naxpar Pharma Pvt.Ltd.</label>
+            </value>
+            <value>
+                <fullName>NAWALANKA SUPER CITY PVT LIMITED</fullName>
+                <default>false</default>
+                <label>NAWALANKA SUPER CITY PVT LIMITED</label>
+            </value>
+            <value>
+                <fullName>NATURE&apos;S WELLNESS (PVT) LTD.</fullName>
+                <default>false</default>
+                <label>NATURE&apos;S WELLNESS (PVT) LTD.</label>
+            </value>
+            <value>
+                <fullName>MOUNT EVEREST BREWERIES LTD</fullName>
+                <default>false</default>
+                <label>MOUNT EVEREST BREWERIES LTD</label>
+            </value>
+            <value>
+                <fullName>MOTHA CONFECTIONERY WORKS (PRIVATE)</fullName>
+                <default>false</default>
+                <label>MOTHA CONFECTIONERY WORKS (PRIVATE)</label>
+            </value>
+            <value>
+                <fullName>MJF EXPORTS (PVT) LTD</fullName>
+                <default>false</default>
+                <label>MJF EXPORTS (PVT) LTD</label>
+            </value>
+            <value>
+                <fullName>MERAP GROUP CORPORATION</fullName>
+                <default>false</default>
+                <label>MERAP GROUP CORPORATION</label>
+            </value>
+            <value>
+                <fullName>MEDLEY PHARMACEUTICALS LIMITED</fullName>
+                <default>false</default>
+                <label>MEDLEY PHARMACEUTICALS LIMITED</label>
+            </value>
+            <value>
+                <fullName>MANGAL CROCKERY</fullName>
+                <default>false</default>
+                <label>MANGAL CROCKERY</label>
+            </value>
+            <value>
+                <fullName>MANCHIEE DE COCO PRODUCTS</fullName>
+                <default>false</default>
+                <label>MANCHIEE DE COCO PRODUCTS</label>
+            </value>
+            <value>
+                <fullName>MALHOTRA ORGANIC CHEMICALS</fullName>
+                <default>false</default>
+                <label>MALHOTRA ORGANIC CHEMICALS</label>
+            </value>
+            <value>
+                <fullName>MAKERS POLYFILMS INC</fullName>
+                <default>false</default>
+                <label>MAKERS POLYFILMS INC</label>
+            </value>
+            <value>
+                <fullName>Magnus Pharma Pvt.Ltd</fullName>
+                <default>false</default>
+                <label>Magnus Pharma Pvt.Ltd</label>
+            </value>
+            <value>
+                <fullName>MAAN PHARMACEUTICALS LTD</fullName>
+                <default>false</default>
+                <label>MAAN PHARMACEUTICALS LTD</label>
+            </value>
+            <value>
+                <fullName>M /S THE CHEMIQAL</fullName>
+                <default>false</default>
+                <label>M /S THE CHEMIQAL</label>
+            </value>
+            <value>
+                <fullName>LIHINI NATURE PRODUCTS PVT LTD</fullName>
+                <default>false</default>
+                <label>LIHINI NATURE PRODUCTS PVT LTD</label>
+            </value>
+            <value>
+                <fullName>Leben Laboratories Pvt ltd</fullName>
+                <default>false</default>
+                <label>Leben Laboratories Pvt ltd</label>
+            </value>
+            <value>
+                <fullName>LABORATOIRES M&amp;L SA</fullName>
+                <default>false</default>
+                <label>LABORATOIRES M&amp;L SA</label>
+            </value>
+            <value>
+                <fullName>KIRAN TRADERS</fullName>
+                <default>false</default>
+                <label>KIRAN TRADERS</label>
+            </value>
+            <value>
+                <fullName>JETWING HOTEL GROUP</fullName>
+                <default>false</default>
+                <label>JETWING HOTEL GROUP</label>
+            </value>
+            <value>
+                <fullName>JAT HOLDINGS PLC</fullName>
+                <default>false</default>
+                <label>JAT HOLDINGS PLC</label>
+            </value>
+            <value>
+                <fullName>JAGRO (PVT) LTD</fullName>
+                <default>false</default>
+                <label>JAGRO (PVT) LTD</label>
+            </value>
+            <value>
+                <fullName>IPCA LABORATORIES LTD., CWH</fullName>
+                <default>false</default>
+                <label>IPCA LABORATORIES LTD., CWH</label>
+            </value>
+            <value>
+                <fullName>IPCA LABORATORIES LTD.</fullName>
+                <default>false</default>
+                <label>IPCA LABORATORIES LTD.</label>
+            </value>
+            <value>
+                <fullName>INTAS PHARMACEUTICALS LTD.,</fullName>
+                <default>false</default>
+                <label>INTAS PHARMACEUTICALS LTD.,</label>
+            </value>
+            <value>
+                <fullName>INTAS PHARMACEUTICALS LTD,</fullName>
+                <default>false</default>
+                <label>INTAS PHARMACEUTICALS LTD,</label>
+            </value>
+            <value>
+                <fullName>INTAS PHARMACEUTICALS LTD</fullName>
+                <default>false</default>
+                <label>INTAS PHARMACEUTICALS LTD</label>
+            </value>
+            <value>
+                <fullName>HINDUSTAN GLASS WORKS</fullName>
+                <default>false</default>
+                <label>HINDUSTAN GLASS WORKS</label>
+            </value>
+            <value>
+                <fullName>HARMAN PLASTIC INDUSTRIES (CP)</fullName>
+                <default>false</default>
+                <label>HARMAN PLASTIC INDUSTRIES (CP)</label>
+            </value>
+            <value>
+                <fullName>GROUPE  ROCHER OPERATIONS</fullName>
+                <default>false</default>
+                <label>GROUPE  ROCHER OPERATIONS</label>
+            </value>
+            <value>
+                <fullName>GREEN WAY ASIA LANKA (PVT) LTD</fullName>
+                <default>false</default>
+                <label>GREEN WAY ASIA LANKA (PVT) LTD</label>
+            </value>
+            <value>
+                <fullName>GRAYS INC LTD</fullName>
+                <default>false</default>
+                <label>GRAYS INC LTD</label>
+            </value>
+            <value>
+                <fullName>GOPALDAS VISRAM &amp; CO LTD</fullName>
+                <default>false</default>
+                <label>GOPALDAS VISRAM &amp; CO LTD</label>
+            </value>
+            <value>
+                <fullName>GIRIRAJ DISTRIBUTORS ( Pharma )</fullName>
+                <default>false</default>
+                <label>GIRIRAJ DISTRIBUTORS ( Pharma )</label>
+            </value>
+            <value>
+                <fullName>GENNSPICE CEYLON (PRIVATE) LTD</fullName>
+                <default>false</default>
+                <label>GENNSPICE CEYLON (PRIVATE) LTD</label>
+            </value>
+            <value>
+                <fullName>FAIRDEAL CORPORATION</fullName>
+                <default>false</default>
+                <label>FAIRDEAL CORPORATION</label>
+            </value>
+            <value>
+                <fullName>F. K. BAGASRAWALA EXPORTS PVT LTD.</fullName>
+                <default>false</default>
+                <label>F. K. BAGASRAWALA EXPORTS PVT LTD.</label>
+            </value>
+            <value>
+                <fullName>Espi Industries &amp; Chemicals Pvt. Lt</fullName>
+                <default>false</default>
+                <label>Espi Industries &amp; Chemicals Pvt. Lt</label>
+            </value>
+            <value>
+                <fullName>ENRICH TEA AND FOODS (PVT) LTD</fullName>
+                <default>false</default>
+                <label>ENRICH TEA AND FOODS (PVT) LTD</label>
+            </value>
+            <value>
+                <fullName>DUALLINK INTERNATIONAL (PVT) LTD</fullName>
+                <default>false</default>
+                <label>DUALLINK INTERNATIONAL (PVT) LTD</label>
+            </value>
+            <value>
+                <fullName>Dr. Reddy&apos;s Laboratories Limited</fullName>
+                <default>false</default>
+                <label>Dr. Reddy&apos;s Laboratories Limited</label>
+            </value>
+            <value>
+                <fullName>DOLLAR CORPORATION</fullName>
+                <default>false</default>
+                <label>DOLLAR CORPORATION</label>
+            </value>
+            <value>
+                <fullName>DILMA CAPITAL HOLDINGS (PVT) LTD</fullName>
+                <default>false</default>
+                <label>DILMA CAPITAL HOLDINGS (PVT) LTD</label>
+            </value>
+            <value>
+                <fullName>DILANKA ENTERPRISES</fullName>
+                <default>false</default>
+                <label>DILANKA ENTERPRISES</label>
+            </value>
+            <value>
+                <fullName>D&amp;R EXPORTS PVT LTD</fullName>
+                <default>false</default>
+                <label>D&amp;R EXPORTS PVT LTD</label>
+            </value>
+            <value>
+                <fullName>COLOMBO EXPORT &amp; IMPORT AGENCIES (PVT) LTD.</fullName>
+                <default>false</default>
+                <label>COLOMBO EXPORT &amp; IMPORT AGENCIES (PVT) LTD.</label>
+            </value>
+            <value>
+                <fullName>COCO CEYLON EXPORTS (PVT) LTD.</fullName>
+                <default>false</default>
+                <label>COCO CEYLON EXPORTS (PVT) LTD.</label>
+            </value>
+            <value>
+                <fullName>CHAUDHARY GLASS PACK PVT. LTD.(PH)</fullName>
+                <default>false</default>
+                <label>CHAUDHARY GLASS PACK PVT. LTD.(PH)</label>
+            </value>
+            <value>
+                <fullName>CEYLON PLANT FOOD (PVT) LTD.</fullName>
+                <default>false</default>
+                <label>CEYLON PLANT FOOD (PVT) LTD.</label>
+            </value>
+            <value>
+                <fullName>CEYLON EXPORTS &amp; TRADING PVT LTD</fullName>
+                <default>false</default>
+                <label>CEYLON EXPORTS &amp; TRADING PVT LTD</label>
+            </value>
+            <value>
+                <fullName>Celon Laboratories Private Limited</fullName>
+                <default>false</default>
+                <label>Celon Laboratories Private Limited</label>
+            </value>
+            <value>
+                <fullName>C WATUMAL &amp; CO. PVT  LTD</fullName>
+                <default>false</default>
+                <label>C WATUMAL &amp; CO. PVT  LTD</label>
+            </value>
+            <value>
+                <fullName>C P I Specialties Co., Ltd.</fullName>
+                <default>false</default>
+                <label>C P I Specialties Co., Ltd.</label>
+            </value>
+            <value>
+                <fullName>Bruck Pharma Pvt. Ltd</fullName>
+                <default>false</default>
+                <label>Bruck Pharma Pvt. Ltd</label>
+            </value>
+            <value>
+                <fullName>BOGAWANTALAWA TEA CEYLON (PVT) LTD</fullName>
+                <default>false</default>
+                <label>BOGAWANTALAWA TEA CEYLON (PVT) LTD</label>
+            </value>
+            <value>
+                <fullName>BLUE BAY IMPORTS &amp; EXPORTS</fullName>
+                <default>false</default>
+                <label>BLUE BAY IMPORTS &amp; EXPORTS</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING UK</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING UK</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING QORPAK- BRIDGEVILLE</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING QORPAK- BRIDGEVILLE</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING BOSTON</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING BOSTON</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING BOLINGBROOK</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING BOLINGBROOK</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING ATLANTIC CITY</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING ATLANTIC CITY</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING - NEW JERSEY</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING - NEW JERSEY</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING - MINNESOTA</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING - MINNESOTA</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING - IL</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING - IL</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING - HOUSTON</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING - HOUSTON</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING - FLORIDA</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING - FLORIDA</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING - DALLAS</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING - DALLAS</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING - CHARLOTTE</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING - CHARLOTTE</label>
+            </value>
+            <value>
+                <fullName>BERLIN PACKAGING - ATLANTA</fullName>
+                <default>false</default>
+                <label>BERLIN PACKAGING - ATLANTA</label>
+            </value>
+            <value>
+                <fullName>AUMGEN PHARMA LLP.</fullName>
+                <default>false</default>
+                <label>AUMGEN PHARMA LLP.</label>
+            </value>
+            <value>
+                <fullName>ASIAN HOTELS &amp; PROPERTIES PLC</fullName>
+                <default>false</default>
+                <label>ASIAN HOTELS &amp; PROPERTIES PLC</label>
+            </value>
+            <value>
+                <fullName>ARNAV AGENCIES</fullName>
+                <default>false</default>
+                <label>ARNAV AGENCIES</label>
+            </value>
+            <value>
+                <fullName>Aristo Pharmaceuticals Pvt ltd</fullName>
+                <default>false</default>
+                <label>Aristo Pharmaceuticals Pvt ltd</label>
+            </value>
+            <value>
+                <fullName>APOTHECON PHARMA PVT LTD</fullName>
+                <default>false</default>
+                <label>APOTHECON PHARMA PVT LTD</label>
+            </value>
+            <value>
+                <fullName>APL RESEARCH CENTRE</fullName>
+                <default>false</default>
+                <label>APL RESEARCH CENTRE</label>
+            </value>
+            <value>
+                <fullName>ANNORA PHARMA PRIVATE LIMITED</fullName>
+                <default>false</default>
+                <label>ANNORA PHARMA PRIVATE LIMITED</label>
+            </value>
+            <value>
+                <fullName>AMP CEYLON PVT LTD</fullName>
+                <default>false</default>
+                <label>AMP CEYLON PVT LTD</label>
+            </value>
+            <value>
+                <fullName>AMK  FOOD EXPORT (PVT) LTD</fullName>
+                <default>false</default>
+                <label>AMK  FOOD EXPORT (PVT) LTD</label>
+            </value>
+            <value>
+                <fullName>AL-IFAA HERBAL PRODUCTS PVT LTD</fullName>
+                <default>false</default>
+                <label>AL-IFAA HERBAL PRODUCTS PVT LTD</label>
+            </value>
+            <value>
+                <fullName>ALBERT DAVID LIMITED</fullName>
+                <default>false</default>
+                <label>ALBERT DAVID LIMITED</label>
+            </value>
+            <value>
+                <fullName>AJANTA BOTTLE PRIVATE LIMITED (PH)</fullName>
+                <default>false</default>
+                <label>AJANTA BOTTLE PRIVATE LIMITED (PH)</label>
+            </value>
+            <value>
+                <fullName>Agarwal Herbal Products</fullName>
+                <default>false</default>
+                <label>Agarwal Herbal Products</label>
+            </value>
+            <value>
+                <fullName>ADVENT CHEMBIO PRIVATE LIMITED.</fullName>
+                <default>false</default>
+                <label>ADVENT CHEMBIO PRIVATE LIMITED.</label>
+            </value>
+            <value>
+                <fullName>Aculife Healthcare Private Limited</fullName>
+                <default>false</default>
+                <label>Aculife Healthcare Private Limited</label>
+            </value>
+            <value>
+                <fullName>ACG PAM PHARMA TECHNOLOGIES PVT LTD</fullName>
+                <default>false</default>
+                <label>ACG PAM PHARMA TECHNOLOGIES PVT LTD</label>
+            </value>
+            <value>
+                <fullName>AAPL SOLUTIONS PVT. LTD.</fullName>
+                <default>false</default>
+                <label>AAPL SOLUTIONS PVT. LTD.</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

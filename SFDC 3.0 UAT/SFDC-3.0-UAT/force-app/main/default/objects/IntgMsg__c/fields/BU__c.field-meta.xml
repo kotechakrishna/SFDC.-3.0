@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BU__c</fullName>
+    <description>Indicates the type of loan or Business Unit</description>
+    <label>Business Unit</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Blank</fullName>
+                <default>false</default>
+                <label>Blank</label>
+            </value>
+            <value>
+                <fullName>Vehicle Loan</fullName>
+                <default>false</default>
+                <label>Vehicle Loan</label>
+            </value>
+            <value>
+                <fullName>HL / STL</fullName>
+                <default>false</default>
+                <label>HL / STL</label>
+            </value>
+            <value>
+                <fullName>Two Wheeler Loan</fullName>
+                <default>false</default>
+                <label>Two Wheeler Loan</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Z001</fullName>
+        <default>false</default>
+        <label>India East</label>
+    </customValue>
+    <customValue>
+        <fullName>Z002</fullName>
+        <default>false</default>
+        <label>India West</label>
+    </customValue>
+    <customValue>
+        <fullName>Z003</fullName>
+        <default>false</default>
+        <label>India South</label>
+    </customValue>
+    <customValue>
+        <fullName>Z004</fullName>
+        <default>false</default>
+        <label>India North</label>
+    </customValue>
+    <customValue>
+        <fullName>Z005</fullName>
+        <default>false</default>
+        <label>Europe</label>
+    </customValue>
+    <customValue>
+        <fullName>Z006</fullName>
+        <default>false</default>
+        <label>CIS</label>
+    </customValue>
+    <customValue>
+        <fullName>Z007</fullName>
+        <default>false</default>
+        <label>Latin America</label>
+    </customValue>
+    <customValue>
+        <fullName>Z008</fullName>
+        <default>false</default>
+        <label>North America</label>
+    </customValue>
+    <customValue>
+        <fullName>Z009</fullName>
+        <default>false</default>
+        <label>Middle East</label>
+    </customValue>
+    <customValue>
+        <fullName>Z010</fullName>
+        <default>false</default>
+        <label>Africa</label>
+    </customValue>
+    <customValue>
+        <fullName>Z011</fullName>
+        <default>false</default>
+        <label>Asia (Ex: IN &amp; China)</label>
+    </customValue>
+    <customValue>
+        <fullName>Z012</fullName>
+        <default>false</default>
+        <label>Australia &amp; NZ</label>
+    </customValue>
+    <customValue>
+        <fullName>Z013</fullName>
+        <default>false</default>
+        <label>China</label>
+    </customValue>
+    <customValue>
+        <fullName>Z014</fullName>
+        <default>false</default>
+        <label>Turkey</label>
+    </customValue>
+    <customValue>
+        <fullName>Z015</fullName>
+        <default>false</default>
+        <label>Srilanka</label>
+    </customValue>
+    <customValue>
+        <fullName>Z016</fullName>
+        <default>false</default>
+        <label>Mid-West</label>
+    </customValue>
+    <customValue>
+        <fullName>Z017</fullName>
+        <default>false</default>
+        <label>East Coast</label>
+    </customValue>
+    <customValue>
+        <fullName>Z018</fullName>
+        <default>false</default>
+        <label>West Coast</label>
+    </customValue>
+    <description>This global picklist is used for selecting a particular sales district based on which a code will be sent to SAP. This picklist is used as Sales District Picklist on Lead Record Page.</description>
+    <masterLabel>Sales District</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

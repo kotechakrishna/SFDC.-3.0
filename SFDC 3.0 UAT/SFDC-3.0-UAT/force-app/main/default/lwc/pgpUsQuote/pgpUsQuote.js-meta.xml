@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>US Quote</masterLabel>
+    <description>[NEW - Configure Quote][USA] US / Canada quote screen. Full page at /lightning/cmp/c__pgpUsQuote?c__recordId=QuoteId (opened by the Quote "US Quote" action; shown only for US/Canada quotes).</description>
+    <targets>
+        <target>lightning__UrlAddressable</target>
+    </targets>
+</LightningComponentBundle>

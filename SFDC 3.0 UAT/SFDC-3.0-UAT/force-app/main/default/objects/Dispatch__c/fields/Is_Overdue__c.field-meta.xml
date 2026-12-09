@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Overdue__c</fullName>
+    <description>True when the invoice due date (INVOICE_DUE_DATE__c, else Due_Date__c) has passed, Pending Amount is above zero and SAP status is not Collected.</description>
+    <formula>AND(
+    NOT(ISBLANK(INVOICE_DUE_DATE__c)),
+    INVOICE_DUE_DATE__c &lt; TODAY(),
+    Pending_Amount__c &gt; 0,
+    COLLECT_STATUS__c &lt;&gt; &quot;Collected&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Is Overdue</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

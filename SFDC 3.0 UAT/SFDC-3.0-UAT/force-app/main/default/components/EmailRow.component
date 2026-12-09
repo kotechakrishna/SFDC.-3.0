@@ -1,0 +1,21 @@
+<apex:component access="global">
+  <apex:attribute name="label" type="String" description="Row label" />
+  <apex:attribute name="value" type="String" description="Row value (escaped); also the link text when href is set" />
+  <apex:attribute name="href" type="String" description="Optional link; only http(s) links are rendered as links" />
+  <apex:attribute name="skipIfBlank" type="Boolean" default="false" description="true = render nothing when the value is blank; false = show blankText" />
+  <apex:attribute name="blankText" type="String" default="N/A" description="Shown when the value is blank and skipIfBlank is false" />
+  <apex:attribute name="useBody" type="Boolean" default="false" description="true = show the component body (e.g. c:EmailPicklistLabel) instead of value when value is not blank" />
+  <apex:outputPanel layout="none" rendered="{!NOT(AND(skipIfBlank, ISBLANK(value)))}">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
+      <tr>
+        <td width="170" style="width: 170px; padding: 7px 12px 7px 0; border-bottom: 1px solid #e3e8ef; vertical-align: top; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 19px; color: #5b6b7d;"><apex:outputText value="{!label}" /></td>
+        <td style="padding: 7px 0; border-bottom: 1px solid #e3e8ef; vertical-align: top; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 19px; color: #1f2a37;">
+          <apex:outputPanel layout="none" rendered="{!ISBLANK(value)}"><apex:outputText value="{!blankText}" /></apex:outputPanel>
+          <apex:outputPanel layout="none" rendered="{!AND(NOT(ISBLANK(value)), useBody)}"><apex:componentBody /></apex:outputPanel>
+          <apex:outputPanel layout="none" rendered="{!AND(NOT(ISBLANK(value)), NOT(useBody), NOT(AND(NOT(ISBLANK(href)), OR(BEGINS(LOWER(href), 'http://'), BEGINS(LOWER(href), 'https://')))))}"><apex:outputText value="{!value}" /></apex:outputPanel>
+          <apex:outputPanel layout="none" rendered="{!AND(NOT(ISBLANK(value)), NOT(useBody), NOT(ISBLANK(href)), OR(BEGINS(LOWER(href), 'http://'), BEGINS(LOWER(href), 'https://')))}"><a href="{!HTMLENCODE(href)}" style="color: #0176d3; text-decoration: underline;"><span style="color: #0176d3;"><apex:outputText value="{!value}" /></span></a></apex:outputPanel>
+        </td>
+      </tr>
+    </table>
+  </apex:outputPanel>
+</apex:component>

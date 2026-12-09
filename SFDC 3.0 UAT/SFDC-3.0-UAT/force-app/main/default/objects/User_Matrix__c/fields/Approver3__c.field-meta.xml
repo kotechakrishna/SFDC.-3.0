@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approver3__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Third approver for this rule.</description>
+    <label>Approver3</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>User Matrices (Approver3)</relationshipLabel>
+    <relationshipName>Approver3_User_Matrices</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

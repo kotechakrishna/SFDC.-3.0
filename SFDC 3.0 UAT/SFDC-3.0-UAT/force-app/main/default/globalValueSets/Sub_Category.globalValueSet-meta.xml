@@ -1,0 +1,2236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>AMCR</fullName>
+        <default>false</default>
+        <label>Crockery (AMCR)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMFB</fullName>
+        <default>false</default>
+        <label>Food &amp; Beverages (AMFB)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMFT</fullName>
+        <default>false</default>
+        <label>Fibers and Threads (AMFT)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMGI</fullName>
+        <default>false</default>
+        <label>Gift ( R&amp;R ) items (AMGI)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMGS</fullName>
+        <default>false</default>
+        <label>General (AMGS)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMHC</fullName>
+        <default>false</default>
+        <label>Housekeeping con (AMHC)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMJR</fullName>
+        <default>false</default>
+        <label>Grocery , sweets (AMJR)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMKU</fullName>
+        <default>false</default>
+        <label>Kitchen Tools and KT (AMKU)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMOE</fullName>
+        <default>false</default>
+        <label>Office Equipment (AMOE)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMOP</fullName>
+        <default>false</default>
+        <label>Office &amp; Printed ST (AMOP)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMOS</fullName>
+        <default>false</default>
+        <label>Office Stationery (AMOS)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMPS</fullName>
+        <default>false</default>
+        <label>Printed Stationery (AMPS)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMUF</fullName>
+        <default>false</default>
+        <label>Uniform (AMUF)</label>
+    </customValue>
+    <customValue>
+        <fullName>AMVS</fullName>
+        <default>false</default>
+        <label>Vehicle &amp; Spares (AMVS)</label>
+    </customValue>
+    <customValue>
+        <fullName>AWAW</fullName>
+        <default>false</default>
+        <label>Aeriated water (AWAW)</label>
+    </customValue>
+    <customValue>
+        <fullName>BEER</fullName>
+        <default>false</default>
+        <label>Beer (BEER)</label>
+    </customValue>
+    <customValue>
+        <fullName>BHFL</fullName>
+        <default>false</default>
+        <label>B/H Floater (BHFL)</label>
+    </customValue>
+    <customValue>
+        <fullName>BL01</fullName>
+        <default>false</default>
+        <label>Miscellaneous Items (BL01)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLAS</fullName>
+        <default>false</default>
+        <label>Angles &amp; Structure (BLAS)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLCM</fullName>
+        <default>false</default>
+        <label>Cements (BLCM)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLDW</fullName>
+        <default>false</default>
+        <label>Doors ,Windows &amp; Gls (BLDW)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLFT</fullName>
+        <default>false</default>
+        <label>Furniture (BLFT)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLGS</fullName>
+        <default>false</default>
+        <label>Gates &amp; Screens (BLGS)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLLA</fullName>
+        <default>false</default>
+        <label>Landscape Material (BLLA)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLLS</fullName>
+        <default>false</default>
+        <label>Ladders&amp;Scaffolding (BLLS)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLMI</fullName>
+        <default>false</default>
+        <label>Masonry Items (BLMI)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLPB</fullName>
+        <default>false</default>
+        <label>Paint Brushes (BLPB)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLPS</fullName>
+        <default>false</default>
+        <label>Plumbing &amp; Sanitary (BLPS)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLPT</fullName>
+        <default>false</default>
+        <label>Paint (BLPT)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLRS</fullName>
+        <default>false</default>
+        <label>Roof Sheets (BLRS)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLSC</fullName>
+        <default>false</default>
+        <label>Security (BLSC)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLSF</fullName>
+        <default>false</default>
+        <label>Sanitary Fittings (BLSF)</label>
+    </customValue>
+    <customValue>
+        <fullName>BLWD</fullName>
+        <default>false</default>
+        <label>Wood (BLWD)</label>
+    </customValue>
+    <customValue>
+        <fullName>BVCD</fullName>
+        <default>false</default>
+        <label>Cordial (BVCD)</label>
+    </customValue>
+    <customValue>
+        <fullName>BVJU</fullName>
+        <default>false</default>
+        <label>Juices (BVJU)</label>
+    </customValue>
+    <customValue>
+        <fullName>BVMM</fullName>
+        <default>false</default>
+        <label>Margarita Mixer (BVMM)</label>
+    </customValue>
+    <customValue>
+        <fullName>BVOB</fullName>
+        <default>false</default>
+        <label>Oil bottle- F&amp;B (BVOB)</label>
+    </customValue>
+    <customValue>
+        <fullName>BVRD</fullName>
+        <default>false</default>
+        <label>Ready to Drink (BVRD)</label>
+    </customValue>
+    <customValue>
+        <fullName>BVSD</fullName>
+        <default>false</default>
+        <label>Carbonated Soft Drin (BVSD)</label>
+    </customValue>
+    <customValue>
+        <fullName>BVWB</fullName>
+        <default>false</default>
+        <label>Water Bottle (BVWB)</label>
+    </customValue>
+    <customValue>
+        <fullName>CHCL</fullName>
+        <default>false</default>
+        <label>Cleaning Thinner (CHCL)</label>
+    </customValue>
+    <customValue>
+        <fullName>CHEQ</fullName>
+        <default>false</default>
+        <label>Lab Equipment Spares (CHEQ)</label>
+    </customValue>
+    <customValue>
+        <fullName>CHEW</fullName>
+        <default>false</default>
+        <label>Effluent &amp; water tre (CHEW)</label>
+    </customValue>
+    <customValue>
+        <fullName>CHLC</fullName>
+        <default>false</default>
+        <label>Lab Chemical &amp; Eqp (CHLC)</label>
+    </customValue>
+    <customValue>
+        <fullName>CPCP</fullName>
+        <default>false</default>
+        <label>Car Perfume (CPCP)</label>
+    </customValue>
+    <customValue>
+        <fullName>CSAT</fullName>
+        <default>false</default>
+        <label>Attars (CSAT)</label>
+    </customValue>
+    <customValue>
+        <fullName>CSFD</fullName>
+        <default>false</default>
+        <label>Foundation (CSFD)</label>
+    </customValue>
+    <customValue>
+        <fullName>CSNP</fullName>
+        <default>false</default>
+        <label>Nail Polish Bottles (CSNP)</label>
+    </customValue>
+    <customValue>
+        <fullName>CSPT</fullName>
+        <default>false</default>
+        <label>Patti (CSPT)</label>
+    </customValue>
+    <customValue>
+        <fullName>CSRO</fullName>
+        <default>false</default>
+        <label>Roll-On (CSRO)</label>
+    </customValue>
+    <customValue>
+        <fullName>CSTO</fullName>
+        <default>false</default>
+        <label>Toiletries (CSTO)</label>
+    </customValue>
+    <customValue>
+        <fullName>CTCI</fullName>
+        <default>false</default>
+        <label>Casting CI (CTCI)</label>
+    </customValue>
+    <customValue>
+        <fullName>CTSS</fullName>
+        <default>false</default>
+        <label>Casting SS (CTSS)</label>
+    </customValue>
+    <customValue>
+        <fullName>CUAC</fullName>
+        <default>false</default>
+        <label>Amber Cullet (CUAC)</label>
+    </customValue>
+    <customValue>
+        <fullName>CUBA</fullName>
+        <default>false</default>
+        <label>Borosilicate Amber C (CUBA)</label>
+    </customValue>
+    <customValue>
+        <fullName>CUBL</fullName>
+        <default>false</default>
+        <label>Blue Cullet (CUBL)</label>
+    </customValue>
+    <customValue>
+        <fullName>CUFC</fullName>
+        <default>false</default>
+        <label>Flint Cullet (CUFC)</label>
+    </customValue>
+    <customValue>
+        <fullName>CUGC</fullName>
+        <default>false</default>
+        <label>Green Cullet (CUGC)</label>
+    </customValue>
+    <customValue>
+        <fullName>CUIC</fullName>
+        <default>false</default>
+        <label>Internal Cullet (CUIC)</label>
+    </customValue>
+    <customValue>
+        <fullName>CUMC</fullName>
+        <default>false</default>
+        <label>Mix Cullet (CUMC)</label>
+    </customValue>
+    <customValue>
+        <fullName>CUSG</fullName>
+        <default>false</default>
+        <label>Flnt Shet Gls Cullet (CUSG)</label>
+    </customValue>
+    <customValue>
+        <fullName>ELBT</fullName>
+        <default>false</default>
+        <label>Batteries (ELBT)</label>
+    </customValue>
+    <customValue>
+        <fullName>ELCB</fullName>
+        <default>false</default>
+        <label>cables (ELCB)</label>
+    </customValue>
+    <customValue>
+        <fullName>ELGS</fullName>
+        <default>false</default>
+        <label>Electrical General S (ELGS)</label>
+    </customValue>
+    <customValue>
+        <fullName>ELLU</fullName>
+        <default>false</default>
+        <label>luminaries (ELLU)</label>
+    </customValue>
+    <customValue>
+        <fullName>ELMT</fullName>
+        <default>false</default>
+        <label>Motors (ELMT)</label>
+    </customValue>
+    <customValue>
+        <fullName>ELPL</fullName>
+        <default>false</default>
+        <label>Panel (ELPL)</label>
+    </customValue>
+    <customValue>
+        <fullName>ELSG</fullName>
+        <default>false</default>
+        <label>Switch gears (ELSG)</label>
+    </customValue>
+    <customValue>
+        <fullName>ELSW</fullName>
+        <default>false</default>
+        <label>Switching&amp;sensing (ELSW)</label>
+    </customValue>
+    <customValue>
+        <fullName>ELTF</fullName>
+        <default>false</default>
+        <label>Transformer (ELTF)</label>
+    </customValue>
+    <customValue>
+        <fullName>ELVD</fullName>
+        <default>false</default>
+        <label>VFD (ELVD)</label>
+    </customValue>
+    <customValue>
+        <fullName>ELWC</fullName>
+        <default>false</default>
+        <label>Wire &amp; Cables (ELWC)</label>
+    </customValue>
+    <customValue>
+        <fullName>EN01</fullName>
+        <default>false</default>
+        <label>Solar Power (EN01)</label>
+    </customValue>
+    <customValue>
+        <fullName>ENBG</fullName>
+        <default>false</default>
+        <label>Bulk Gases (ENBG)</label>
+    </customValue>
+    <customValue>
+        <fullName>ENCL</fullName>
+        <default>false</default>
+        <label>Coal (ENCL)</label>
+    </customValue>
+    <customValue>
+        <fullName>ENDI</fullName>
+        <default>false</default>
+        <label>Diesel (ENDI)</label>
+    </customValue>
+    <customValue>
+        <fullName>ENEL</fullName>
+        <default>false</default>
+        <label>Electricity (ENEL)</label>
+    </customValue>
+    <customValue>
+        <fullName>ENFO</fullName>
+        <default>false</default>
+        <label>Furnace Oil (ENFO)</label>
+    </customValue>
+    <customValue>
+        <fullName>ENLG</fullName>
+        <default>false</default>
+        <label>LPG (ENLG)</label>
+    </customValue>
+    <customValue>
+        <fullName>ENNG</fullName>
+        <default>false</default>
+        <label>Natural Gas (ENNG)</label>
+    </customValue>
+    <customValue>
+        <fullName>ENPC</fullName>
+        <default>false</default>
+        <label>Pet Coke (ENPC)</label>
+    </customValue>
+    <customValue>
+        <fullName>ENSP</fullName>
+        <default>false</default>
+        <label>Solar Power (ENSP)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDBC</fullName>
+        <default>false</default>
+        <label>Baby Care (Feeding) (FDBC)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDBJ</fullName>
+        <default>false</default>
+        <label>Balm Jars (FDBJ)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDCJ</fullName>
+        <default>false</default>
+        <label>Coffee Jars (FDCJ)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDCS</fullName>
+        <default>false</default>
+        <label>Chocolate Jars (FDCS)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDDB</fullName>
+        <default>false</default>
+        <label>Dressing bottles (FDDB)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDDJ</fullName>
+        <default>false</default>
+        <label>Dairy Jars (FDDJ)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDFJ</fullName>
+        <default>false</default>
+        <label>Food Jars (FDFJ)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDFO</fullName>
+        <default>false</default>
+        <label>Food Others (FDFO)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDHJ</fullName>
+        <default>false</default>
+        <label>Honey Jars (FDHJ)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDJJ</fullName>
+        <default>false</default>
+        <label>Jam Jars (FDJJ)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDJL</fullName>
+        <default>false</default>
+        <label>Jars Jelly (FDJL)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDMJ</fullName>
+        <default>false</default>
+        <label>Mayo Jars (FDMJ)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDNT</fullName>
+        <default>false</default>
+        <label>Nector (FDNT)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDOL</fullName>
+        <default>false</default>
+        <label>Olive Oil (FDOL)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDPG</fullName>
+        <default>false</default>
+        <label>Pickle/ Gerkin Jars (FDPG)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDSJ</fullName>
+        <default>false</default>
+        <label>Spice Jars (FDSJ)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDSU</fullName>
+        <default>false</default>
+        <label>Sauce (FDSU)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDVG</fullName>
+        <default>false</default>
+        <label>Vinegar (FDVG)</label>
+    </customValue>
+    <customValue>
+        <fullName>FDVO</fullName>
+        <default>false</default>
+        <label>VCO (Virgin Coconut (FDVO)</label>
+    </customValue>
+    <customValue>
+        <fullName>FNAF</fullName>
+        <default>false</default>
+        <label>Anchor Fastner (FNAF)</label>
+    </customValue>
+    <customValue>
+        <fullName>FNBN</fullName>
+        <default>false</default>
+        <label>Bolts &amp; Nuts ,Washer (FNBN)</label>
+    </customValue>
+    <customValue>
+        <fullName>FNBS</fullName>
+        <default>false</default>
+        <label>PLATES, BARS AND STR (FNBS)</label>
+    </customValue>
+    <customValue>
+        <fullName>FNMH</fullName>
+        <default>false</default>
+        <label>Misc Hard&amp;Fitt (FNMH)</label>
+    </customValue>
+    <customValue>
+        <fullName>FNPC</fullName>
+        <default>false</default>
+        <label>pins &amp; Circlips (FNPC)</label>
+    </customValue>
+    <customValue>
+        <fullName>FNPF</fullName>
+        <default>false</default>
+        <label>PROFILES (FNPF)</label>
+    </customValue>
+    <customValue>
+        <fullName>FNRD</fullName>
+        <default>false</default>
+        <label>RODS (FNRD)</label>
+    </customValue>
+    <customValue>
+        <fullName>FNSC</fullName>
+        <default>false</default>
+        <label>Screws (FNSC)</label>
+    </customValue>
+    <customValue>
+        <fullName>FNTT</fullName>
+        <default>false</default>
+        <label>Tensioner&amp;Tightener (FNTT)</label>
+    </customValue>
+    <customValue>
+        <fullName>FPCL</fullName>
+        <default>false</default>
+        <label>Clamps (FPCL)</label>
+    </customValue>
+    <customValue>
+        <fullName>FPCT</fullName>
+        <default>false</default>
+        <label>Copper Tubes (FPCT)</label>
+    </customValue>
+    <customValue>
+        <fullName>FPFH</fullName>
+        <default>false</default>
+        <label>Flexible Hoses - Hyd (FPFH)</label>
+    </customValue>
+    <customValue>
+        <fullName>FPHS</fullName>
+        <default>false</default>
+        <label>Hydraulics spares (FPHS)</label>
+    </customValue>
+    <customValue>
+        <fullName>FPPM</fullName>
+        <default>false</default>
+        <label>Pumps (FPPM)</label>
+    </customValue>
+    <customValue>
+        <fullName>FPPS</fullName>
+        <default>false</default>
+        <label>Pneumatic Spares (FPPS)</label>
+    </customValue>
+    <customValue>
+        <fullName>FPVL</fullName>
+        <default>false</default>
+        <label>Valves (FPVL)</label>
+    </customValue>
+    <customValue>
+        <fullName>FPVR</fullName>
+        <default>false</default>
+        <label>VIBRATOR (FPVR)</label>
+    </customValue>
+    <customValue>
+        <fullName>FRCF</fullName>
+        <default>false</default>
+        <label>Color concentrate &amp; (FRCF)</label>
+    </customValue>
+    <customValue>
+        <fullName>FTAF</fullName>
+        <default>false</default>
+        <label>Air Filters (FTAF)</label>
+    </customValue>
+    <customValue>
+        <fullName>FTFB</fullName>
+        <default>false</default>
+        <label>Filter Bag (FTFB)</label>
+    </customValue>
+    <customValue>
+        <fullName>FTFE</fullName>
+        <default>false</default>
+        <label>FILTER ELEMENT (FTFE)</label>
+    </customValue>
+    <customValue>
+        <fullName>FTFH</fullName>
+        <default>false</default>
+        <label>Housing (FTFH)</label>
+    </customValue>
+    <customValue>
+        <fullName>FTHF</fullName>
+        <default>false</default>
+        <label>HYDRAULIC FILTER (FTHF)</label>
+    </customValue>
+    <customValue>
+        <fullName>FTOM</fullName>
+        <default>false</default>
+        <label>Oil Filters &amp; Media (FTOM)</label>
+    </customValue>
+    <customValue>
+        <fullName>FTOT</fullName>
+        <default>false</default>
+        <label>Filter-Others (FTOT)</label>
+    </customValue>
+    <customValue>
+        <fullName>FTRO</fullName>
+        <default>false</default>
+        <label>RO Plant Membranes (FTRO)</label>
+    </customValue>
+    <customValue>
+        <fullName>FTWF</fullName>
+        <default>false</default>
+        <label>Water filters (FTWF)</label>
+    </customValue>
+    <customValue>
+        <fullName>FXCS</fullName>
+        <default>false</default>
+        <label>Spindle (FXCS)</label>
+    </customValue>
+    <customValue>
+        <fullName>FXDM</fullName>
+        <default>false</default>
+        <label>Delrin Material (FXDM)</label>
+    </customValue>
+    <customValue>
+        <fullName>FXMM</fullName>
+        <default>false</default>
+        <label>Mask (FXMM)</label>
+    </customValue>
+    <customValue>
+        <fullName>FXNM</fullName>
+        <default>false</default>
+        <label>Nylon Material (FXNM)</label>
+    </customValue>
+    <customValue>
+        <fullName>FXRH</fullName>
+        <default>false</default>
+        <label>Rubber Holder (FXRH)</label>
+    </customValue>
+    <customValue>
+        <fullName>FXRP</fullName>
+        <default>false</default>
+        <label>Rubber Plug (FXRP)</label>
+    </customValue>
+    <customValue>
+        <fullName>FXTC</fullName>
+        <default>false</default>
+        <label>Caps (FXTC)</label>
+    </customValue>
+    <customValue>
+        <fullName>FXTJ</fullName>
+        <default>false</default>
+        <label>Jigs (FXTJ)</label>
+    </customValue>
+    <customValue>
+        <fullName>GEGS</fullName>
+        <default>false</default>
+        <label>Gen Set Spares (GEGS)</label>
+    </customValue>
+    <customValue>
+        <fullName>GUFM</fullName>
+        <default>false</default>
+        <label>Flow meters (GUFM)</label>
+    </customValue>
+    <customValue>
+        <fullName>GUGS</fullName>
+        <default>false</default>
+        <label>Gauges for QC &amp; Moul (GUGS)</label>
+    </customValue>
+    <customValue>
+        <fullName>GUMI</fullName>
+        <default>false</default>
+        <label>Measuring instrument (GUMI)</label>
+    </customValue>
+    <customValue>
+        <fullName>GUPG</fullName>
+        <default>false</default>
+        <label>Pressure Gauges (GUPG)</label>
+    </customValue>
+    <customValue>
+        <fullName>GUWM</fullName>
+        <default>false</default>
+        <label>WEIGHT MEASURMENTS (GUWM)</label>
+    </customValue>
+    <customValue>
+        <fullName>HSCG</fullName>
+        <default>false</default>
+        <label>Safety clothing ,Glo (HSCG)</label>
+    </customValue>
+    <customValue>
+        <fullName>HSME</fullName>
+        <default>false</default>
+        <label>Medicines &amp; Medical (HSME)</label>
+    </customValue>
+    <customValue>
+        <fullName>HSPA</fullName>
+        <default>false</default>
+        <label>PROTECTION EQUIPMENT (HSPA)</label>
+    </customValue>
+    <customValue>
+        <fullName>HSPE</fullName>
+        <default>false</default>
+        <label>PPE (HSPE)</label>
+    </customValue>
+    <customValue>
+        <fullName>HSSE</fullName>
+        <default>false</default>
+        <label>Safety equipments (HSSE)</label>
+    </customValue>
+    <customValue>
+        <fullName>HVAC</fullName>
+        <default>false</default>
+        <label>Air Conditioners (HVAC)</label>
+    </customValue>
+    <customValue>
+        <fullName>HVAH</fullName>
+        <default>false</default>
+        <label>Air Handling Units ( (HVAH)</label>
+    </customValue>
+    <customValue>
+        <fullName>HVAW</fullName>
+        <default>false</default>
+        <label>Air &amp; Water Cooler (HVAW)</label>
+    </customValue>
+    <customValue>
+        <fullName>HVBL</fullName>
+        <default>false</default>
+        <label>Blowers (HVBL)</label>
+    </customValue>
+    <customValue>
+        <fullName>HVBV</fullName>
+        <default>false</default>
+        <label>BREATHERS AND VENTS (HVBV)</label>
+    </customValue>
+    <customValue>
+        <fullName>HVCE</fullName>
+        <default>false</default>
+        <label>Cooling Equip,parts (HVCE)</label>
+    </customValue>
+    <customValue>
+        <fullName>HVCR</fullName>
+        <default>false</default>
+        <label>Compressor (HVCR)</label>
+    </customValue>
+    <customValue>
+        <fullName>HVHA</fullName>
+        <default>false</default>
+        <label>Heating Equip,Parts (HVHA)</label>
+    </customValue>
+    <customValue>
+        <fullName>HVHE</fullName>
+        <default>false</default>
+        <label>Heat exchangers (HVHE)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDAS</fullName>
+        <default>false</default>
+        <label>ACL SPARES &amp; CONS (IDAS)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDAT</fullName>
+        <default>false</default>
+        <label>Adhesives &amp; Sealants (IDAT)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDBR</fullName>
+        <default>false</default>
+        <label>Brushes (IDBR)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDCT</fullName>
+        <default>false</default>
+        <label>Catridge (IDCT)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDCW</fullName>
+        <default>false</default>
+        <label>Cotton Wastes (IDCW)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDFL</fullName>
+        <default>false</default>
+        <label>films (IDFL)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDGP</fullName>
+        <default>false</default>
+        <label>Glands &amp; Packing (IDGP)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDGS</fullName>
+        <default>false</default>
+        <label>Gaskets (IDGS)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDIG</fullName>
+        <default>false</default>
+        <label>Industrial Gases (IDIG)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDMG</fullName>
+        <default>false</default>
+        <label>Magnetic Materials (IDMG)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDMO</fullName>
+        <default>false</default>
+        <label>Mechanical-Others (IDMO)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDOR</fullName>
+        <default>false</default>
+        <label>Seals &amp; O-Rings (IDOR)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDPR</fullName>
+        <default>false</default>
+        <label>Plastic &amp; Rubber Pro (IDPR)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDSE</fullName>
+        <default>false</default>
+        <label>Spray Equipments (IDSE)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDSM</fullName>
+        <default>false</default>
+        <label>Structural Material (IDSM)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDSP</fullName>
+        <default>false</default>
+        <label>SPRINGS (IDSP)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDTC</fullName>
+        <default>false</default>
+        <label>Teflon Cloth (IDTC)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDTT</fullName>
+        <default>false</default>
+        <label>Tape ( Teflon Tape ) (IDTT)</label>
+    </customValue>
+    <customValue>
+        <fullName>IDWS</fullName>
+        <default>false</default>
+        <label>Welding Supplies (IDWS)</label>
+    </customValue>
+    <customValue>
+        <fullName>INCT</fullName>
+        <default>false</default>
+        <label>Controller (INCT)</label>
+    </customValue>
+    <customValue>
+        <fullName>INEI</fullName>
+        <default>false</default>
+        <label>Electronic Instrumen (INEI)</label>
+    </customValue>
+    <customValue>
+        <fullName>INES</fullName>
+        <default>false</default>
+        <label>Electronic Spares (INES)</label>
+    </customValue>
+    <customValue>
+        <fullName>INIC</fullName>
+        <default>false</default>
+        <label>Instrumentation Cabl (INIC)</label>
+    </customValue>
+    <customValue>
+        <fullName>INTC</fullName>
+        <default>false</default>
+        <label>Thermo Couple ( Temp (INTC)</label>
+    </customValue>
+    <customValue>
+        <fullName>INTI</fullName>
+        <default>false</default>
+        <label>Temp.Measuring Inst (INTI)</label>
+    </customValue>
+    <customValue>
+        <fullName>ISFD</fullName>
+        <default>false</default>
+        <label>Feeder (ISFD)</label>
+    </customValue>
+    <customValue>
+        <fullName>ISGD</fullName>
+        <default>false</default>
+        <label>Gob Distributor (ISGD)</label>
+    </customValue>
+    <customValue>
+        <fullName>ISIS</fullName>
+        <default>false</default>
+        <label>IS Spares (ISIS)</label>
+    </customValue>
+    <customValue>
+        <fullName>ISIV</fullName>
+        <default>false</default>
+        <label>IS Variables (ISIV)</label>
+    </customValue>
+    <customValue>
+        <fullName>ISMC</fullName>
+        <default>false</default>
+        <label>Is Machine (ISMC)</label>
+    </customValue>
+    <customValue>
+        <fullName>ISSM</fullName>
+        <default>false</default>
+        <label>Shear Mechanism (ISSM)</label>
+    </customValue>
+    <customValue>
+        <fullName>ISTM</fullName>
+        <default>false</default>
+        <label>Tube Mechanism (ISTM)</label>
+    </customValue>
+    <customValue>
+        <fullName>ISWH</fullName>
+        <default>false</default>
+        <label>Ware Handling (ISWH)</label>
+    </customValue>
+    <customValue>
+        <fullName>ITCH</fullName>
+        <default>false</default>
+        <label>Computer Hardware (ITCH)</label>
+    </customValue>
+    <customValue>
+        <fullName>ITCP</fullName>
+        <default>false</default>
+        <label>Computer Peripherals (ITCP)</label>
+    </customValue>
+    <customValue>
+        <fullName>ITCS</fullName>
+        <default>false</default>
+        <label>Computer Software (ITCS)</label>
+    </customValue>
+    <customValue>
+        <fullName>ITLC</fullName>
+        <default>false</default>
+        <label>Laptop,Computer (ITLC)</label>
+    </customValue>
+    <customValue>
+        <fullName>ITNW</fullName>
+        <default>false</default>
+        <label>Network &amp; Comunicatn (ITNW)</label>
+    </customValue>
+    <customValue>
+        <fullName>ITPR</fullName>
+        <default>false</default>
+        <label>Projectors (ITPR)</label>
+    </customValue>
+    <customValue>
+        <fullName>ITPS</fullName>
+        <default>false</default>
+        <label>Printers &amp; Scanners- (ITPS)</label>
+    </customValue>
+    <customValue>
+        <fullName>ITVS</fullName>
+        <default>false</default>
+        <label>Video Surveillance e (ITVS)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVBA</fullName>
+        <default>false</default>
+        <label>Blow Head Arm (IVBA)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVBH</fullName>
+        <default>false</default>
+        <label>Blank Holder (IVBH)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVBM</fullName>
+        <default>false</default>
+        <label>Baffle Arm (IVBM)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVCA</fullName>
+        <default>false</default>
+        <label>Plunger Cartridge (IVCA)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVCM</fullName>
+        <default>false</default>
+        <label>Common (IVCM)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVFM</fullName>
+        <default>false</default>
+        <label>Funnel Arm (IVFM)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVIR</fullName>
+        <default>false</default>
+        <label>Inserts (IVIR)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVMH</fullName>
+        <default>false</default>
+        <label>Mould Holder (IVMH)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVNR</fullName>
+        <default>false</default>
+        <label>Neck Ring Arm (IVNR)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVPC</fullName>
+        <default>false</default>
+        <label>Pusher Cylinder (IVPC)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVTM</fullName>
+        <default>false</default>
+        <label>Take Out Arm (IVTM)</label>
+    </customValue>
+    <customValue>
+        <fullName>IVTT</fullName>
+        <default>false</default>
+        <label>Take Out Tong Head (IVTT)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSBD</fullName>
+        <default>false</default>
+        <label>Liquor Brandy (LSBD)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSLA</fullName>
+        <default>false</default>
+        <label>Liquor Arak (LSLA)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSLB</fullName>
+        <default>false</default>
+        <label>Liquor Bottles (LSLB)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSLG</fullName>
+        <default>false</default>
+        <label>Liquor Gin (LSLG)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSLM</fullName>
+        <default>false</default>
+        <label>Liquor Miniature (LSLM)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSLO</fullName>
+        <default>false</default>
+        <label>Liquor Others (LSLO)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSLV</fullName>
+        <default>false</default>
+        <label>Liquor Vodka (LSLV)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSLW</fullName>
+        <default>false</default>
+        <label>Liquor Still Wine (LSLW)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSRU</fullName>
+        <default>false</default>
+        <label>Liquor Rum (LSRU)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSSP</fullName>
+        <default>false</default>
+        <label>Spirits (LSSP)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSSW</fullName>
+        <default>false</default>
+        <label>Liquor Sparkling Win (LSSW)</label>
+    </customValue>
+    <customValue>
+        <fullName>LSWH</fullName>
+        <default>false</default>
+        <label>Liquor Whisky (LSWH)</label>
+    </customValue>
+    <customValue>
+        <fullName>LUAO</fullName>
+        <default>false</default>
+        <label>Automotive Oils (LUAO)</label>
+    </customValue>
+    <customValue>
+        <fullName>LUCF</fullName>
+        <default>false</default>
+        <label>Coating Fluids (LUCF)</label>
+    </customValue>
+    <customValue>
+        <fullName>LUCO</fullName>
+        <default>false</default>
+        <label>Coolants (LUCO)</label>
+    </customValue>
+    <customValue>
+        <fullName>LUGR</fullName>
+        <default>false</default>
+        <label>Greases (LUGR)</label>
+    </customValue>
+    <customValue>
+        <fullName>LUHO</fullName>
+        <default>false</default>
+        <label>Hydraulic Oils (LUHO)</label>
+    </customValue>
+    <customValue>
+        <fullName>LUIO</fullName>
+        <default>false</default>
+        <label>Industrial Oils (LUIO)</label>
+    </customValue>
+    <customValue>
+        <fullName>LUOT</fullName>
+        <default>false</default>
+        <label>Other Lubricants (LUOT)</label>
+    </customValue>
+    <customValue>
+        <fullName>LUSC</fullName>
+        <default>false</default>
+        <label>Spray Cutting Oils (LUSC)</label>
+    </customValue>
+    <customValue>
+        <fullName>LUSO</fullName>
+        <default>false</default>
+        <label>Swabbing Oils (LUSO)</label>
+    </customValue>
+    <customValue>
+        <fullName>LUTO</fullName>
+        <default>false</default>
+        <label>Transformer Oil (LUTO)</label>
+    </customValue>
+    <customValue>
+        <fullName>MEBF</fullName>
+        <default>false</default>
+        <label>Baffle (MEBF)</label>
+    </customValue>
+    <customValue>
+        <fullName>MEBH</fullName>
+        <default>false</default>
+        <label>Blow Head (MEBH)</label>
+    </customValue>
+    <customValue>
+        <fullName>MEBT</fullName>
+        <default>false</default>
+        <label>Bottom (MEBT)</label>
+    </customValue>
+    <customValue>
+        <fullName>MECL</fullName>
+        <default>false</default>
+        <label>Cooler (MECL)</label>
+    </customValue>
+    <customValue>
+        <fullName>MEDB</fullName>
+        <default>false</default>
+        <label>Distributor Plate (MEDB)</label>
+    </customValue>
+    <customValue>
+        <fullName>MEFL</fullName>
+        <default>false</default>
+        <label>B/H Floater (MEFL)</label>
+    </customValue>
+    <customValue>
+        <fullName>MEFN</fullName>
+        <default>false</default>
+        <label>Funnel (MEFN)</label>
+    </customValue>
+    <customValue>
+        <fullName>MEGR</fullName>
+        <default>false</default>
+        <label>Guide Ring (MEGR)</label>
+    </customValue>
+    <customValue>
+        <fullName>MENK</fullName>
+        <default>false</default>
+        <label>Neckring (MENK)</label>
+    </customValue>
+    <customValue>
+        <fullName>MEPL</fullName>
+        <default>false</default>
+        <label>Plunger (MEPL)</label>
+    </customValue>
+    <customValue>
+        <fullName>MESC</fullName>
+        <default>false</default>
+        <label>Miscellaneous (MESC)</label>
+    </customValue>
+    <customValue>
+        <fullName>METB</fullName>
+        <default>false</default>
+        <label>Thimble (METB)</label>
+    </customValue>
+    <customValue>
+        <fullName>METH</fullName>
+        <default>false</default>
+        <label>Take out Holder (METH)</label>
+    </customValue>
+    <customValue>
+        <fullName>METI</fullName>
+        <default>false</default>
+        <label>Take out Insert (METI)</label>
+    </customValue>
+    <customValue>
+        <fullName>METT</fullName>
+        <default>false</default>
+        <label>Take out Tong (METT)</label>
+    </customValue>
+    <customValue>
+        <fullName>MG01</fullName>
+        <default>false</default>
+        <label>Molten Glass (MG01)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHCR</fullName>
+        <default>false</default>
+        <label>Container &amp; Storage (MHCR)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHCS</fullName>
+        <default>false</default>
+        <label>Conveyor &amp; Spares (MHCS)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHCT</fullName>
+        <default>false</default>
+        <label>Cars &amp; Trucks (MHCT)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHEC</fullName>
+        <default>false</default>
+        <label>Engine &amp; Engine Comp (MHEC)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHHE</fullName>
+        <default>false</default>
+        <label>Housing Equipment (MHHE)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHLB</fullName>
+        <default>false</default>
+        <label>Lehr Belt (MHLB)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHLF</fullName>
+        <default>false</default>
+        <label>Lifting Equip&amp;Parts (MHLF)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHRB</fullName>
+        <default>false</default>
+        <label>Rubber Belt (MHRB)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHRK</fullName>
+        <default>false</default>
+        <label>MH Equipments Repair (MHRK)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHSL</fullName>
+        <default>false</default>
+        <label>Single liner chain (MHSL)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHSP</fullName>
+        <default>false</default>
+        <label>Storage Products (MHSP)</label>
+    </customValue>
+    <customValue>
+        <fullName>MHTY</fullName>
+        <default>false</default>
+        <label>Tyres , Castor wheel (MHTY)</label>
+    </customValue>
+    <customValue>
+        <fullName>MLBK</fullName>
+        <default>false</default>
+        <label>Blank (MLBK)</label>
+    </customValue>
+    <customValue>
+        <fullName>MLBL</fullName>
+        <default>false</default>
+        <label>BLOW (MLBL)</label>
+    </customValue>
+    <customValue>
+        <fullName>MTMS</fullName>
+        <default>false</default>
+        <label>Ferrous MS (MTMS)</label>
+    </customValue>
+    <customValue>
+        <fullName>MTNF</fullName>
+        <default>false</default>
+        <label>Non Ferrous (MTNF)</label>
+    </customValue>
+    <customValue>
+        <fullName>MTSS</fullName>
+        <default>false</default>
+        <label>Ferrous SS (MTSS)</label>
+    </customValue>
+    <customValue>
+        <fullName>P1PB</fullName>
+        <default>false</default>
+        <label>Pharma Bottle (P1PB)</label>
+    </customValue>
+    <customValue>
+        <fullName>P1PS</fullName>
+        <default>false</default>
+        <label>Pharma Saline (P1PS)</label>
+    </customValue>
+    <customValue>
+        <fullName>P1PV</fullName>
+        <default>false</default>
+        <label>Pharma Vials (P1PV)</label>
+    </customValue>
+    <customValue>
+        <fullName>PEBH</fullName>
+        <default>false</default>
+        <label>Batch House equipmt (PEBH)</label>
+    </customValue>
+    <customValue>
+        <fullName>PECB</fullName>
+        <default>false</default>
+        <label>Crusher,Breaker etc (PECB)</label>
+    </customValue>
+    <customValue>
+        <fullName>PECE</fullName>
+        <default>false</default>
+        <label>Cold end inspection (PECE)</label>
+    </customValue>
+    <customValue>
+        <fullName>PECS</fullName>
+        <default>false</default>
+        <label>External material gr (PECS)</label>
+    </customValue>
+    <customValue>
+        <fullName>PEDM</fullName>
+        <default>false</default>
+        <label>Deco Machinery &amp; Spa (PEDM)</label>
+    </customValue>
+    <customValue>
+        <fullName>PEDV</fullName>
+        <default>false</default>
+        <label>DEVICES (PEDV)</label>
+    </customValue>
+    <customValue>
+        <fullName>PEFS</fullName>
+        <default>false</default>
+        <label>Furnace Spares (PEFS)</label>
+    </customValue>
+    <customValue>
+        <fullName>PEKA</fullName>
+        <default>false</default>
+        <label>Kits &amp; Assembly (PEKA)</label>
+    </customValue>
+    <customValue>
+        <fullName>PELS</fullName>
+        <default>false</default>
+        <label>Lehr Spares (PELS)</label>
+    </customValue>
+    <customValue>
+        <fullName>PEME</fullName>
+        <default>false</default>
+        <label>Process mach&amp;parts (PEME)</label>
+    </customValue>
+    <customValue>
+        <fullName>PEPE</fullName>
+        <default>false</default>
+        <label>Packaging Equipments (PEPE)</label>
+    </customValue>
+    <customValue>
+        <fullName>PEPU</fullName>
+        <default>false</default>
+        <label>Purification (PEPU)</label>
+    </customValue>
+    <customValue>
+        <fullName>PERG</fullName>
+        <default>false</default>
+        <label>Regulator (PERG)</label>
+    </customValue>
+    <customValue>
+        <fullName>PFAS</fullName>
+        <default>false</default>
+        <label>After Shave / Cologn (PFAS)</label>
+    </customValue>
+    <customValue>
+        <fullName>PFCP</fullName>
+        <default>false</default>
+        <label>Car Perfume (PFCP)</label>
+    </customValue>
+    <customValue>
+        <fullName>PFFD</fullName>
+        <default>false</default>
+        <label>Foundation (PFFD)</label>
+    </customValue>
+    <customValue>
+        <fullName>PFPB</fullName>
+        <default>false</default>
+        <label>Perfume Bottles (PFPB)</label>
+    </customValue>
+    <customValue>
+        <fullName>PFPM</fullName>
+        <default>false</default>
+        <label>Perfume Miniatures (PFPM)</label>
+    </customValue>
+    <customValue>
+        <fullName>PFPT</fullName>
+        <default>false</default>
+        <label>Patti (PFPT)</label>
+    </customValue>
+    <customValue>
+        <fullName>PFRF</fullName>
+        <default>false</default>
+        <label>Room Freshners (PFRF)</label>
+    </customValue>
+    <customValue>
+        <fullName>PFRO</fullName>
+        <default>false</default>
+        <label>Roll-On (PFRO)</label>
+    </customValue>
+    <customValue>
+        <fullName>PHCH</fullName>
+        <default>false</default>
+        <label>Chemical (PHCH)</label>
+    </customValue>
+    <customValue>
+        <fullName>PHPA</fullName>
+        <default>false</default>
+        <label>Pharma Antibiotic (PHPA)</label>
+    </customValue>
+    <customValue>
+        <fullName>PHPB</fullName>
+        <default>false</default>
+        <label>Pharma Bottle (PHPB)</label>
+    </customValue>
+    <customValue>
+        <fullName>PHPD</fullName>
+        <default>false</default>
+        <label>Pharma Dropper (PHPD)</label>
+    </customValue>
+    <customValue>
+        <fullName>PHPS</fullName>
+        <default>false</default>
+        <label>Pharma Saline (PHPS)</label>
+    </customValue>
+    <customValue>
+        <fullName>PHPV</fullName>
+        <default>false</default>
+        <label>Pharma Vials (PHPV)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM01BX</fullName>
+        <default>false</default>
+        <label>Box (PM01BX)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM01CA</fullName>
+        <default>false</default>
+        <label>Cap (PM01CA)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM01PL</fullName>
+        <default>false</default>
+        <label>Plate (PM01PL)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM01PT</fullName>
+        <default>false</default>
+        <label>Partitions (PM01PT)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM01SF</fullName>
+        <default>false</default>
+        <label>Shrink Film (PM01SF)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM01SL</fullName>
+        <default>false</default>
+        <label>Sleeve (PM01SL)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM01TR</fullName>
+        <default>false</default>
+        <label>Tray (PM01TR)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM01TS</fullName>
+        <default>false</default>
+        <label>Thermofoam Sheet (PM01TS)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02AB</fullName>
+        <default>false</default>
+        <label>Air Bubble Sheet (PM02AB)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02AD</fullName>
+        <default>false</default>
+        <label>Air Dunnage Bag (PM02AD)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02BT</fullName>
+        <default>false</default>
+        <label>BOPP Tape (PM02BT)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02CP</fullName>
+        <default>false</default>
+        <label>Center Plate (PM02CP)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02DP</fullName>
+        <default>false</default>
+        <label>Dew Pouch (PM02DP)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02LI</fullName>
+        <default>false</default>
+        <label>Lashing Item (PM02LI)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02OT</fullName>
+        <default>false</default>
+        <label>Packaging-Others (PM02OT)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02PA</fullName>
+        <default>false</default>
+        <label>Paper Angle (PM02PA)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02PB</fullName>
+        <default>false</default>
+        <label>Guage Guzzett (PM02PB)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02PL</fullName>
+        <default>false</default>
+        <label>Pallets (PM02PL)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02PPL</fullName>
+        <default>false</default>
+        <label>Plastic Pallet (PM02PPL)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02PS</fullName>
+        <default>false</default>
+        <label>Pet Strap (PM02PS)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02PT</fullName>
+        <default>false</default>
+        <label>Pallet Tray (PM02PT)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02SF</fullName>
+        <default>false</default>
+        <label>Stretch Film (PM02SF)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02SH</fullName>
+        <default>false</default>
+        <label>Shrink Hood (PM02SH)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02ST</fullName>
+        <default>false</default>
+        <label>Stickers (PM02ST)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02TC</fullName>
+        <default>false</default>
+        <label>Top Cover ( Dust Cov (PM02TC)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02TS</fullName>
+        <default>false</default>
+        <label>Sheet Plastic (PM02TS)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02TT</fullName>
+        <default>false</default>
+        <label>Thermo Foam Tray (PM02TT)</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02WF</fullName>
+        <default>false</default>
+        <label>Wooden Frame (PM02WF)</label>
+    </customValue>
+    <customValue>
+        <fullName>PMABPO</fullName>
+        <default>false</default>
+        <label>Air Bubble Pouch (PMABPO)</label>
+    </customValue>
+    <customValue>
+        <fullName>PMPBAG</fullName>
+        <default>false</default>
+        <label>Poly bags (PMPBAG)</label>
+    </customValue>
+    <customValue>
+        <fullName>PPBF</fullName>
+        <default>false</default>
+        <label>Brass fitting (PPBF)</label>
+    </customValue>
+    <customValue>
+        <fullName>PPCP</fullName>
+        <default>false</default>
+        <label>Pipe - Composite/PPR (PPCP)</label>
+    </customValue>
+    <customValue>
+        <fullName>PPEL</fullName>
+        <default>false</default>
+        <label>ELBOWS (PPEL)</label>
+    </customValue>
+    <customValue>
+        <fullName>PPFN</fullName>
+        <default>false</default>
+        <label>Pipe - Ferrous &amp; Non (PPFN)</label>
+    </customValue>
+    <customValue>
+        <fullName>PPFT</fullName>
+        <default>false</default>
+        <label>Pipe&amp;Tube Fittings (PPFT)</label>
+    </customValue>
+    <customValue>
+        <fullName>PPST</fullName>
+        <default>false</default>
+        <label>Stainers (PPST)</label>
+    </customValue>
+    <customValue>
+        <fullName>PPTB</fullName>
+        <default>false</default>
+        <label>TUBE (PPTB)</label>
+    </customValue>
+    <customValue>
+        <fullName>PSCU</fullName>
+        <default>false</default>
+        <label>Cullet (PSCU)</label>
+    </customValue>
+    <customValue>
+        <fullName>PSPY</fullName>
+        <default>false</default>
+        <label>Polythene (PSPY)</label>
+    </customValue>
+    <customValue>
+        <fullName>PSSD</fullName>
+        <default>false</default>
+        <label>Sand (PSSD)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWAT</fullName>
+        <default>false</default>
+        <label>Actuators (PWAT)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWBC</fullName>
+        <default>false</default>
+        <label>Brakes &amp; Clutches (PWBC)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWBL</fullName>
+        <default>false</default>
+        <label>Belts (PWBL)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWBR</fullName>
+        <default>false</default>
+        <label>Bearing (PWBR)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWBS</fullName>
+        <default>false</default>
+        <label>Bushing (PWBS)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWCS</fullName>
+        <default>false</default>
+        <label>Chains &amp; Sprockets (PWCS)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWCY</fullName>
+        <default>false</default>
+        <label>Cylinders (PWCY)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWGB</fullName>
+        <default>false</default>
+        <label>Gear Box (PWGB)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWMS</fullName>
+        <default>false</default>
+        <label>Mechanism (PWMS)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWPL</fullName>
+        <default>false</default>
+        <label>Pulley (PWPL)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWRL</fullName>
+        <default>false</default>
+        <label>ROLLERS (PWRL)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWSA</fullName>
+        <default>false</default>
+        <label>Transmission Spares (PWSA)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWSC</fullName>
+        <default>false</default>
+        <label>Shaft &amp; coupling (PWSC)</label>
+    </customValue>
+    <customValue>
+        <fullName>PWSP</fullName>
+        <default>false</default>
+        <label>Sprockets (PWSP)</label>
+    </customValue>
+    <customValue>
+        <fullName>REFR</fullName>
+        <default>false</default>
+        <label>Furnace Refractories (REFR)</label>
+    </customValue>
+    <customValue>
+        <fullName>RFBM</fullName>
+        <default>false</default>
+        <label>Blankets , Mortar et (RFBM)</label>
+    </customValue>
+    <customValue>
+        <fullName>RFBR</fullName>
+        <default>false</default>
+        <label>Blocks/Bricks (RFBR)</label>
+    </customValue>
+    <customValue>
+        <fullName>RFCP</fullName>
+        <default>false</default>
+        <label>Castable &amp; Patch (RFCP)</label>
+    </customValue>
+    <customValue>
+        <fullName>RFMR</fullName>
+        <default>false</default>
+        <label>Mortar (RFMR)</label>
+    </customValue>
+    <customValue>
+        <fullName>RFOR</fullName>
+        <default>false</default>
+        <label>Orfice Ring (RFOR)</label>
+    </customValue>
+    <customValue>
+        <fullName>RFOT</fullName>
+        <default>false</default>
+        <label>Others-Refractory (RFOT)</label>
+    </customValue>
+    <customValue>
+        <fullName>RFPL</fullName>
+        <default>false</default>
+        <label>Refractory Plunger (RFPL)</label>
+    </customValue>
+    <customValue>
+        <fullName>RFRE</fullName>
+        <default>false</default>
+        <label>Refractory expandabl (RFRE)</label>
+    </customValue>
+    <customValue>
+        <fullName>RFSP</fullName>
+        <default>false</default>
+        <label>Spot &amp; Spout Accrs (RFSP)</label>
+    </customValue>
+    <customValue>
+        <fullName>RFST</fullName>
+        <default>false</default>
+        <label>Stirrer (RFST)</label>
+    </customValue>
+    <customValue>
+        <fullName>RFTB</fullName>
+        <default>false</default>
+        <label>Refractory Tube (RFTB)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01AH</fullName>
+        <default>false</default>
+        <label>Alumina Hydrate (RM01AH)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01BC</fullName>
+        <default>false</default>
+        <label>Barium Carbonate (RM01BC)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01BX</fullName>
+        <default>false</default>
+        <label>Borax (RM01BX)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01CA</fullName>
+        <default>false</default>
+        <label>Calcined Alumina (RM01CA)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01CC</fullName>
+        <default>false</default>
+        <label>Calcium Carbonate Sl (RM01CC)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01CO</fullName>
+        <default>false</default>
+        <label>Cobalt Oxide (RM01CO)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01CU</fullName>
+        <default>false</default>
+        <label>Cuprous Oxide (RM01CU)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01LI</fullName>
+        <default>false</default>
+        <label>Lithium (RM01LI)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01MD</fullName>
+        <default>false</default>
+        <label>Mangenese Dioxide (RM01MD)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01OT</fullName>
+        <default>false</default>
+        <label>Chemicals (RM01OT)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01PN</fullName>
+        <default>false</default>
+        <label>Potassium Nitrate (RM01PN)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01SA</fullName>
+        <default>false</default>
+        <label>Soda Ash (RM01SA)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01SF</fullName>
+        <default>false</default>
+        <label>Sodium Silico Florid (RM01SF)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01SM</fullName>
+        <default>false</default>
+        <label>Selenium (RM01SM)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01SN</fullName>
+        <default>false</default>
+        <label>Sodium Nitrate (RM01SN)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01SS</fullName>
+        <default>false</default>
+        <label>Sodium Sulphate (RM01SS)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01ZS</fullName>
+        <default>false</default>
+        <label>Zinc Selenite (RM01ZS)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM02CA</fullName>
+        <default>false</default>
+        <label>Calcite (RM02CA)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM02DO</fullName>
+        <default>false</default>
+        <label>Dolomite (RM02DO)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM02FR</fullName>
+        <default>false</default>
+        <label>Feldspar (RM02FR)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM02LS</fullName>
+        <default>false</default>
+        <label>Lime Stone (RM02LS)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM02OT</fullName>
+        <default>false</default>
+        <label>Raw Material-Others (RM02OT)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM02RO</fullName>
+        <default>false</default>
+        <label>Red Oxide (RM02RO)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM02SQ</fullName>
+        <default>false</default>
+        <label>Semi Snow white Quar (RM02SQ)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM02SS</fullName>
+        <default>false</default>
+        <label>Silica Sand (RM02SS)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM02SW</fullName>
+        <default>false</default>
+        <label>Snow White Quartz (RM02SW)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM03LD</fullName>
+        <default>false</default>
+        <label>LLDPE &amp; LDPE (RM03LD)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM03MB</fullName>
+        <default>false</default>
+        <label>Master Batch (RM03MB)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM04CP</fullName>
+        <default>false</default>
+        <label>Ceramic Colors / Pai (RM04CP)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM04GI</fullName>
+        <default>false</default>
+        <label>Platinum / Gold Ink (RM04GI)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM04ML</fullName>
+        <default>false</default>
+        <label>Metallic Label (RM04ML)</label>
+    </customValue>
+    <customValue>
+        <fullName>RM04SQ</fullName>
+        <default>false</default>
+        <label>Sqeezee (RM04SQ)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMCEINK</fullName>
+        <default>false</default>
+        <label>Cera Ink &amp; Additives (RMCEINK)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMCHE</fullName>
+        <default>false</default>
+        <label>Frosting Chemical (RMCHE)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMCLTH</fullName>
+        <default>false</default>
+        <label>Thinner &amp; Additives (RMCLTH)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMDCL</fullName>
+        <default>false</default>
+        <label>Decal (RMDCL)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMDYE</fullName>
+        <default>false</default>
+        <label>Dyes (RMDYE)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMGLPOW</fullName>
+        <default>false</default>
+        <label>Glass Etching Powder (RMGLPOW)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMHF</fullName>
+        <default>false</default>
+        <label>Hot Foil Stamping (RMHF)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMLAC</fullName>
+        <default>false</default>
+        <label>Lacquer (RMLAC)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMLBL</fullName>
+        <default>false</default>
+        <label>Labels (RMLBL)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMLQ</fullName>
+        <default>false</default>
+        <label>Lacquer (RMLQ)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMMETAL</fullName>
+        <default>false</default>
+        <label>All. Coil &amp; Tung Ht (RMMETAL)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMMT</fullName>
+        <default>false</default>
+        <label>Masking Tape (RMMT)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMORINK</fullName>
+        <default>false</default>
+        <label>Org Ink &amp; Additives (RMORINK)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMOTH</fullName>
+        <default>false</default>
+        <label>Others (RMOTH)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMPLINK</fullName>
+        <default>false</default>
+        <label>Precious Ink (RMPLINK)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMPOLME</fullName>
+        <default>false</default>
+        <label>Polyester Mesh (RMPOLME)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMSLCH</fullName>
+        <default>false</default>
+        <label>Screen Lab Chemical (RMSLCH)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMSQZ</fullName>
+        <default>false</default>
+        <label>Squeegee (RMSQZ)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMSSME</fullName>
+        <default>false</default>
+        <label>SS-304 Mesh (RMSSME)</label>
+    </customValue>
+    <customValue>
+        <fullName>RMUVINK</fullName>
+        <default>false</default>
+        <label>Uv Ink &amp; Additives (RMUVINK)</label>
+    </customValue>
+    <customValue>
+        <fullName>RPCA</fullName>
+        <default>false</default>
+        <label>RM CALCITE INTERNAL (RPCA)</label>
+    </customValue>
+    <customValue>
+        <fullName>RPDO</fullName>
+        <default>false</default>
+        <label>RM DOLOMITE INTERNAL (RPDO)</label>
+    </customValue>
+    <customValue>
+        <fullName>RPFE</fullName>
+        <default>false</default>
+        <label>RM FELDSPAR INTERNAL (RPFE)</label>
+    </customValue>
+    <customValue>
+        <fullName>SCAS</fullName>
+        <default>false</default>
+        <label>Asset Scrap (SCAS)</label>
+    </customValue>
+    <customValue>
+        <fullName>SCMS</fullName>
+        <default>false</default>
+        <label>Miscellaneous SCRAP (SCMS)</label>
+    </customValue>
+    <customValue>
+        <fullName>SCOS</fullName>
+        <default>false</default>
+        <label>OPERATIONAL SCRAP (SCOS)</label>
+    </customValue>
+    <customValue>
+        <fullName>SK01JS</fullName>
+        <default>false</default>
+        <label>Jars - Skin Care (SK01JS)</label>
+    </customValue>
+    <customValue>
+        <fullName>SK01LB</fullName>
+        <default>false</default>
+        <label>Lotion Bottles (SK01LB)</label>
+    </customValue>
+    <customValue>
+        <fullName>SK01OB</fullName>
+        <default>false</default>
+        <label>Oil bottle- C&amp;P (SK01OB)</label>
+    </customValue>
+    <customValue>
+        <fullName>SKJS</fullName>
+        <default>false</default>
+        <label>Jars - Skin Care (SKJS)</label>
+    </customValue>
+    <customValue>
+        <fullName>SKLB</fullName>
+        <default>false</default>
+        <label>Lotion Bottles (SKLB)</label>
+    </customValue>
+    <customValue>
+        <fullName>SKOB</fullName>
+        <default>false</default>
+        <label>Oil bottle- C&amp;P (SKOB)</label>
+    </customValue>
+    <customValue>
+        <fullName>TDBR</fullName>
+        <default>false</default>
+        <label>Brushes (TDBR)</label>
+    </customValue>
+    <customValue>
+        <fullName>TDCO</fullName>
+        <default>false</default>
+        <label>Collars (TDCO)</label>
+    </customValue>
+    <customValue>
+        <fullName>TDCP</fullName>
+        <default>false</default>
+        <label>Caps (TDCP)</label>
+    </customValue>
+    <customValue>
+        <fullName>TDCT</fullName>
+        <default>false</default>
+        <label>Cartons (TDCT)</label>
+    </customValue>
+    <customValue>
+        <fullName>TDCU</fullName>
+        <default>false</default>
+        <label>Cullet (TDCU)</label>
+    </customValue>
+    <customValue>
+        <fullName>TDLC</fullName>
+        <default>false</default>
+        <label>Lug Caps (TDLC)</label>
+    </customValue>
+    <customValue>
+        <fullName>TDOA</fullName>
+        <default>false</default>
+        <label>Other Accessories (TDOA)</label>
+    </customValue>
+    <customValue>
+        <fullName>TDPA</fullName>
+        <default>false</default>
+        <label>Pumps/Atomizer (TDPA)</label>
+    </customValue>
+    <customValue>
+        <fullName>TDPT</fullName>
+        <default>false</default>
+        <label>Partitions (TDPT)</label>
+    </customValue>
+    <customValue>
+        <fullName>TDRC</fullName>
+        <default>false</default>
+        <label>Roller ball Caps (TDRC)</label>
+    </customValue>
+    <customValue>
+        <fullName>TDRM</fullName>
+        <default>false</default>
+        <label>Roller ball mechanis (TDRM)</label>
+    </customValue>
+    <customValue>
+        <fullName>TLAB</fullName>
+        <default>false</default>
+        <label>Abrasives (TLAB)</label>
+    </customValue>
+    <customValue>
+        <fullName>TLCT</fullName>
+        <default>false</default>
+        <label>Cutting tools (TLCT)</label>
+    </customValue>
+    <customValue>
+        <fullName>TLDC</fullName>
+        <default>false</default>
+        <label>Drill Chucks (TLDC)</label>
+    </customValue>
+    <customValue>
+        <fullName>TLGW</fullName>
+        <default>false</default>
+        <label>Grinding wheels (TLGW)</label>
+    </customValue>
+    <customValue>
+        <fullName>TLHT</fullName>
+        <default>false</default>
+        <label>Hand Tools (TLHT)</label>
+    </customValue>
+    <customValue>
+        <fullName>TLOT</fullName>
+        <default>false</default>
+        <label>Other Tool&amp;Acces (TLOT)</label>
+    </customValue>
+    <customValue>
+        <fullName>TLPN</fullName>
+        <default>false</default>
+        <label>Pneumatic Tools (TLPN)</label>
+    </customValue>
+    <customValue>
+        <fullName>TLPT</fullName>
+        <default>false</default>
+        <label>Power Tools (TLPT)</label>
+    </customValue>
+    <customValue>
+        <fullName>TLTK</fullName>
+        <default>false</default>
+        <label>Tool Kit (TLTK)</label>
+    </customValue>
+    <customValue>
+        <fullName>TLTS</fullName>
+        <default>false</default>
+        <label>Tool Storage (TLTS)</label>
+    </customValue>
+    <customValue>
+        <fullName>TLWS</fullName>
+        <default>false</default>
+        <label>Workshop M/C spare (TLWS)</label>
+    </customValue>
+    <description>This global picklist specifies the specific product, service, or specialization within the selected Category.</description>
+    <masterLabel>Sub Category</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

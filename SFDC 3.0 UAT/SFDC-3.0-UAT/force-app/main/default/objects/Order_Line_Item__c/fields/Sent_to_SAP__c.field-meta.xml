@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sent_to_SAP__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set by the Sync Order action when SAP accepts the line. Sales Order lines are built from the lines sent.</description>
+    <label>Sent to SAP</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

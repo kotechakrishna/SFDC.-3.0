@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <description>Fills the Quote lookup from the Opportunity&apos;s synced quote.</description>
+        <name>Set_Quote_From_Opportunity</name>
+        <label>Set Quote From Opportunity</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Quote__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Opportunity__r.SyncedQuoteId</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Defaults the Quote lookup on every Sales Order (SAP integration or Salesforce created) from its Opportunity&apos;s synced quote, only when Quote is blank. Never overwrites a set Quote.</description>
+    <environments>Default</environments>
+    <interviewLabel>Sales Order Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sales Order Before Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Quote_From_Opportunity</targetReference>
+        </connector>
+        <filterFormula>AND(ISBLANK({!$Record.Quote__c}), NOT(ISBLANK({!$Record.Opportunity__c})), NOT(ISBLANK({!$Record.Opportunity__r.SyncedQuoteId})))</filterFormula>
+        <object>SalesOrder__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

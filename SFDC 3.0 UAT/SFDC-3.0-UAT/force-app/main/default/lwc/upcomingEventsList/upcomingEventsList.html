@@ -1,0 +1,37 @@
+<template>
+<lightning-card title="Upcoming Events" icon-name="utility:event">
+<template if:true={loading}>
+<div class="slds-p-around_small">
+<lightning-spinner alternative-text="Loading events" size="small"></lightning-spinner>
+</div>
+</template>
+<template if:true={hasEvents}>
+  <ul
+    role="list"
+    class="slds-list_vertical slds-has-dividers_around-space slds-p-horizontal_small slds-p-bottom_small slds-scrollable_y"
+    style={scrollContainerStyle}
+  >
+    <template for:each={events} for:item="evt">
+      <li
+        key={evt.Id}
+        role="listitem"
+        class="slds-item"
+        data-id={evt.Id}
+        onclick={handleClick}
+        style="cursor: pointer;"
+      >
+        <div class="slds-text-title_bold slds-truncate" title={evt.Subject}>{evt.Subject}</div>
+        <div class="slds-text-color_weak slds-text-body_small">{evt.formattedTime}</div>
+      </li>
+    </template>
+  </ul>
+</template>
+
+<template if:true={error}>
+  <div class="slds-p-around_small">There was a problem loading events.</div>
+</template>
+
+<template if:true={showEmpty}>
+  <div class="slds-p-around_small">No upcoming events</div>
+</template>
+</lightning-card> </template>

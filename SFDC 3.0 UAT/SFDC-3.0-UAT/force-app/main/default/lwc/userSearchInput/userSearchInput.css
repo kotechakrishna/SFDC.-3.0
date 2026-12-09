@@ -1,0 +1,67 @@
+:host {
+    display: block;
+}
+
+/*
+ * gom-lookup-wrapper (not .slds-combobox) is the actual positioning context, and
+ * gom-lookup-dropdown is the actual positioned box - the dropdown element in the HTML no longer
+ * carries the SLDS slds-dropdown/slds-dropdown_fluid classes at all (previously it carried both:
+ * ours AND SLDS's, on the same element). That matters because Salesforce's global SLDS framework
+ * stylesheet still applies to elements inside a component even under synthetic shadow DOM, and its
+ * own .slds-dropdown_fluid positioning rule can carry !important on some SLDS/SLDS2 builds - a
+ * bare (non-!important) rule of ours on the SAME element loses to that regardless of selector
+ * specificity, no matter how targeted our own class name is. Removing SLDS's dropdown classes from
+ * this element entirely removes the competing rule instead of trying to out-rank it, so there is
+ * nothing left on this element for any global stylesheet to match and override. The visual styling
+ * those classes used to provide (background, border, shadow, radius, spacing) is replicated below
+ * directly on gom-lookup-dropdown so nothing looks different.
+ *
+ * The child combinator (>) ties the dropdown to being a direct child of this exact wrapper, so
+ * this rule can only ever anchor to this input's own box, never a different gom-lookup-wrapper
+ * elsewhere on the page.
+ */
+.gom-lookup-wrapper {
+    position: relative;
+}
+
+.gom-lookup-wrapper > .gom-lookup-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-top: 0.125rem;
+    z-index: 9999;
+    max-height: 14rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* Replicates SLDS's own .slds-dropdown look (background/border/shadow/radius/padding),
+       now owned entirely by this component instead of coming from the SLDS classes removed above. */
+    background-color: #ffffff;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.16);
+    padding: 0.25rem 0;
+}
+
+.gom-lookup-option:hover {
+    background-color: #f3f2f2;
+    cursor: pointer;
+}
+
+.gom-lookup-clear {
+    position: absolute;
+    right: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.gom-lookup-icon {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+}

@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description>Fallback: copy Branch Account address values into blank Event fields.</description>
+        <name>ASSIGN_From_Branch_Account</name>
+        <label>ASSIGN From Branch Account</label>
+        <locationX>250</locationX>
+        <locationY>240</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Address_Line_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Branch_Street_1_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Address_Line_2__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Branch_Street_2_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Address_Line_3__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Branch_Street_3_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.House_Number__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Branch_House_Number_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.City__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Branch_City_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Zip_Postal_Code__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Branch_Zip_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Country__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Branch_Country_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Region_SAP__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Branch_Region_SAP_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Transportation_Zone__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Branch_Transportation_Zone_Fill</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Fill blank Event WhatId + address fields from the Contact&apos;s Corporate_* block. Blank-check preserves user-entered values.</description>
+        <name>ASSIGN_From_Contact</name>
+        <label>ASSIGN From Contact</label>
+        <locationX>50</locationX>
+        <locationY>240</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.WhatId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Contact_WhatId_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Address_Line_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Contact_Street_1_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Address_Line_2__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Contact_Street_2_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Address_Line_3__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Contact_Street_3_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.House_Number__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Contact_House_Number_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.City__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Contact_City_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Zip_Postal_Code__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Contact_Zip_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Country__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Contact_Country_Fill</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Region_SAP__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FML_Contact_Region_SAP_Fill</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <description>Only populate when the related Account was found and is a Branch.</description>
+        <name>CHECK_Branch_Found</name>
+        <label>CHECK Branch Found</label>
+        <locationX>250</locationX>
+        <locationY>180</locationY>
+        <defaultConnectorLabel>No Branch</defaultConnectorLabel>
+        <rules>
+            <name>Branch_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Branch_Account.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_From_Branch_Account</targetReference>
+            </connector>
+            <label>Branch Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Only continue if the Contact record was actually found.</description>
+        <name>CHECK_Contact_Found</name>
+        <label>CHECK Contact Found</label>
+        <locationX>50</locationX>
+        <locationY>180</locationY>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Contact_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Contact_For_Event.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_From_Contact</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Prefer Contact source when WhoId is a Contact; otherwise use the WhatId=Account path.</description>
+        <name>ROUTE_Source</name>
+        <label>ROUTE Source</label>
+        <locationX>50</locationX>
+        <locationY>60</locationY>
+        <defaultConnector>
+            <targetReference>GET_Branch_Account</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Use WhatId Account</defaultConnectorLabel>
+        <rules>
+            <name>Use_Contact</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>003</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Contact_For_Event</targetReference>
+            </connector>
+            <label>Use Contact</label>
+        </rules>
+    </decisions>
+    <description>Before-save (Create and Update) on Event. Prefers Contact-source when WhoId is a Contact: copies Contact.Corporate_* address fields into blank Event address fields and sets Event.WhatId = Contact.AccountId if blank. Falls back to Account.Branch address source when WhoId is empty but WhatId points at a Branch Account. Blank-check preserves user-entered values; neither Contact nor Account is written back.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>FML_Branch_City_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.City__c}), {!GET_Branch_Account.City__c}, {!$Record.City__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Branch_Country_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK(TEXT({!$Record.Country__c})), TEXT({!GET_Branch_Account.Country__c}), TEXT({!$Record.Country__c}))</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Branch_House_Number_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.House_Number__c}), {!GET_Branch_Account.House_Number__c}, {!$Record.House_Number__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Branch_Region_SAP_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK(TEXT({!$Record.Region_SAP__c})), TEXT({!GET_Branch_Account.Region_SAP__c}), TEXT({!$Record.Region_SAP__c}))</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Branch_Street_1_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Address_Line_1__c}), {!GET_Branch_Account.Address_Line_1__c}, {!$Record.Address_Line_1__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Branch_Street_2_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Address_Line_2__c}), {!GET_Branch_Account.Address_Line_2__c}, {!$Record.Address_Line_2__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Branch_Street_3_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Address_Line_3__c}), {!GET_Branch_Account.Address_Line_3__c}, {!$Record.Address_Line_3__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Branch_Transportation_Zone_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Transportation_Zone__c}), TEXT({!GET_Branch_Account.Transportation_Zone__c}), {!$Record.Transportation_Zone__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Branch_Zip_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Zip_Postal_Code__c}), {!GET_Branch_Account.Zip_Postal_Code__c}, {!$Record.Zip_Postal_Code__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Contact_City_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.City__c}), {!GET_Contact_For_Event.Corporate_City__c}, {!$Record.City__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Contact_Country_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK(TEXT({!$Record.Country__c})), TEXT({!GET_Contact_For_Event.Corporate_Country_Value__c}), TEXT({!$Record.Country__c}))</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Contact_House_Number_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.House_Number__c}), {!GET_Contact_For_Event.Corporate_House_Number__c}, {!$Record.House_Number__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Contact_Region_SAP_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK(TEXT({!$Record.Region_SAP__c})), TEXT({!GET_Contact_For_Event.Corporate_Region_Value__c}), TEXT({!$Record.Region_SAP__c}))</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Contact_Street_1_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Address_Line_1__c}), {!GET_Contact_For_Event.Corporate_Address_Line_1__c}, {!$Record.Address_Line_1__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Contact_Street_2_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Address_Line_2__c}), {!GET_Contact_For_Event.Corporate_Address_Line_2__c}, {!$Record.Address_Line_2__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Contact_Street_3_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Address_Line_3__c}), {!GET_Contact_For_Event.Corporate_Address_Line_3__c}, {!$Record.Address_Line_3__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Contact_WhatId_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.WhatId}), {!GET_Contact_For_Event.AccountId}, {!$Record.WhatId})</expression>
+    </formulas>
+    <formulas>
+        <name>FML_Contact_Zip_Fill</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Zip_Postal_Code__c}), {!GET_Contact_For_Event.Corporate_Zip_Postal_Code__c}, {!$Record.Zip_Postal_Code__c})</expression>
+    </formulas>
+    <interviewLabel>Event Populate Address From Account {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Event Populate Address From Account</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Load the Branch Account referenced by WhatId (fallback path when WhoId is blank).</description>
+        <name>GET_Branch_Account</name>
+        <label>GET Branch Account</label>
+        <locationX>250</locationX>
+        <locationY>120</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_Branch_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Is_Branch_Record_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Load the Contact referenced by WhoId with its Corporate_* address block.</description>
+        <name>GET_Contact_For_Event</name>
+        <label>GET Contact For Event</label>
+        <locationX>50</locationX>
+        <locationY>120</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_Contact_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>ROUTE_Source</targetReference>
+        </connector>
+        <filterFormula>BEGINS({!$Record.WhoId}, &quot;003&quot;) || BEGINS({!$Record.WhatId}, &quot;001&quot;)</filterFormula>
+        <object>Event</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

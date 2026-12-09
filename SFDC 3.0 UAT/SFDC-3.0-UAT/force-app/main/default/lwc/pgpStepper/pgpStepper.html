@@ -1,0 +1,18 @@
+<template>
+    <div class="stepper">
+        <template for:each={items} for:item="s">
+            <div key={s.key} class="step">
+                <span lwc:if={s.showLine} class={s.lineClass}></span>
+                <button
+                    type="button"
+                    class={s.dotClass}
+                    title={s.label}
+                    aria-label={s.label}
+                    aria-current={s.ariaCurrent}
+                    data-index={s.index}
+                    onclick={handleClick}
+                >{s.number}</button>
+            </div>
+        </template>
+    </div>
+</template>

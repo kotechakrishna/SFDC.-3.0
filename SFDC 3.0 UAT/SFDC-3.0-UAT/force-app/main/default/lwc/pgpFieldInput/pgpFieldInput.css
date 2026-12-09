@@ -1,0 +1,149 @@
+:host {
+    display: block;
+}
+.inp,
+.ro {
+    width: 100%;
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 0.25rem;
+    color: #080707;
+}
+.inp {
+    border: 1px solid #c9c9c9;
+    background: #ffffff;
+}
+.inp:focus {
+    border-color: #1b96ff;
+    outline: none;
+    box-shadow: 0 0 3px #0176d3;
+}
+.ro {
+    background: #f3f3f3;
+    border: 1px solid #e5e5e5;
+}
+.ta-right { text-align: right; }
+.ta-center { text-align: center; }
+.emphasis {
+    color: #0176d3;
+    font-weight: 700;
+}
+/* Field not yet in the org: visible, but clearly not persisted. */
+.pending {
+    border-style: dashed;
+    border-color: #fe9339;
+    background-color: #fffaf3;
+}
+/* greyed out wins over the pending tint */
+.ro.pending {
+    background-color: #f3f3f3;
+}
+
+/* ===== Compact inputs (14-Oct-2026, checkpoint: checkpoints/2026-10-14_before-compact-inputs) =====
+   shorter boxes, smaller text, capped width so single-column screens do not stretch fields across the page */
+.inp,
+.ro {
+    min-height: 28px;
+    padding: 3px 8px;
+    font-size: 12.5px;
+    max-width: 340px;
+}
+select.inp {
+    padding-right: 24px;
+}
+
+/* ===== Dense table cells (14-Oct-2026, checkpoint: checkpoints/2026-10-14_before-dense-redesign) =====
+   spreadsheet look: read-only = plain text, editable = slim light box filling the cell */
+.v-cell.inp,
+.v-cell.ro {
+    min-height: 26px;
+    max-width: none;
+    padding: 2px 6px;
+    font-size: 12.5px;
+    border-radius: 3px;
+    line-height: 20px;
+}
+.v-cell.inp {
+    border: 1px solid #dde5ef;
+    background: #ffffff;
+}
+.v-cell.inp:hover {
+    border-color: #b8cfee;
+}
+.v-cell.inp:focus {
+    border-color: #0176d3;
+    box-shadow: 0 0 0 1px #0176d3;
+}
+.v-cell.ro {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #2f3b4b;
+}
+.v-cell.ro.emphasis {
+    color: #0176d3;
+}
+.v-cell.pending {
+    border: 1px dashed #fe9339;
+}
+
+/* ===== Content-sized boxes in tables (14-Oct-2026): numbers short, text / picklists medium ===== */
+input.v-cell[type='number'] {
+    max-width: 150px;
+}
+input.v-cell[type='text'],
+input.v-cell[type='date'],
+select.v-cell {
+    max-width: 320px;
+}
+
+/* ===== Full-width values in tables (14-Oct-2026): every box fills its column so they line up (replaces the content-sized caps above) ===== */
+input.v-cell.inp,
+select.v-cell.inp {
+    width: 100%;
+    max-width: none;
+}
+
+/* ===== No number spinners (15-Oct-2026) ===== */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* ===== Read-only looks different from editable (21-Oct-2026): soft grey fill, muted text, no-edit cursor ===== */
+.v-cell.ro,
+.ro {
+    background: #f3f5f8;
+    border: 1px solid #e6eaf0;
+    border-radius: 3px;
+    color: #4a5666;
+    cursor: not-allowed;
+}
+.v-cell.ro.emphasis {
+    color: #0b5cab;
+    font-weight: 600;
+}
+
+/* ===== Currency prefix inside price boxes (21-Oct-2026) ===== */
+.curwrap {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+.curwrap .cur {
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #6b7785;
+    pointer-events: none;
+}
+.curwrap input.inp {
+    padding-left: 20px;
+}

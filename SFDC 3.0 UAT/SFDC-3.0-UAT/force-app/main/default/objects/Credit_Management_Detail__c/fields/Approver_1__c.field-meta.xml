@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approver_1__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>User Matrix approver 1 for this credit management detail, set by the Credit Management Detail Approval flow from the related Account country. Used by the Credit Management Detail Approval Process.</description>
+    <inlineHelpText>Approver 1 assigned from the User Matrix. Set automatically.</inlineHelpText>
+    <label>Approver 1</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Credit Management Details (Approver 1)</relationshipLabel>
+    <relationshipName>Approver1_Credit_Management_Details</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

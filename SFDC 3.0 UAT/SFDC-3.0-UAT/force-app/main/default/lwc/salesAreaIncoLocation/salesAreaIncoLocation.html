@@ -1,0 +1,14 @@
+<template>
+  <template lwc:if={showAction}>
+    <div class="inco-location-action">
+      <lightning-button
+        data-id="sapSearch"
+        variant="base"
+        icon-name="utility:search"
+        label="Select Inco Terms Location ID 1 from SAP"
+        title="Select from SAP"
+        onclick={handleSapSearch}
+      ></lightning-button>
+    </div>
+  </template>
+</template>

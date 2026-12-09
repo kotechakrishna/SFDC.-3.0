@@ -1,0 +1,14 @@
+<template>
+    <div class="grid" style={gridStyle}>
+        <template for:each={fields} for:item="f">
+            <div key={f.key} class="fld">
+                <span class="lbl">
+                    {f.label}
+                    <span lwc:if={f.hint} class="hint">{f.hint}</span>
+                    <c-pgp-source-badge source={f.source} help={f.help}></c-pgp-source-badge>
+                </span>
+                <c-pgp-field-input data-key={f.key} cell={f.cell} onvaluechange={handleValueChange}></c-pgp-field-input>
+            </div>
+        </template>
+    </div>
+</template>

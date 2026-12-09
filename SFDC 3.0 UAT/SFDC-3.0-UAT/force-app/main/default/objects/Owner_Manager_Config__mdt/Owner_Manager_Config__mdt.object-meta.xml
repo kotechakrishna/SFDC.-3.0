@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Drives the Generic Owner Manager LWC. One active record per supported SObject defines its page title, icon, and datatable/query columns so new objects can be onboarded without touching Apex or JavaScript.</description>
+    <label>Owner Manager Config</label>
+    <pluralLabel>Owner Manager Configs</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

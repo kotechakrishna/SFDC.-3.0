@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>5PL</fullName>
+        <default>false</default>
+        <label>5PL - EU Pallet</label>
+    </customValue>
+    <customValue>
+        <fullName>BAG</fullName>
+        <default>false</default>
+        <label>BAG - Bag</label>
+    </customValue>
+    <customValue>
+        <fullName>BT</fullName>
+        <default>false</default>
+        <label>BT - Bottle</label>
+    </customValue>
+    <customValue>
+        <fullName>CAN</fullName>
+        <default>false</default>
+        <label>CAN - Canister</label>
+    </customValue>
+    <customValue>
+        <fullName>CAR</fullName>
+        <default>false</default>
+        <label>CAR - Carton</label>
+    </customValue>
+    <customValue>
+        <fullName>CM2</fullName>
+        <default>false</default>
+        <label>CM2 - Square centimeter</label>
+    </customValue>
+    <customValue>
+        <fullName>CM</fullName>
+        <default>false</default>
+        <label>CM - Centimeter</label>
+    </customValue>
+    <customValue>
+        <fullName>CV</fullName>
+        <default>false</default>
+        <label>CV - Case</label>
+    </customValue>
+    <customValue>
+        <fullName>DR</fullName>
+        <default>false</default>
+        <label>DR - Drum</label>
+    </customValue>
+    <customValue>
+        <fullName>DZ</fullName>
+        <default>false</default>
+        <label>DZ - Dozen</label>
+    </customValue>
+    <customValue>
+        <fullName>EA</fullName>
+        <default>false</default>
+        <label>EA - each</label>
+    </customValue>
+    <customValue>
+        <fullName>FT2</fullName>
+        <default>false</default>
+        <label>FT2 - Square foot</label>
+    </customValue>
+    <customValue>
+        <fullName>FT3</fullName>
+        <default>false</default>
+        <label>FT3 - Cubic foot</label>
+    </customValue>
+    <customValue>
+        <fullName>FT</fullName>
+        <default>false</default>
+        <label>FT - Foot</label>
+    </customValue>
+    <customValue>
+        <fullName>GAL</fullName>
+        <default>false</default>
+        <label>GAL - US gallon</label>
+    </customValue>
+    <customValue>
+        <fullName>G</fullName>
+        <default>false</default>
+        <label>G - Gram</label>
+    </customValue>
+    <customValue>
+        <fullName>GM</fullName>
+        <default>false</default>
+        <label>GM - Gram/Mole</label>
+    </customValue>
+    <customValue>
+        <fullName>KD3</fullName>
+        <default>false</default>
+        <label>KD3 - Kilogram/cubic decimeter</label>
+    </customValue>
+    <customValue>
+        <fullName>KG</fullName>
+        <default>false</default>
+        <label>KG - Kilogram</label>
+    </customValue>
+    <customValue>
+        <fullName>KGS</fullName>
+        <default>false</default>
+        <label>KGS - Kilogram/second</label>
+    </customValue>
+    <customValue>
+        <fullName>klt</fullName>
+        <default>false</default>
+        <label>klt - kl</label>
+    </customValue>
+    <customValue>
+        <fullName>KVA</fullName>
+        <default>false</default>
+        <label>KVA - Kilovoltampere</label>
+    </customValue>
+    <customValue>
+        <fullName>KWH</fullName>
+        <default>false</default>
+        <label>KWH - Kilowatt hours</label>
+    </customValue>
+    <customValue>
+        <fullName>LB</fullName>
+        <default>false</default>
+        <label>LB - Pound</label>
+    </customValue>
+    <customValue>
+        <fullName>L</fullName>
+        <default>false</default>
+        <label>L - Liter</label>
+    </customValue>
+    <customValue>
+        <fullName>LOT</fullName>
+        <default>false</default>
+        <label>LOT - LOT</label>
+    </customValue>
+    <customValue>
+        <fullName>M2</fullName>
+        <default>false</default>
+        <label>M2 - Square meter</label>
+    </customValue>
+    <customValue>
+        <fullName>M3</fullName>
+        <default>false</default>
+        <label>M3 - Cubic meter</label>
+    </customValue>
+    <customValue>
+        <fullName>ML</fullName>
+        <default>false</default>
+        <label>ML - Milliliter</label>
+    </customValue>
+    <customValue>
+        <fullName>MM2</fullName>
+        <default>false</default>
+        <label>MM2 - Square millimeter</label>
+    </customValue>
+    <customValue>
+        <fullName>MMB</fullName>
+        <default>false</default>
+        <label>MMB - Million British Thermal Unit</label>
+    </customValue>
+    <customValue>
+        <fullName>M</fullName>
+        <default>false</default>
+        <label>M - Meter</label>
+    </customValue>
+    <customValue>
+        <fullName>MM</fullName>
+        <default>false</default>
+        <label>MM - Millimeter</label>
+    </customValue>
+    <customValue>
+        <fullName>MT</fullName>
+        <default>false</default>
+        <label>MT - Metrc Tonne</label>
+    </customValue>
+    <customValue>
+        <fullName>no.</fullName>
+        <default>false</default>
+        <label>no.</label>
+    </customValue>
+    <customValue>
+        <fullName>OZ</fullName>
+        <default>false</default>
+        <label>OZ - Ounce</label>
+    </customValue>
+    <customValue>
+        <fullName>PAA</fullName>
+        <default>false</default>
+        <label>PAA - Pair</label>
+    </customValue>
+    <customValue>
+        <fullName>PAC</fullName>
+        <default>false</default>
+        <label>PAC - Pack</label>
+    </customValue>
+    <customValue>
+        <fullName>PAL</fullName>
+        <default>false</default>
+        <label>PAL - Pallet</label>
+    </customValue>
+    <customValue>
+        <fullName>PC</fullName>
+        <default>false</default>
+        <label>PC - Piece</label>
+    </customValue>
+    <customValue>
+        <fullName>PJ1</fullName>
+        <default>false</default>
+        <label>PJ1 - Jungle wood Standard pallet</label>
+    </customValue>
+    <customValue>
+        <fullName>PJ2</fullName>
+        <default>false</default>
+        <label>PJ2 - Jungle wood EURO pallet</label>
+    </customValue>
+    <customValue>
+        <fullName>PL1</fullName>
+        <default>false</default>
+        <label>PL1 - Std-1200x1000x138</label>
+    </customValue>
+    <customValue>
+        <fullName>PL2</fullName>
+        <default>false</default>
+        <label>PL2 - Euro-1200x800x138</label>
+    </customValue>
+    <customValue>
+        <fullName>PL3</fullName>
+        <default>false</default>
+        <label>PL3 - GMA-40&quot;x48&quot;x5.5&quot;</label>
+    </customValue>
+    <customValue>
+        <fullName>PL4</fullName>
+        <default>false</default>
+        <label>PL4 - Jumbo Std-1200x1000x138</label>
+    </customValue>
+    <customValue>
+        <fullName>PL5</fullName>
+        <default>false</default>
+        <label>PL5 - Jumbo GMA-40&quot;x48&quot;x5.5&quot;</label>
+    </customValue>
+    <customValue>
+        <fullName>PL7</fullName>
+        <default>false</default>
+        <label>PL7 - EPAL-1200x800</label>
+    </customValue>
+    <customValue>
+        <fullName>PL8</fullName>
+        <default>false</default>
+        <label>PL8 - YVES-1200x1000x140</label>
+    </customValue>
+    <customValue>
+        <fullName>PL9</fullName>
+        <default>false</default>
+        <label>PL9 - Smucker</label>
+    </customValue>
+    <customValue>
+        <fullName>PLA</fullName>
+        <default>false</default>
+        <label>PLA - Jumbo Smucker</label>
+    </customValue>
+    <customValue>
+        <fullName>PLB</fullName>
+        <default>false</default>
+        <label>PLB - Jumbo YVES-1200x1000x140</label>
+    </customValue>
+    <customValue>
+        <fullName>PLC</fullName>
+        <default>false</default>
+        <label>PLC - Plastic Std-1200x1000</label>
+    </customValue>
+    <customValue>
+        <fullName>PLD</fullName>
+        <default>false</default>
+        <label>PLD - Plastic Euro-1200x800</label>
+    </customValue>
+    <customValue>
+        <fullName>PLE</fullName>
+        <default>false</default>
+        <label>PLE - Jumbo EPAL-1200x800</label>
+    </customValue>
+    <customValue>
+        <fullName>PLF</fullName>
+        <default>false</default>
+        <label>PLF - Juice pallet 1140X1060X138MM</label>
+    </customValue>
+    <customValue>
+        <fullName>PLG</fullName>
+        <default>false</default>
+        <label>PLG - Anti / Alpha 1180X960X138 MM</label>
+    </customValue>
+    <customValue>
+        <fullName>PLH</fullName>
+        <default>false</default>
+        <label>PLH - Anti / Alpha 1180X960X138 MM</label>
+    </customValue>
+    <customValue>
+        <fullName>PLI</fullName>
+        <default>false</default>
+        <label>PLI - Anti/Alpha 1180X960X138 Full</label>
+    </customValue>
+    <customValue>
+        <fullName>PLJ</fullName>
+        <default>false</default>
+        <label>PLJ - 1200X1000X138 full high pallet</label>
+    </customValue>
+    <customValue>
+        <fullName>PLK</fullName>
+        <default>false</default>
+        <label>PLK - 1130X940X135 G4 pallet</label>
+    </customValue>
+    <customValue>
+        <fullName>PLL</fullName>
+        <default>false</default>
+        <label>PLL - 1180X750X138 Cepak pallet</label>
+    </customValue>
+    <customValue>
+        <fullName>PLM</fullName>
+        <default>false</default>
+        <label>PLM - SMUCKER - PLASTIC PALLET</label>
+    </customValue>
+    <customValue>
+        <fullName>PLN</fullName>
+        <default>false</default>
+        <label>PLN - GMA BLOCK-1219X1016X140MM</label>
+    </customValue>
+    <customValue>
+        <fullName>PLO</fullName>
+        <default>false</default>
+        <label>PLO - FRAME 1200X800X15MM</label>
+    </customValue>
+    <customValue>
+        <fullName>PLP</fullName>
+        <default>false</default>
+        <label>PLP - SMUCKER - JUMBO</label>
+    </customValue>
+    <customValue>
+        <fullName>PLQ</fullName>
+        <default>false</default>
+        <label>PLQ - CBC, 1200X1000X155MM,P/W,4W</label>
+    </customValue>
+    <customValue>
+        <fullName>PLR</fullName>
+        <default>false</default>
+        <label>PLR - MARY CAY PALLET 42&quot;X42&quot; PINE</label>
+    </customValue>
+    <customValue>
+        <fullName>PLT</fullName>
+        <default>false</default>
+        <label>PLT - Non Standard</label>
+    </customValue>
+    <customValue>
+        <fullName>PLX</fullName>
+        <default>false</default>
+        <label>PLX - 1220X1016X125MM3PLANK</label>
+    </customValue>
+    <customValue>
+        <fullName>QT</fullName>
+        <default>false</default>
+        <label>QT - Quart, US liquid</label>
+    </customValue>
+    <customValue>
+        <fullName>RFt</fullName>
+        <default>false</default>
+        <label>RFt - RUNNING FEET</label>
+    </customValue>
+    <customValue>
+        <fullName>RMT</fullName>
+        <default>false</default>
+        <label>RMT - Running Meter</label>
+    </customValue>
+    <customValue>
+        <fullName>ROL</fullName>
+        <default>false</default>
+        <label>ROL - Role</label>
+    </customValue>
+    <customValue>
+        <fullName>SET</fullName>
+        <default>false</default>
+        <label>SET</label>
+    </customValue>
+    <customValue>
+        <fullName>ST</fullName>
+        <default>false</default>
+        <label>ST - Piece</label>
+    </customValue>
+    <customValue>
+        <fullName>TON</fullName>
+        <default>false</default>
+        <label>TON - US Ton</label>
+    </customValue>
+    <customValue>
+        <fullName>TRY</fullName>
+        <default>false</default>
+        <label>TRY - Tray</label>
+    </customValue>
+    <customValue>
+        <fullName>YD</fullName>
+        <default>false</default>
+        <label>YD - Yards</label>
+    </customValue>
+    <description>This is a global picklist for unit of measure.</description>
+    <masterLabel>Unit of Measure</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

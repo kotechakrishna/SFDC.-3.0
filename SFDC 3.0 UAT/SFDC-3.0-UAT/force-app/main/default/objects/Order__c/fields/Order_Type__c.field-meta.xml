@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Type__c</fullName>
+    <label>Order Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ZDOM</fullName>
+                <default>false</default>
+                <label>Domestic</label>
+            </value>
+            <value>
+                <fullName>ZEXO</fullName>
+                <default>false</default>
+                <label>Export</label>
+            </value>
+            <value>
+                <fullName>ZPLO</fullName>
+                <default>false</default>
+                <label>ZPLO - Planning Order</label>
+            </value>
+            <value>
+                <fullName>ZQC</fullName>
+                <default>false</default>
+                <label>ZQC - Quantity Contract</label>
+            </value>
+            <value>
+                <fullName>ZJIT</fullName>
+                <default>false</default>
+                <label>ZJIT - Just In Time</label>
+            </value>
+            <value>
+                <fullName>ZODS</fullName>
+                <default>false</default>
+                <label>ZODS - On Demand Schedule</label>
+            </value>
+            <value>
+                <fullName>ZSCH</fullName>
+                <default>false</default>
+                <label>ZSCH - On Demand Schedule (old)</label>
+            </value>
+            <value>
+                <fullName>ZQT</fullName>
+                <default>false</default>
+                <label>ZQT - Planning Order (old)</label>
+            </value>
+            <value>
+                <fullName>ZDLZ</fullName>
+                <default>false</default>
+                <label>ZDLZ - Just In Time (old)</label>
+            </value>
+            <value>
+                <fullName>Just In Time</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Just In Time</label>
+            </value>
+            <value>
+                <fullName>On Demand Schedule</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>On Demand Schedule</label>
+            </value>
+            <value>
+                <fullName>Planning Order</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Planning Order</label>
+            </value>
+            <value>
+                <fullName>Quantity Contract</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quantity Contract</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

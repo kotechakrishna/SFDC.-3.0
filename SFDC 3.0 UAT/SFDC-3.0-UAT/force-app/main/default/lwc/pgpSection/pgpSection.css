@@ -1,0 +1,108 @@
+:host {
+    display: block;
+    margin-bottom: 12px;
+}
+.sec {
+    border: 1px solid #e5e5e5;
+    border-radius: 0.25rem;
+    background: #ffffff;
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.05);
+}
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #f3f6fc;
+    border-radius: 0.25rem;
+}
+.open .head {
+    border-bottom: 1px solid #d8dde6;
+    border-radius: 0.25rem 0.25rem 0 0;
+}
+.tog {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+.tog:hover .ttl {
+    color: #0176d3;
+}
+.ttl {
+    font-size: 13px;
+    font-weight: 700;
+    color: #032d60;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.chev {
+    --slds-c-icon-color-foreground-default: #032d60;
+}
+.acts {
+    padding: 4px 12px;
+}
+.body {
+    padding: 16px;
+}
+.body.flush {
+    padding: 0;
+}
+.body.closed {
+    display: none;
+}
+
+/* ===== Light Salesforce theme (05-Oct-2026): standard SLDS greys, no dark or bright fills ===== */
+.head { background: #fafaf9; }
+.ttl { color: #181818; }
+.tog:hover .ttl { color: #014486; }
+.chev { --slds-c-icon-color-foreground-default: #747474; }
+
+/* ===== Soft tint (05-Oct-2026 b): light SLDS blue on headers / totals - not white, no navy or bright fills ===== */
+.head { background: #eaf2fd; }
+.open .head { border-bottom-color: #c9dcf5; }
+.ttl { color: #032d60; }
+.tog:hover .ttl { color: #0176d3; }
+.chev { --slds-c-icon-color-foreground-default: #0176d3; }
+
+/* ===== Deeper tint (06-Oct-2026 c): section header a step darker ===== */
+.head { background: #dce8f8; }
+.open .head { border-bottom-color: #b8cfee; }
+
+/* ===== Dense redesign (14-Oct-2026, checkpoint: checkpoints/2026-10-14_before-dense-redesign) ===== */
+:host {
+    margin-bottom: 8px;
+}
+.tog {
+    padding: 6px 12px;
+}
+.ttl {
+    font-size: 12px;
+}
+.body {
+    padding: 10px;
+}
+
+/* ===== 15-Oct-2026: clearer section headings ===== */
+.tog {
+    padding: 8px 14px;
+}
+.ttl {
+    font-size: 13.5px;
+}
+
+/* ===== Colour roles (15-Oct-2026): section header = blue text on white with a blue rule ===== */
+.head {
+    background: #ffffff;
+    border-bottom: 1px solid #e3e7ec; /* blue line removed 16-Oct-2026 */
+}
+.ttl {
+    color: #0b5cab;
+}

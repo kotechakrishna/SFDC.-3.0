@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>CFR</fullName>
+        <default>false</default>
+        <label>Costs and freight</label>
+    </customValue>
+    <customValue>
+        <fullName>CIF</fullName>
+        <default>false</default>
+        <label>Costs, insurance &amp; freight</label>
+    </customValue>
+    <customValue>
+        <fullName>CIP</fullName>
+        <default>false</default>
+        <label>Carriage and insurance paid to</label>
+    </customValue>
+    <customValue>
+        <fullName>CPT</fullName>
+        <default>false</default>
+        <label>Carriage paid to</label>
+    </customValue>
+    <customValue>
+        <fullName>DAF</fullName>
+        <default>false</default>
+        <label>Delivered at frontier</label>
+    </customValue>
+    <customValue>
+        <fullName>DAP</fullName>
+        <default>false</default>
+        <label>Delivered At Place</label>
+    </customValue>
+    <customValue>
+        <fullName>DAT</fullName>
+        <default>false</default>
+        <label>Domestic At Terminal</label>
+    </customValue>
+    <customValue>
+        <fullName>DDP</fullName>
+        <default>false</default>
+        <label>Delivered Duty Paid</label>
+    </customValue>
+    <customValue>
+        <fullName>DDU</fullName>
+        <default>false</default>
+        <label>Delivered Duty Unpaid</label>
+    </customValue>
+    <customValue>
+        <fullName>DEQ</fullName>
+        <default>false</default>
+        <label>Delivered ex quay (duty paid)</label>
+    </customValue>
+    <customValue>
+        <fullName>DES</fullName>
+        <default>false</default>
+        <label>Delivered ex ship</label>
+    </customValue>
+    <customValue>
+        <fullName>EXW</fullName>
+        <default>false</default>
+        <label>Ex Works</label>
+    </customValue>
+    <customValue>
+        <fullName>FAS</fullName>
+        <default>false</default>
+        <label>Free Alongside Ship</label>
+    </customValue>
+    <customValue>
+        <fullName>FCA</fullName>
+        <default>false</default>
+        <label>Free Carrier</label>
+    </customValue>
+    <customValue>
+        <fullName>FCO</fullName>
+        <default>false</default>
+        <label>FOB Origin - Freight Collect</label>
+    </customValue>
+    <customValue>
+        <fullName>FH</fullName>
+        <default>false</default>
+        <label>Free house</label>
+    </customValue>
+    <customValue>
+        <fullName>FOB</fullName>
+        <default>false</default>
+        <label>Free on board</label>
+    </customValue>
+    <customValue>
+        <fullName>FOR</fullName>
+        <default>false</default>
+        <label>Free on Road</label>
+    </customValue>
+    <customValue>
+        <fullName>FPD</fullName>
+        <default>false</default>
+        <label>FOB Destination - Freight Paid</label>
+    </customValue>
+    <customValue>
+        <fullName>FRE</fullName>
+        <default>false</default>
+        <label>FOB Dest.Frght Equalizatn/diff</label>
+    </customValue>
+    <customValue>
+        <fullName>PAD</fullName>
+        <default>false</default>
+        <label>FOB Desti-Freight Prepay &amp; Add</label>
+    </customValue>
+    <customValue>
+        <fullName>TPO</fullName>
+        <default>false</default>
+        <label>FOB Origin-ThirdpartyFreightCO</label>
+    </customValue>
+    <customValue>
+        <fullName>UN</fullName>
+        <default>false</default>
+        <label>Not Free</label>
+    </customValue>
+    <description>This global picklist specifies the agreed Incoterm that defines the delivery responsibilities and associated costs for the transaction.</description>
+    <masterLabel>Inco Terms</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

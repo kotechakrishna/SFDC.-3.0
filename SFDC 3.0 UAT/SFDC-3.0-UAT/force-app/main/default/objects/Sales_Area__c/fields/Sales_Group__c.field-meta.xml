@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Group__c</fullName>
+    <description>SAP sales group responsible for the customer.</description>
+    <inlineHelpText>Select the sales group responsible for this customer.</inlineHelpText>
+    <label>Sales Group</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Sales_Office__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>001</fullName>
+                <default>false</default>
+                <label>001 - Sales Group 001</label>
+            </value>
+            <value>
+                <fullName>AD1</fullName>
+                <default>false</default>
+                <label>AD1 - AD Sales Group</label>
+            </value>
+            <value>
+                <fullName>F01</fullName>
+                <default>false</default>
+                <label>F01 - P. Mohanty</label>
+            </value>
+            <value>
+                <fullName>I01</fullName>
+                <default>false</default>
+                <label>I01 - P. Mohanty</label>
+            </value>
+            <value>
+                <fullName>I02</fullName>
+                <default>false</default>
+                <label>I02 - Hemal Thakor</label>
+            </value>
+            <value>
+                <fullName>I03</fullName>
+                <default>false</default>
+                <label>I03 - Sanjay Jain</label>
+            </value>
+            <value>
+                <fullName>I04</fullName>
+                <default>false</default>
+                <label>I04 - SL sales from IN</label>
+            </value>
+            <value>
+                <fullName>I05</fullName>
+                <default>false</default>
+                <label>I05 - US sales from IN</label>
+            </value>
+            <value>
+                <fullName>I06</fullName>
+                <default>false</default>
+                <label>I06 - Others</label>
+            </value>
+            <value>
+                <fullName>S01</fullName>
+                <default>false</default>
+                <label>S01 - Thushara Deshapriya</label>
+            </value>
+            <value>
+                <fullName>S02</fullName>
+                <default>false</default>
+                <label>S02 - Damitha Dasanayake</label>
+            </value>
+            <value>
+                <fullName>U01</fullName>
+                <default>false</default>
+                <label>U01 - Gautam Savkar</label>
+            </value>
+            <value>
+                <fullName>U02</fullName>
+                <default>false</default>
+                <label>U02 - Jatin Arora</label>
+            </value>
+            <value>
+                <fullName>U03</fullName>
+                <default>false</default>
+                <label>U03 - Jeffery Funk</label>
+            </value>
+            <value>
+                <fullName>U04</fullName>
+                <default>false</default>
+                <label>U04 - Gary Peterson</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>0001</controllingFieldValue>
+            <valueName>001</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1100</controllingFieldValue>
+            <valueName>I01</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1100</controllingFieldValue>
+            <valueName>I02</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1100</controllingFieldValue>
+            <valueName>I03</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1100</controllingFieldValue>
+            <valueName>I04</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1100</controllingFieldValue>
+            <valueName>I05</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1100</controllingFieldValue>
+            <valueName>I06</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>2100</controllingFieldValue>
+            <valueName>S01</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>2100</controllingFieldValue>
+            <valueName>S02</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>4100</controllingFieldValue>
+            <valueName>U01</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>4100</controllingFieldValue>
+            <valueName>U02</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>4100</controllingFieldValue>
+            <valueName>U03</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>4100</controllingFieldValue>
+            <valueName>U04</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>5100</controllingFieldValue>
+            <valueName>F01</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>9100</controllingFieldValue>
+            <valueName>AD1</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

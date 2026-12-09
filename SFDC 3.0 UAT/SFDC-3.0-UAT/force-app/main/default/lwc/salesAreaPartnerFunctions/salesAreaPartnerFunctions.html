@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="standard:partners">
+        <lightning-button slot="actions" label="New" onclick={handleNew}></lightning-button>
+        <template lwc:if={error}>
+            <p class="slds-p-horizontal_medium slds-text-color_error">{error}</p>
+        </template>
+        <template lwc:elseif={hasRows}>
+            <lightning-datatable
+                key-field="id"
+                data={rows}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </template>
+        <template lwc:else>
+            <p class="slds-p-horizontal_medium slds-text-color_weak">No partner functions yet.</p>
+        </template>
+    </lightning-card>
+</template>

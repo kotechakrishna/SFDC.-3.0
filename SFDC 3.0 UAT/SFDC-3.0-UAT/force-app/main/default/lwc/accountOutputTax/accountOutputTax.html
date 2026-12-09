@@ -1,0 +1,121 @@
+<template>
+    <lightning-quick-action-panel header="Configure Output Tax">
+        <template lwc:if={isBusy}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+
+        <template lwc:if={approvalPending}>
+            <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_small" role="alert">
+                <h2>This Account is pending approval, so Output Tax cannot be changed until the approval is complete.</h2>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                <h2>{errorMessage}</h2>
+            </div>
+        </template>
+
+        <div class="slds-grid slds-grid_vertical-align-center slds-theme_shade slds-p-around_x-small slds-m-bottom_x-small">
+            <h3 class="slds-col slds-text-heading_small">Output Tax ({rowCount})</h3>
+            <div class="slds-col slds-no-flex">
+                <lightning-button
+                    label="Refresh from SAP"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}
+                    disabled={refreshDisabled}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <template lwc:if={isFetching}>
+            <p class="slds-text-color_weak slds-p-around_small">Fetching Output Tax from SAP...</p>
+        </template>
+
+        <template lwc:if={showSapErrorOnly}>
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <h2>{sapError}</h2>
+            </div>
+        </template>
+        <template lwc:else>
+            <template lwc:if={sapError}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_x-small" role="alert">
+                    <h2>{sapError}</h2>
+                </div>
+            </template>
+            <template lwc:if={infoMessage}>
+                <p class="slds-text-body_small slds-text-color_weak slds-p-horizontal_small slds-m-bottom_x-small">{infoMessage}</p>
+            </template>
+
+            <template lwc:if={hasRows}>
+                <div class="slds-scrollable_x">
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-no-row-hover" aria-label="Output Tax">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col" class="row-number">#</th>
+                                <th scope="col">Customer Code</th>
+                                <th scope="col">Country Code</th>
+                                <th scope="col">Country Desc</th>
+                                <th scope="col">Tax Condition Type</th>
+                                <th scope="col">Tax Condition Type Description</th>
+                                <th scope="col">Tax Classification</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={displayRows} for:item="tax">
+                                <tr key={tax.key} class={tax.rowClass}>
+                                    <td class="row-number">{tax.rowNumber}</td>
+                                    <td>{tax.customerCode}</td>
+                                    <td>{tax.countryCode}</td>
+                                    <td>{tax.countryDesc}</td>
+                                    <td>
+                                        {tax.conditionType}
+                                        <template lwc:if={tax.isNew}>
+                                            <lightning-badge label="New" class="slds-m-left_x-small"></lightning-badge>
+                                        </template>
+                                    </td>
+                                    <td>{tax.conditionTypeDesc}</td>
+                                    <td class="tax-classification">
+                                        <template lwc:if={tax.notSetUp}>
+                                            <span class="slds-text-color_error">
+                                                Tax Condition Type {tax.conditionType} is not set up in Salesforce; this row can't be saved.
+                                            </span>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-combobox
+                                                data-key={tax.key}
+                                                label="Tax Classification"
+                                                variant="label-hidden"
+                                                placeholder="Select Classification"
+                                                options={tax.options}
+                                                value={tax.classification}
+                                                onchange={handleClassificationChange}
+                                                disabled={tax.inputDisabled}
+                                                dropdown-alignment="auto"
+                                                required>
+                                            </lightning-combobox>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+            <template lwc:elseif={showEmpty}>
+                <p class="slds-text-color_weak slds-p-around_small">No Output Tax yet. Click "Refresh from SAP" to fetch it.</p>
+            </template>
+        </template>
+
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={handleCancel} disabled={isSaving}></lightning-button>
+            <lightning-button
+                class="slds-m-left_x-small"
+                variant="brand"
+                label="Save"
+                onclick={handleSave}
+                disabled={saveDisabled}>
+            </lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

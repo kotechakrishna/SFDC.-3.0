@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Shipping_Condition</fullName>
+    <active>true</active>
+    <description>UFRS Account-53: Shipping Condition is mandatory. Checked on new Sales Areas and when it is cleared, so older blank ones still update. Sales Area Before Save fills 01 for 1100/5100/9100 first. SAP integration profile bypasses.</description>
+    <errorConditionFormula>AND(
+    ISBLANK(TEXT(Shipping_Condition__c)),
+    OR(ISNEW(), ISCHANGED(Shipping_Condition__c)),
+    $Profile.Name &lt;&gt; &quot;Minimum Access - API Only Integrations&quot;
+)</errorConditionFormula>
+    <errorDisplayField>Shipping_Condition__c</errorDisplayField>
+    <errorMessage>Shipping Condition is required.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>Action</actionSubtype>
+    <description>Opens the Configure Quote page (product-based and MOQ-based pricing with SAP sync) in a new tab.</description>
+    <label>Configure Quote</label>
+    <lightningWebComponent>configureQuoteLauncher</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

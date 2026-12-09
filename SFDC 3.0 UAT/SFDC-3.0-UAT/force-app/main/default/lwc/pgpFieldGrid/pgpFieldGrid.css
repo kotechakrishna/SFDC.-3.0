@@ -1,0 +1,27 @@
+.grid {
+    display: grid;
+    gap: 12px 12px;
+}
+.fld {
+    min-width: 0;
+}
+.lbl {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 11px;
+    font-weight: 600;
+    color: #3e3e3c;
+    margin-bottom: 3px;
+}
+.hint {
+    margin-left: 4px;
+    font-size: 10px;
+    font-weight: 400;
+    color: #706e6b;
+}
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}

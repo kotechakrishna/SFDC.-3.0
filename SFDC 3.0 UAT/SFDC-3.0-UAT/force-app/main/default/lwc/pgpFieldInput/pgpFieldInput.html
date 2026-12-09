@@ -1,0 +1,42 @@
+<template>
+    <!-- cell.blank: field hidden for this record (e.g. decoration prices while Decoration Type is --None--) -->
+    <template lwc:if={cell.blank}></template>
+    <template lwc:elseif={isSelect}>
+        <select class={selectClass} title={title} aria-label={cell.label} onchange={handleChange}>
+            <template for:each={options} for:item="o">
+                <option key={o.value} value={o.value} selected={o.selected}>{o.label}</option>
+            </template>
+        </select>
+    </template>
+    <!-- price box with the quote currency symbol as a fixed prefix (21-Oct-2026) -->
+    <template lwc:elseif={isCurrencyInput}>
+        <span class={curWrapClass}>
+            <span class="cur" aria-hidden="true">{cell.currencySymbol}</span>
+            <input
+                class={inputClass}
+                type={inputType}
+                step={step}
+                value={value}
+                placeholder={cell.placeholder}
+                title={title}
+                aria-label={cell.label}
+                onchange={handleChange}
+            />
+        </span>
+    </template>
+    <template lwc:elseif={isInput}>
+        <input
+            class={inputClass}
+            type={inputType}
+            step={step}
+            value={value}
+            placeholder={cell.placeholder}
+            title={title}
+            aria-label={cell.label}
+            onchange={handleChange}
+        />
+    </template>
+    <template lwc:else>
+        <div class={roClass} title={title}>{display}</div>
+    </template>
+</template>

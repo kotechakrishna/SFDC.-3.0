@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Material_Group__c</fullName>
+    <label>Material Group</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AW01</fullName>
+                <default>false</default>
+                <label>Aerated water</label>
+            </value>
+            <value>
+                <fullName>BE01</fullName>
+                <default>false</default>
+                <label>Beer</label>
+            </value>
+            <value>
+                <fullName>BV01</fullName>
+                <default>false</default>
+                <label>Beverages</label>
+            </value>
+            <value>
+                <fullName>CP01</fullName>
+                <default>false</default>
+                <label>Car Perfume</label>
+            </value>
+            <value>
+                <fullName>CS01</fullName>
+                <default>false</default>
+                <label>Cosmetics</label>
+            </value>
+            <value>
+                <fullName>CU01</fullName>
+                <default>false</default>
+                <label>Cullet</label>
+            </value>
+            <value>
+                <fullName>FD01</fullName>
+                <default>false</default>
+                <label>FOOD</label>
+            </value>
+            <value>
+                <fullName>LS01</fullName>
+                <default>false</default>
+                <label>Liquor/ Specialty</label>
+            </value>
+            <value>
+                <fullName>MG01</fullName>
+                <default>false</default>
+                <label>Molten Glass</label>
+            </value>
+            <value>
+                <fullName>P101</fullName>
+                <default>false</default>
+                <label>Pharma Type-1</label>
+            </value>
+            <value>
+                <fullName>PF01</fullName>
+                <default>false</default>
+                <label>Perfume</label>
+            </value>
+            <value>
+                <fullName>PH01</fullName>
+                <default>false</default>
+                <label>Pharma</label>
+            </value>
+            <value>
+                <fullName>PS01</fullName>
+                <default>false</default>
+                <label>Polythene &amp; Sand</label>
+            </value>
+            <value>
+                <fullName>SK01</fullName>
+                <default>false</default>
+                <label>Skin Care</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

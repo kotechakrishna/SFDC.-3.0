@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Competitor_Information</fullName>
+    <columns>Competitor_Name__c</columns>
+    <columns>Competitor_Country__c</columns>
+    <columns>Competitor_Product__c</columns>
+    <columns>Price__c</columns>
+    <columns>Overall_Tons__c</columns>
+    <columns>Lead__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Lead__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>Lead Competitor Information</label>
+</ListView>

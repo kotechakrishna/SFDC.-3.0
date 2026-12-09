@@ -1,0 +1,15 @@
+<template>
+    <section class={sectionClass}>
+        <div class="head">
+            <button type="button" class="tog" aria-expanded={ariaExpanded} onclick={handleToggle}>
+                <lightning-icon icon-name={chevron} size="xx-small" class="chev"></lightning-icon>
+                <span class="ttl">{title}</span>
+                <slot name="badge"></slot>
+            </button>
+            <div class="acts"><slot name="actions"></slot></div>
+        </div>
+        <div class={bodyClass}>
+            <slot></slot>
+        </div>
+    </section>
+</template>

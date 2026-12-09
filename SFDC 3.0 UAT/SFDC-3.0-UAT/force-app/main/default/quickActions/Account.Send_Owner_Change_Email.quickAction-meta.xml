@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>ScreenAction</actionSubtype>
+    <description>Resends the Account Owner Change Notification email to this Account&apos;s related Contacts on demand - for when the notification was skipped when the owner was actually changed. Does not alter the owner or any existing Account Owner Change logic.</description>
+    <label>Send Owner Change Email</label>
+    <lightningWebComponent>notifyContactsOwnerChange</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

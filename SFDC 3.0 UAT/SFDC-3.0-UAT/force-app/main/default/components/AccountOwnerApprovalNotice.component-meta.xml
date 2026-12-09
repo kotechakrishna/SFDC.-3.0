@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexComponent xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>HTML body of the five Account owner approval notice emails (submitted, step 1 approved, step 2 approved, fully approved, rejected), selected by the event attribute.</description>
+    <label>Account Owner Approval Notice</label>
+</ApexComponent>

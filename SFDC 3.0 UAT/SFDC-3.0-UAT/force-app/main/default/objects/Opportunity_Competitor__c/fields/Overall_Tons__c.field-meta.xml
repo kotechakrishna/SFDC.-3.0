@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overall_Tons__c</fullName>
+    <description>Overall tonnage capacity at the competitor plant for this deal.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the overall tonnage.</inlineHelpText>
+    <label>Overall Tons</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

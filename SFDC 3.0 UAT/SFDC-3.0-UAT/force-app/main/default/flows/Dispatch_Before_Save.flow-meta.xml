@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <description>Fills SO Account Name from the Sales Order&apos;s Account.</description>
+        <name>Set_Account_From_Sales_Order</name>
+        <label>Set Account From Sales Order</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.SO_Account_Name__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.SalesOrder__r.Account__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Fills SO Account Name on every Dispatch (SAP integration or Salesforce created) from its Sales Order&apos;s Account, only when blank. Never overwrites a set account.</description>
+    <environments>Default</environments>
+    <interviewLabel>Dispatch Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Dispatch Before Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Account_From_Sales_Order</targetReference>
+        </connector>
+        <filterFormula>AND(ISBLANK({!$Record.SO_Account_Name__c}), NOT(ISBLANK({!$Record.SalesOrder__c})), NOT(ISBLANK({!$Record.SalesOrder__r.Account__c})))</filterFormula>
+        <object>Dispatch__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

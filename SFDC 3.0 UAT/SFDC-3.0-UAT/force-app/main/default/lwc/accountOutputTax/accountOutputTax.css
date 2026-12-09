@@ -1,0 +1,17 @@
+:host {
+    width: 95vw !important;
+    max-width: 95vw !important;
+}
+
+.row-number {
+    width: 2.5rem;
+}
+
+.tax-classification {
+    min-width: 14rem;
+}
+
+td {
+    vertical-align: top;
+    white-space: normal;
+}

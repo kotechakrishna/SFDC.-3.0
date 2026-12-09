@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>Action</actionSubtype>
+    <description>[NEW - Configure Quote][USA] Opens the US / Canada quote screen (c/pgpUsQuote) in a new tab. Shown only for US/Canada quotes via the Quote record-page dynamic action. Label = &quot;Configure Quote&quot; (same as the India action) per BA review 04-Dec-2026 #1.</description>
+    <label>Configure Quote</label>
+    <lightningWebComponent>pgpUsQuoteLauncher</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

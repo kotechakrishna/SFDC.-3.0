@@ -1,0 +1,49 @@
+.table-wrapper {
+    border: 1px solid #c9c9c9;
+    border-radius: 0.25rem;
+    background: #fff;
+    overflow: hidden;
+}
+
+.table-header {
+    background: #f3f3f3;
+    padding: 0.5rem 0.75rem;
+}
+
+.count-text {
+    color: #181818;
+    font-size: 0.8125rem;
+    opacity: 1;
+}
+
+.search-box {
+    width: 20rem;
+    max-width: 60%;
+}
+
+.title-text {
+    color: #181818;
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 0.125rem;
+}
+
+.search-input {
+    font-size: 0.8125rem;
+    height: 1.75rem;
+    line-height: 1.25rem;
+    color: #181818;
+    opacity: 1;
+    border-color: #747474;
+}
+
+.search-input::placeholder {
+    color: #444444;
+    opacity: 1;
+}
+
+lightning-datatable {
+    --slds-c-table-text-color: #181818;
+    --slds-c-table-header-text-color: #181818;
+    color: #181818;
+}

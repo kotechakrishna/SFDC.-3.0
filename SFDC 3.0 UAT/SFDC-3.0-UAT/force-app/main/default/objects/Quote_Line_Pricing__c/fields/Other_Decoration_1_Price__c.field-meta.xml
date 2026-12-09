@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Other_Decoration_1_Price__c</fullName>
+    <description>[NEW - Configure Quote] Source: sales rep. Use: price per 1000 pcs of Other Decoration 1.</description>
+    <inlineHelpText>Source: sales rep. Use: price per 1000 pcs of Other Decoration 1.</inlineHelpText>
+    <label>Other Decoration 1 Price</label>
+    <precision>16</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

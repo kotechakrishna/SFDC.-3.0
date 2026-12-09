@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Delivering_Plant__c</fullName>
+    <description>Default SAP plant from which goods are delivered.</description>
+    <inlineHelpText>Select the default delivering plant.</inlineHelpText>
+    <label>Delivering Plant</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1110</fullName>
+                <default>false</default>
+                <label>1110 - PGP Glass Limited</label>
+            </value>
+            <value>
+                <fullName>1111</fullName>
+                <default>false</default>
+                <label>1111 - PGP Glass Limited</label>
+            </value>
+            <value>
+                <fullName>1120</fullName>
+                <default>false</default>
+                <label>1120 - PGP Glass Limited - KOSAMBA</label>
+            </value>
+            <value>
+                <fullName>1130</fullName>
+                <default>false</default>
+                <label>1130 - PGP Glass Limited - JAMBUSAR</label>
+            </value>
+            <value>
+                <fullName>1140</fullName>
+                <default>false</default>
+                <label>1140 - PGP Glass Limited - VADODARA</label>
+            </value>
+            <value>
+                <fullName>1150</fullName>
+                <default>false</default>
+                <label>1150 - PGP Glass Limited - BADDI</label>
+            </value>
+            <value>
+                <fullName>1160</fullName>
+                <default>false</default>
+                <label>1160 - PGP Glass Limited - PAONTA SHB</label>
+            </value>
+            <value>
+                <fullName>1170</fullName>
+                <default>false</default>
+                <label>1170 - PGP Glass Limited - ROORKEE</label>
+            </value>
+            <value>
+                <fullName>1175</fullName>
+                <default>false</default>
+                <label>1175 - PGP Glass Limited- RUDRAPUR</label>
+            </value>
+            <value>
+                <fullName>1180</fullName>
+                <default>false</default>
+                <label>1180 - PGP Glass Limited - SILIGURI</label>
+            </value>
+            <value>
+                <fullName>1190</fullName>
+                <default>false</default>
+                <label>1190 - PGP Glass Limited- JAMMU</label>
+            </value>
+            <value>
+                <fullName>2110</fullName>
+                <default>false</default>
+                <label>2110 - PGP - HEAD OFFICE</label>
+            </value>
+            <value>
+                <fullName>2120</fullName>
+                <default>false</default>
+                <label>2120 - PGP GLASS CEYLON PLC</label>
+            </value>
+            <value>
+                <fullName>2130</fullName>
+                <default>false</default>
+                <label>2130 - PGP GLASS CEYLON PLC</label>
+            </value>
+            <value>
+                <fullName>2140</fullName>
+                <default>false</default>
+                <label>2140 - PGP GLASS CEYLON PLC</label>
+            </value>
+            <value>
+                <fullName>2150</fullName>
+                <default>false</default>
+                <label>2150 - PGP GLASS CEYLON PLC</label>
+            </value>
+            <value>
+                <fullName>2160</fullName>
+                <default>false</default>
+                <label>2160 - PGP GLASS CEYLON PLC</label>
+            </value>
+            <value>
+                <fullName>4110</fullName>
+                <default>false</default>
+                <label>4110 - PGP GLASS USA INC - MISSOURI</label>
+            </value>
+            <value>
+                <fullName>4130</fullName>
+                <default>false</default>
+                <label>4130 - PGP GLASS USA INC - DECORA</label>
+            </value>
+            <value>
+                <fullName>4140</fullName>
+                <default>false</default>
+                <label>4140 - PGP GLASS USA INC - NEW JERSEY</label>
+            </value>
+            <value>
+                <fullName>4141</fullName>
+                <default>false</default>
+                <label>4141 - PGP GLASS USA INC - NEW HAMPSH</label>
+            </value>
+            <value>
+                <fullName>4142</fullName>
+                <default>false</default>
+                <label>4142 - PGP GLASS USA INC - MARYLAND</label>
+            </value>
+            <value>
+                <fullName>4143</fullName>
+                <default>false</default>
+                <label>4143 - PGP GLASS USA INC - GEORGIA</label>
+            </value>
+            <value>
+                <fullName>4150</fullName>
+                <default>false</default>
+                <label>4150 - PGUI - DAYTON - CORPORATE</label>
+            </value>
+            <value>
+                <fullName>4160</fullName>
+                <default>false</default>
+                <label>4160 - PGP GLASS USA INC - CALIFORNIA</label>
+            </value>
+            <value>
+                <fullName>4170</fullName>
+                <default>false</default>
+                <label>4170 - PGP GLASS USA INC - KENTUCKY</label>
+            </value>
+            <value>
+                <fullName>4171</fullName>
+                <default>false</default>
+                <label>4171 - PGP GLASS USA INC US01</label>
+            </value>
+            <value>
+                <fullName>4172</fullName>
+                <default>false</default>
+                <label>4172 - PROACTIVE SUPPLY CHAIN</label>
+            </value>
+            <value>
+                <fullName>4173</fullName>
+                <default>false</default>
+                <label>4173 - PGP GLASS USA INC - HOUSTON</label>
+            </value>
+            <value>
+                <fullName>4180</fullName>
+                <default>false</default>
+                <label>4180 - PGP GLASS USA INC - DIRECT</label>
+            </value>
+            <value>
+                <fullName>5110</fullName>
+                <default>false</default>
+                <label>5110 - PGP EU PLANT</label>
+            </value>
+            <value>
+                <fullName>9110</fullName>
+                <default>false</default>
+                <label>9110 - Ansa Decoglass Pvt. Ltd. - HO</label>
+            </value>
+            <value>
+                <fullName>9120</fullName>
+                <default>false</default>
+                <label>9120 - Ansa Decoglass Pvt Ltd. Unit-1</label>
+            </value>
+            <value>
+                <fullName>9130</fullName>
+                <default>false</default>
+                <label>9130 - Ansa Decoglass Pvt Ltd. Unit-2</label>
+            </value>
+            <value>
+                <fullName>9140</fullName>
+                <default>false</default>
+                <label>9140 - Ansa Decoglass Pvt Ltd. Unit-3</label>
+            </value>
+            <value>
+                <fullName>9150</fullName>
+                <default>false</default>
+                <label>9150 - Ansa Decoglass Pvt Ltd. Unit-4</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

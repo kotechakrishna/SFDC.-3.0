@@ -1,0 +1,89 @@
+<apex:page controller="AccountExportPdfController" renderAs="pdf" applyBodyTag="false" showHeader="false" standardStylesheets="false">
+<html>
+<head>
+<style type="text/css">
+    @page {
+        margin: 18mm 15mm 20mm 15mm;
+        @bottom-right {
+            content: "Page " counter(page) " of " counter(pages);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 8pt;
+            color: #999;
+        }
+    }
+    * { box-sizing: border-box; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10pt;
+        color: #1a1a1a;
+        line-height: 1.4;
+    }
+    .header {
+        border-bottom: 3px solid #16325c;
+        padding-bottom: 10px;
+        margin-bottom: 4px;
+    }
+    .title {
+        font-size: 20pt;
+        font-weight: bold;
+        color: #16325c;
+        margin: 0 0 4px 0;
+    }
+    .subtitle {
+        color: #706e6b;
+        font-size: 9.5pt;
+        margin-top: 4px;
+        margin-bottom: 20px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 6px;
+    }
+    td {
+        border: 1px solid #ddd;
+        padding: 6px 10px;
+        font-size: 10pt;
+        vertical-align: top;
+    }
+    td.label-cell {
+        width: 38%;
+        font-weight: 600;
+        background-color: #f6f6f6;
+    }
+    .error-msg {
+        color: #c0392b;
+        font-size: 12pt;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<apex:outputPanel rendered="{!hasError}">
+    <div class="error-msg">
+        <apex:outputText value="{!errorMessage}" />
+    </div>
+</apex:outputPanel>
+
+<apex:outputPanel rendered="{!NOT(hasError)}">
+    <div class="header">
+        <div class="title">Account Details – <apex:outputText value="{!accountName}" /></div>
+    </div>
+    <div class="subtitle">Generated on <apex:outputText value="{!generatedDate}" /></div>
+
+    <table>
+        <tbody>
+            <apex:repeat value="{!fieldRows}" var="row">
+                <tr>
+                    <td class="label-cell"><apex:outputText value="{!row.label}" /></td>
+                    <td><apex:outputText value="{!IF(ISBLANK(row.value), '—', row.value)}" /></td>
+                </tr>
+            </apex:repeat>
+        </tbody>
+    </table>
+</apex:outputPanel>
+
+</body>
+</html>
+</apex:page>

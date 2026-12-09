@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Weighted_Avg_Cost__c</fullName>
+    <description>This field displays the weighted average cost (Moving Average Price/Periodic Unit Price) . This field is available on the Product Plant Detail Record Page.</description>
+    <inlineHelpText>Displays weighted average cost of the Product Plant.</inlineHelpText>
+    <label>Weighted Avg Cost</label>
+    <precision>13</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

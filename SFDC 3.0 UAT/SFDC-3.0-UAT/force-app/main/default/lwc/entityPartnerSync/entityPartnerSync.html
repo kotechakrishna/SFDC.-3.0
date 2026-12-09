@@ -1,0 +1,40 @@
+<template>
+    <lightning-quick-action-panel header="Sync Partner Functions">
+        <template lwc:if={loading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+        <template lwc:if={error}>
+            <p class="slds-text-color_error slds-m-bottom_small">{error}</p>
+        </template>
+        <template lwc:if={hasRows}>
+            <p class="slds-m-bottom_small">
+                These Sold-To branches have partner functions that are not in SAP yet. Sync updates each customer in SAP
+                with its Sales Areas and partner functions.
+            </p>
+            <template for:each={rows} for:item="row">
+                <div key={row.id} class="slds-box slds-box_x-small slds-m-bottom_x-small">
+                    <p class="slds-text-title_bold">{row.name} <span class="slds-text-color_weak">{row.sapLabel}</span></p>
+                    <ul class="slds-list_dotted slds-m-top_xx-small">
+                        <template for:each={row.pendingPartners} for:item="partner">
+                            <li key={partner}>{partner}</li>
+                        </template>
+                    </ul>
+                    <template lwc:if={row.note}>
+                        <p class="slds-text-color_weak slds-m-top_xx-small">{row.note}</p>
+                    </template>
+                    <template lwc:if={row.resultMessage}>
+                        <p class={row.resultClass}>{row.resultMessage}</p>
+                    </template>
+                </div>
+            </template>
+        </template>
+        <template lwc:elseif={showEmpty}>
+            <p>All partner functions of this Entity's branches are already in SAP.</p>
+        </template>
+        <div slot="footer">
+            <lightning-button label="Close" onclick={handleClose}></lightning-button>
+            <lightning-button variant="brand" label="Sync to SAP" class="slds-m-left_x-small"
+                disabled={syncDisabled} onclick={handleSync}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

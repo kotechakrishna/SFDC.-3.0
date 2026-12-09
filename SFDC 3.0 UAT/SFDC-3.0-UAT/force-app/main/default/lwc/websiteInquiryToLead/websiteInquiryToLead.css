@@ -1,0 +1,23 @@
+.wi-container {
+    position: relative;
+    padding: 0.5rem;
+    min-height: 3rem;
+}
+
+.wi-title {
+    display: flex;
+    align-items: center;
+}
+
+.wi-actions {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.wi-dup {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.wi-warning {
+    color: #8c4b02;
+}

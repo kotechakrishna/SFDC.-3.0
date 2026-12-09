@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>CheckCountryForSoql</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CheckCountryForSoql</shortDescription>
+        <value>Yes</value>
+    </labels>
+    <labels>
+        <fullName>Account_Approval_Reply_Address</fullName>
+        <categories>Approval</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account Approval Reply Address</shortDescription>
+        <value>accountapproval@253tpclwkiq7j62nlmgkpg3h5q6zq8w5ldut57mcnvqnfgl52a.f7-20lcmay.ind24s.apex.sandbox.salesforce.com</value>
+    </labels>
+    <labels>
+        <fullName>Country_Codes_Not_In_Country_Picklist</fullName>
+        <categories>Lead</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>2-letter KAM Country codes that are not active standard countries</shortDescription>
+        <value>|AN|AS|CS|EU|FM|GU|HK|MH|MP|NT|OR|PR|PW|TP|UK|UM|UN|VI|</value>
+    </labels>
+    <labels>
+        <fullName>Inactive_Transportation_Zones</fullName>
+        <categories>Opportunity</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Inactive Transportation Zones</shortDescription>
+        <value>|0000000001|0000000002|0000000003|AHMEDABAD|AL00000004|B000001|BAN0000001|BN00000003|D000079|D000091|EL00000002|GOPAL00001|H000000040|HR00000000|IN000001|IN000002|ISTANBUL|MZ00000001|P000000001|S000000001|S000000002|S000000003|S000000004|S000000005|S000000006|S000000007|S000000008|S000000009|S000000010|S000000011|S000000012|S000000013|S000000014|S000000016|S000000017|S000000099|SL000001|SL000002|SL000003|SL00006|SP000001|US000001|US000002|US000003|US000004|USAL000001|VN00000000|Z000020|ZOOOOOOOOO|</value>
+    </labels>
+    <labels>
+        <fullName>Notification_Sender_Address</fullName>
+        <categories>Email</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Notification Sender Address</shortDescription>
+        <value>purvi.dewangan@pwc.com</value>
+    </labels>
+    <labels>
+        <fullName>Quote_Approval_Reply_Address</fullName>
+        <categories>Configure Quote</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Quote approval reply email service address</shortDescription>
+        <value>quoteapproval@jp82j55wh5lshdu3km3w4748gc9ert71gq9gr741l99ey46e.f7-20lcmay.ind24s.apex.sandbox.salesforce.com</value>
+    </labels>
+    <labels>
+        <fullName>SAP_Inco_Location_Sample_Data</fullName>
+        <categories>Sales Area</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SAP Inco Location picker sample data (TRUE = skip CPI, testing only)</shortDescription>
+        <value>FALSE</value>
+    </labels>
+    <labels>
+        <fullName>Sample_Dispatch_Profiles</fullName>
+        <categories>Sample Request</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sample Dispatch Profiles</shortDescription>
+        <value>Sample Request Editor, System Administrator Minimum Access Profile</value>
+    </labels>
+</CustomLabels>

@@ -1,0 +1,320 @@
+:host {
+    display: block;
+    min-height: 60vh;
+}
+
+/* ---- Header: native SLDS page header (light background) ---- */
+.page-header {
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+}
+
+/* ---- Step 1: selection ---- */
+.filter-panel {
+    position: relative;
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 0.75rem;
+    min-height: 300px;
+}
+
+.filter-scrollable {
+    overflow-y: auto;
+    max-height: 240px;
+}
+
+.filter-table {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 250px;
+    overflow: auto;
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+    border: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+}
+
+.selection-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 2.75rem;
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+}
+
+.context-label {
+    font-weight: 600;
+    color: var(--slds-g-color-on-surface-3, #03234d);
+}
+
+.chip-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.chip-list {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.selected-badge {
+    flex-shrink: 0;
+}
+
+.hint-text {
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+}
+
+.pagination-bar {
+    border-top: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+}
+
+/* ---- Step 2: details ---- */
+.child-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 45vh;
+}
+
+.detail-toolbar {
+    padding: 0.5rem 0.75rem;
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+}
+
+.detail-title {
+    color: var(--slds-g-color-on-surface-3, #03234d);
+}
+
+.view-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.toggle-label {
+    font-size: 0.75rem;
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+}
+
+.toggle-label_active {
+    color: var(--slds-g-color-accent-2, #0176d3);
+    font-weight: 700;
+}
+
+/* ---- Table wrapper: SLDS card-like container ---- */
+.table-scroll-wrapper {
+    flex: 1 1 auto;
+    min-height: 40vh;
+    max-height: 65vh;
+    overflow: auto;
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+    border: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+}
+
+/* ---- Table base: match SLDS datatable look ---- */
+.competitor-detail-table {
+    width: 100%;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.competitor-detail-table td,
+.competitor-detail-table th {
+    min-width: 130px;
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.competitor-detail-table td lightning-input,
+.competitor-detail-table td lightning-combobox {
+    min-width: 130px;
+}
+
+/* ---- Horizontal mode header: SLDS datatable header style ---- */
+.competitor-detail-table.horizontal thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--slds-g-color-surface-container-2, #fafaf9);
+    color: var(--slds-g-color-on-surface-2, #444444);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 2px solid var(--slds-g-color-border-2, #c9c9c9);
+}
+
+/* Pinned first column: competitor name (horizontal) */
+.competitor-detail-table.horizontal tbody td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+    border-right: 2px solid var(--slds-g-color-border-2, #c9c9c9);
+}
+
+.competitor-detail-table.horizontal tbody td:first-child:focus-within {
+    z-index: 4;
+}
+
+.competitor-detail-table.horizontal thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    border-right: 2px solid var(--slds-g-color-border-2, #c9c9c9);
+}
+
+/* Row striping */
+.competitor-detail-table tbody tr:nth-child(even) td {
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+
+.competitor-detail-table.horizontal tbody tr:nth-child(even) td:first-child {
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+
+/* Row hover */
+.competitor-detail-table tbody tr:hover td {
+    background: var(--slds-g-color-surface-container-3, #ecebea);
+}
+
+.competitor-detail-table.horizontal tbody tr:hover td:first-child {
+    background: var(--slds-g-color-surface-container-3, #ecebea);
+}
+
+/* ---- Vertical mode: label column styled like SLDS form labels ---- */
+.competitor-detail-table.vertical tbody tr:first-child td,
+.competitor-detail-table.vertical tbody tr:first-child th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--slds-g-color-surface-container-2, #fafaf9);
+    color: var(--slds-g-color-on-surface-2, #444444);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    border-bottom: 2px solid var(--slds-g-color-border-2, #c9c9c9);
+}
+
+.competitor-detail-table.vertical th.field-label {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 200px;
+    max-width: 240px;
+    width: 220px;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    color: var(--slds-g-color-on-surface-2, #444444);
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+    padding: 0.5rem 1.25rem 0.5rem 0.75rem;
+    border-right: 2px solid var(--slds-g-color-border-2, #c9c9c9);
+}
+
+.competitor-detail-table.vertical tbody tr:first-child th.field-label {
+    left: 0;
+    z-index: 3;
+}
+
+.competitor-detail-table.vertical td {
+    min-width: 200px;
+    max-width: 300px;
+    padding: 0.35rem 0.75rem;
+}
+
+.competitor-detail-table.vertical td lightning-input,
+.competitor-detail-table.vertical td lightning-combobox {
+    min-width: 120px;
+    max-width: 280px;
+}
+
+/* Vertical mode label striping matches row striping */
+.competitor-detail-table.vertical tbody tr:nth-child(even) th.field-label {
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+
+.competitor-detail-table.vertical tbody tr:hover th.field-label {
+    background: var(--slds-g-color-surface-container-3, #ecebea);
+}
+
+/* ---- Name cell: competitor name with action buttons ---- */
+.name-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.comp-picker {
+    min-width: 12rem;
+    margin-left: 0.25rem;
+}
+
+.comp-name {
+    max-width: 220px;
+    margin-left: 0.25rem;
+    font-weight: 600;
+    color: var(--slds-g-color-on-surface-3, #03234d);
+}
+
+/* ---- Suggestion dropdown ---- */
+.suggestion-wrapper {
+    position: relative;
+}
+
+.suggestion-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 7001;
+    max-height: 200px;
+    overflow-y: auto;
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+    border: 1px solid var(--slds-g-color-border-2, #c9c9c9);
+    border-radius: 0 0 var(--slds-g-radius-border-1, 0.25rem) var(--slds-g-radius-border-1, 0.25rem);
+    box-shadow: var(--slds-g-shadow-2, 0 2px 3px rgba(0, 0, 0, 0.16));
+}
+
+.suggestion-option {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+}
+
+.suggestion-option:hover {
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+
+/* ---- Footer ---- */
+.footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.country-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 12rem;
+}
+.country-cell lightning-combobox {
+    flex: 1;
+}

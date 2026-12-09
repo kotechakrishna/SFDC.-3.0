@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>DHL</fullName>
+        <default>false</default>
+        <label>DHL</label>
+    </customValue>
+    <customValue>
+        <fullName>FedEx</fullName>
+        <default>false</default>
+        <label>FedEx</label>
+    </customValue>
+    <customValue>
+        <fullName>BlueDart</fullName>
+        <default>false</default>
+        <label>BlueDart</label>
+    </customValue>
+    <customValue>
+        <fullName>DTDC</fullName>
+        <default>false</default>
+        <label>DTDC</label>
+    </customValue>
+    <customValue>
+        <fullName>Delhivery</fullName>
+        <default>false</default>
+        <label>Delhivery</label>
+    </customValue>
+    <customValue>
+        <fullName>India Post</fullName>
+        <default>false</default>
+        <label>India Post</label>
+    </customValue>
+    <customValue>
+        <fullName>Professional Courier</fullName>
+        <default>false</default>
+        <label>Professional Courier</label>
+    </customValue>
+    <customValue>
+        <fullName>UPS</fullName>
+        <default>false</default>
+        <label>UPS</label>
+    </customValue>
+    <customValue>
+        <fullName>Other</fullName>
+        <default>false</default>
+        <label>Other</label>
+    </customValue>
+    <description>Global value set for courier service providers used in sample shipment tracking. Shared across Sample_Request__c and any future objects requiring courier selection.</description>
+    <masterLabel>Courier Service Provider</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

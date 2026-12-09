@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>application/javascript</contentType>
+    <description>SheetJS (xlsx) community-edition library, used client-side to parse and generate XLS/XLSX files. Download xlsx.full.min.js from the official SheetJS project and place it at staticresources/SheetJS.js before deploying.</description>
+</StaticResource>

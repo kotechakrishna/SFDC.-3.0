@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <assignments>
+        <description>Sets the parent Account to Submitted For Approval and writes the plain-text change summary (Sales Area key plus the changed terms only).</description>
+        <name>ASSIGN_Account_Approval_Fields</name>
+        <label>ASSIGN Account Approval Fields</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Account__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Approval_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Submitted For Approval</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Approval_Change_Summary__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ChangeSummaryText</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>UPDATE_Account_Submit_For_Approval</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <description>Shows the fault message and rolls the Sales Area edit back, so a terms change is never saved without the Account going for approval.</description>
+        <name>ERROR_Account_Update_Failed</name>
+        <label>Account Update Failed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <description>UFRS Account-58. After a Sales Area update: when Payment Terms (Payment_Terms__c) or Incoterms (Inco_Terms__c) change from a non-blank prior value on an SAP-synced customer (parent AccountNumber filled) whose approval is not already pending, and the running user is not the API integration profile, sets the parent Account Approval Status to Submitted For Approval and writes Approval Change Summary. The Account_Approval flow then submits the Account to the Multi Level Account Approval Process. Gated by Skip_Account_Flows__c.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Plain-text summary: Sales Area key, then only the terms that changed.</description>
+        <name>ChangeSummaryText</name>
+        <dataType>String</dataType>
+        <expression>&quot;Sales Area &quot; &amp; TEXT({!$Record.Sales_Org__c}) &amp; &quot;/&quot; &amp; TEXT({!$Record.Distribution_Channel__c}) &amp; &quot;/&quot; &amp; TEXT({!$Record.Division__c}) &amp; &quot;: &quot; &amp;
+IF({!PaymentTermsChangeCounts}, &quot;Payment Terms &quot; &amp; TEXT({!$Record__Prior.Payment_Terms__c}) &amp; &quot; → &quot; &amp; IF(ISBLANK(TEXT({!$Record.Payment_Terms__c})), &quot;(blank)&quot;, TEXT({!$Record.Payment_Terms__c})), &quot;&quot;) &amp;
+IF({!PaymentTermsChangeCounts} &amp;&amp; {!IncoTermsChangeCounts}, &quot;; &quot;, &quot;&quot;) &amp;
+IF({!IncoTermsChangeCounts}, &quot;Incoterms &quot; &amp; TEXT({!$Record__Prior.Inco_Terms__c}) &amp; &quot; → &quot; &amp; IF(ISBLANK(TEXT({!$Record.Inco_Terms__c})), &quot;(blank)&quot;, TEXT({!$Record.Inco_Terms__c})), &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>True when Incoterms changed and the prior value was not blank (a first fill is not a change).</description>
+        <name>IncoTermsChangeCounts</name>
+        <dataType>Boolean</dataType>
+        <expression>TEXT({!$Record.Inco_Terms__c}) &lt;&gt; TEXT({!$Record__Prior.Inco_Terms__c}) &amp;&amp; NOT(ISBLANK(TEXT({!$Record__Prior.Inco_Terms__c})))</expression>
+    </formulas>
+    <formulas>
+        <description>True when Payment Terms changed and the prior value was not blank (a first fill is not a change).</description>
+        <name>PaymentTermsChangeCounts</name>
+        <dataType>Boolean</dataType>
+        <expression>TEXT({!$Record.Payment_Terms__c}) &lt;&gt; TEXT({!$Record__Prior.Payment_Terms__c}) &amp;&amp; NOT(ISBLANK(TEXT({!$Record__Prior.Payment_Terms__c})))</expression>
+    </formulas>
+    <interviewLabel>Sales Area After Save Terms Change Approval {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sales Area After Save - Terms Change Approval</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Updates the parent Account by Id (only the three assigned fields). Same-account interviews in one bulk run write the same Approval Status.</description>
+        <name>UPDATE_Account_Submit_For_Approval</name>
+        <label>UPDATE Account Submit For Approval</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>ERROR_Account_Update_Failed</targetReference>
+        </faultConnector>
+        <inputReference>AccountToUpdate</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>ASSIGN_Account_Approval_Fields</targetReference>
+        </connector>
+        <filterFormula>AND(
+    NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Account_Flows__c}),
+    NOT(ISBLANK({!$Record.Account__r.AccountNumber})),
+    TEXT({!$Record.Account__r.Approval_Status__c}) &lt;&gt; &quot;Submitted For Approval&quot;,
+    TEXT({!$Record.Account__r.Approval_Status__c}) &lt;&gt; &quot;Under Secondary Approval&quot;,
+    TEXT({!$Record.Account__r.Approval_Status__c}) &lt;&gt; &quot;Under Final Approval&quot;,
+    {!$Profile.Name} &lt;&gt; &quot;Minimum Access - API Only Integrations&quot;,
+    OR(
+        AND(TEXT({!$Record.Payment_Terms__c}) &lt;&gt; TEXT({!$Record__Prior.Payment_Terms__c}), NOT(ISBLANK(TEXT({!$Record__Prior.Payment_Terms__c})))),
+        AND(TEXT({!$Record.Inco_Terms__c}) &lt;&gt; TEXT({!$Record__Prior.Inco_Terms__c}), NOT(ISBLANK(TEXT({!$Record__Prior.Inco_Terms__c}))))
+    )
+)</filterFormula>
+        <object>Sales_Area__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Account record written by the update: Id, Approval_Status__c and Approval_Change_Summary__c only.</description>
+        <name>AccountToUpdate</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+</Flow>

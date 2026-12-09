@@ -1,0 +1,307 @@
+<template>
+  <div class="gom-container">
+    <template lwc:if={isLoading}>
+      <div class="slds-spinner_container gom-spinner-overlay">
+        <lightning-spinner
+          alternative-text="Loading"
+          size="medium"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <template lwc:if={configError}>
+      <div class="slds-box slds-theme_error slds-m-around_medium" role="alert">
+        <lightning-icon
+          icon-name="utility:error"
+          size="x-small"
+          variant="inverse"
+          class="slds-m-right_x-small"
+        ></lightning-icon>
+        <span>{configError}</span>
+      </div>
+    </template>
+
+    <template lwc:if={hasConfig}>
+      <!-- ============ HEADER ============ -->
+      <header class="gom-header slds-p-vertical_small slds-p-horizontal_medium">
+        <div class="slds-media slds-media_center slds-no-space">
+          <div class="slds-media__figure">
+            <span class="slds-icon_container gom-header-icon">
+              <lightning-icon
+                icon-name={iconName}
+                size="medium"
+                variant="inverse"
+              ></lightning-icon>
+            </span>
+          </div>
+          <div class="slds-media__body">
+            <h1 class="slds-text-heading_medium gom-title">{pageTitle}</h1>
+            <p class="slds-text-body_small gom-subtitle">
+              Reassign and manage record ownership
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ============ OWNER TYPE | CURRENT OWNER | NEW OWNER | REASSIGN ALL ============ -->
+      <div
+        class="gom-content-section slds-p-horizontal_medium slds-p-bottom_x-small"
+      >
+        <div
+          class="gom-card slds-box slds-grid slds-gutters slds-wrap slds-grid_vertical-align-end gom-filter-row"
+        >
+          <div class="slds-col gom-filter-col">
+            <lightning-combobox
+              label="Current Owner Type"
+              value={ownerType}
+              options={ownerTypeOptions}
+              onchange={handleOwnerTypeChange}
+            ></lightning-combobox>
+          </div>
+          <div class="slds-col gom-filter-col">
+            <c-user-search-input
+              lwc:ref="filterOwnerInput"
+              label="Current Owner"
+              placeholder={ownerSearchPlaceholder}
+              input-id="gom-filter-owner-search"
+              owner-type={ownerType}
+              object-api-name={objectApiName}
+              onownerselect={handleFilterOwnerSelect}
+            ></c-user-search-input>
+          </div>
+          <div class="slds-col gom-filter-col">
+            <c-user-search-input
+              lwc:ref="newOwnerInput"
+              label="New Owner"
+              placeholder={newOwnerSearchPlaceholder}
+              input-id="gom-new-owner-search"
+              owner-type={newOwnerType}
+              object-api-name={objectApiName}
+              onownerselect={handleNewOwnerSelect}
+            ></c-user-search-input>
+          </div>
+          <template lwc:if={showLeadFilters}>
+            <div class="slds-col gom-filter-col">
+              <lightning-combobox
+                label="Status"
+                value={statusFilter}
+                options={statusOptions}
+                onchange={handleStatusFilterChange}
+              ></lightning-combobox>
+            </div>
+            <div class="slds-col gom-filter-col">
+              <lightning-combobox
+                label="Line of Business"
+                value={lobFilter}
+                options={lobOptions}
+                onchange={handleLobFilterChange}
+              ></lightning-combobox>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- ============ ACCOUNT: RELATED RECORDS / TRANSFER OPTIONS ============ -->
+      <template lwc:if={showAccountTransferOptions}>
+        <div
+          class="gom-content-section slds-p-horizontal_medium slds-p-bottom_x-small"
+        >
+          <div class="gom-card slds-box">
+            <h3 class="slds-text-heading_small slds-m-bottom_x-small">
+              Related Records / Transfer Options
+            </h3>
+            <div class="gom-transfer-options-row">
+              <div class="gom-transfer-option-item">
+                <lightning-input
+                  type="checkbox"
+                  label="Select All Options"
+                  data-id="selectAllTransferOptions"
+                  checked={allTransferOptionsSelected}
+                  onchange={handleSelectAllTransferOptions}
+                ></lightning-input>
+              </div>
+              <div class="gom-transfer-option-item">
+                <lightning-input
+                  type="checkbox"
+                  label="Transfer Open Opportunities"
+                  data-option="transferOpenOpportunities"
+                  checked={transferOpenOpportunities}
+                  onchange={handleTransferOptionChange}
+                ></lightning-input>
+              </div>
+              <div class="gom-transfer-option-item">
+                <lightning-input
+                  type="checkbox"
+                  label="Transfer Closed Opportunities"
+                  data-option="transferClosedOpportunities"
+                  checked={transferClosedOpportunities}
+                  onchange={handleTransferOptionChange}
+                ></lightning-input>
+              </div>
+              <div class="gom-transfer-option-item">
+                <lightning-input
+                  type="checkbox"
+                  label="Keep Opportunity Teams"
+                  data-option="keepOpportunityTeam"
+                  checked={keepOpportunityTeam}
+                  onchange={handleTransferOptionChange}
+                ></lightning-input>
+              </div>
+              <div class="gom-transfer-option-item">
+                <lightning-input
+                  type="checkbox"
+                  label="Transfer Open Cases"
+                  data-option="transferOpenCases"
+                  checked={transferOpenCases}
+                  disabled={openCasesDisabled}
+                  onchange={handleTransferOptionChange}
+                ></lightning-input>
+              </div>
+              <div class="gom-transfer-option-item">
+                <lightning-input
+                  type="checkbox"
+                  label="Transfer All Cases"
+                  data-option="transferAllCases"
+                  checked={transferAllCases}
+                  onchange={handleTransferOptionChange}
+                ></lightning-input>
+              </div>
+              <div class="gom-transfer-option-item">
+                <lightning-input
+                  type="checkbox"
+                  label="Transfer Related Contacts"
+                  data-option="transferContacts"
+                  checked={transferContacts}
+                  onchange={handleTransferOptionChange}
+                ></lightning-input>
+              </div>
+              <div class="gom-transfer-option-item">
+                <lightning-input
+                  type="checkbox"
+                  label="Keep Account Team"
+                  data-option="keepAccountTeam"
+                  checked={keepAccountTeam}
+                  onchange={handleTransferOptionChange}
+                ></lightning-input>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- ============ DATATABLE ============ -->
+      <div
+        class="gom-content-section slds-p-horizontal_medium slds-p-bottom_x-small"
+      >
+        <template lwc:if={showSelectOwnerPrompt}>
+          <div
+            class="gom-empty-state slds-illustration slds-illustration_small slds-p-around_large slds-text-align_center slds-box"
+          >
+            <lightning-icon
+              icon-name="utility:search"
+              size="large"
+              class="slds-m-bottom_small gom-empty-icon"
+            ></lightning-icon>
+            <h3 class="slds-text-heading_medium">Select a current owner</h3>
+            <p class="slds-text-body_regular slds-text-color_weak">
+              Use "Current Owner" above to load and reassign that owner's
+              records.
+            </p>
+          </div>
+        </template>
+        <template lwc:else>
+          <div
+            class="gom-card slds-box slds-m-bottom_x-small slds-grid slds-grid_vertical-align-end slds-gutters"
+          >
+            <div class="slds-col slds-grow">
+              <lightning-input
+                type="search"
+                label="Search"
+                variant="label-hidden"
+                placeholder={searchPlaceholder}
+                value={searchTerm}
+                onchange={handleSearchChange}
+              ></lightning-input>
+            </div>
+          </div>
+          <div class="slds-grid slds-grid_align-spread slds-p-bottom_x-small">
+            <span class="slds-text-body_small slds-text-color_weak"
+              >{visibleRecordCount} record(s)</span
+            >
+          </div>
+          <template lwc:if={hasVisibleRecords}>
+            <div class="gom-table-wrapper slds-box slds-p-around_none">
+              <c-generic-owner-datatable
+                lwc:ref="datatable"
+                key-field="Id"
+                data={pagedRecords}
+                columns={datatableColumns}
+                selected-rows={selectedRowIdsForDatatable}
+                onrowselection={handleRowSelection}
+                sorted-by={sortedBy}
+                sorted-direction={sortedDirection}
+                onsort={handleSort}
+                onownerchange={handleRowOwnerChange}
+                class="gom-datatable"
+              ></c-generic-owner-datatable>
+            </div>
+            <template lwc:if={showPagination}>
+              <div
+                class="gom-pagination slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-p-top_x-small"
+              >
+                <lightning-button
+                  label="Previous"
+                  icon-name="utility:chevronleft"
+                  onclick={handlePreviousPage}
+                  disabled={isFirstPage}
+                ></lightning-button>
+                <span class="slds-text-body_small gom-pagination-info"
+                  >{paginationInfo}</span
+                >
+                <lightning-button
+                  label="Next"
+                  icon-name="utility:chevronright"
+                  icon-position="right"
+                  onclick={handleNextPage}
+                  disabled={isLastPage}
+                ></lightning-button>
+              </div>
+            </template>
+          </template>
+          <template lwc:elseif={hasNoVisibleRecords}>
+            <div
+              class="gom-empty-state slds-illustration slds-illustration_small slds-p-around_large slds-text-align_center slds-box"
+            >
+              <lightning-icon
+                icon-name="utility:records"
+                size="large"
+                class="slds-m-bottom_small gom-empty-icon"
+              ></lightning-icon>
+              <h3 class="slds-text-heading_medium">{emptyStateHeading}</h3>
+              <p class="slds-text-body_regular slds-text-color_weak">
+                {emptyStateMessage}
+              </p>
+            </div>
+          </template>
+        </template>
+      </div>
+
+      <!-- ============ SAVE / CLEAR ============ -->
+      <footer
+        class="gom-footer slds-p-vertical_x-small slds-p-horizontal_medium slds-grid slds-grid_align-end"
+      >
+        <lightning-button
+          label="Clear"
+          onclick={handleClear}
+          class="slds-m-right_small"
+        ></lightning-button>
+        <lightning-button
+          variant="brand"
+          label="Save"
+          onclick={handleSave}
+          disabled={isSaveDisabled}
+        ></lightning-button>
+      </footer>
+    </template>
+  </div>
+</template>

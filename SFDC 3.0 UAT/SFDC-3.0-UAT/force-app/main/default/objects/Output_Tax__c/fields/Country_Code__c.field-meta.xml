@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Country_Code__c</fullName>
+    <description>Output Tax: Country Code</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Country code (up to 3 characters), e.g. IN.</inlineHelpText>
+    <label>Country Code</label>
+    <length>3</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

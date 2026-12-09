@@ -1,0 +1,825 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Term__c</fullName>
+    <label>Payment Term</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>0001</fullName>
+                <default>false</default>
+                <label>0001 - Payable immediately Due net</label>
+            </value>
+            <value>
+                <fullName>0002</fullName>
+                <default>false</default>
+                <label>0002 - 14 days 2% discount; 30 days net</label>
+            </value>
+            <value>
+                <fullName>0003</fullName>
+                <default>false</default>
+                <label>0003 - 14 days 3%; 20 days 2%; 30 days net</label>
+            </value>
+            <value>
+                <fullName>0004</fullName>
+                <default>false</default>
+                <label>0004 - Immediate; baseline EOM</label>
+            </value>
+            <value>
+                <fullName>0006</fullName>
+                <default>false</default>
+                <label>0006 - 4% before EOM; 2% before 15th next month; net 15 in 2 months</label>
+            </value>
+            <value>
+                <fullName>0007</fullName>
+                <default>false</default>
+                <label>0007 - Invoice &lt;=15th: 2% by 15th Next Month, Net by EOM Next Month; Invoice &gt;15th: 2% by EOM Next Month, Net by 15th in 2 Months</label>
+            </value>
+            <value>
+                <fullName>0008</fullName>
+                <default>false</default>
+                <label>0008 - Invoice &lt;=15th: 2%/14 Days; 1.5%/30 Days; Net 45 Days. Invoice &gt;15th: 2%/14 Days; 1.5%/30 Days; Net 45 Days</label>
+            </value>
+            <value>
+                <fullName>0009</fullName>
+                <default>false</default>
+                <label>0009 - 30/40/30 instalments</label>
+            </value>
+            <value>
+                <fullName>Z001</fullName>
+                <default>false</default>
+                <label>Z001 - Payable Immediately</label>
+            </value>
+            <value>
+                <fullName>Z002</fullName>
+                <default>false</default>
+                <label>Z002 - 15 Days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z003</fullName>
+                <default>false</default>
+                <label>Z003 - 21 Days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z004</fullName>
+                <default>false</default>
+                <label>Z004 - 30 Days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z005</fullName>
+                <default>false</default>
+                <label>Z005 - 30 Days from LR Date</label>
+            </value>
+            <value>
+                <fullName>Z006</fullName>
+                <default>false</default>
+                <label>Z006 - 30 Days After Sight</label>
+            </value>
+            <value>
+                <fullName>Z007</fullName>
+                <default>false</default>
+                <label>Z007 - 45 days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z008</fullName>
+                <default>false</default>
+                <label>Z008 - 45 Days from LR Date</label>
+            </value>
+            <value>
+                <fullName>Z009</fullName>
+                <default>false</default>
+                <label>Z009 - 60 days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z010</fullName>
+                <default>false</default>
+                <label>Z010 - 60 days from LR Date</label>
+            </value>
+            <value>
+                <fullName>Z011</fullName>
+                <default>false</default>
+                <label>Z011 - 90 days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z012</fullName>
+                <default>false</default>
+                <label>Z012 - 90 Days from LR Date</label>
+            </value>
+            <value>
+                <fullName>Z013</fullName>
+                <default>false</default>
+                <label>Z013 - 100 Days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z014</fullName>
+                <default>false</default>
+                <label>Z014 - 120 Days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z015</fullName>
+                <default>false</default>
+                <label>Z015 - Documents thru bank At Sight</label>
+            </value>
+            <value>
+                <fullName>Z016</fullName>
+                <default>false</default>
+                <label>Z016 - DP Sight</label>
+            </value>
+            <value>
+                <fullName>Z017</fullName>
+                <default>false</default>
+                <label>Z017 - Advance Payment</label>
+            </value>
+            <value>
+                <fullName>Z018</fullName>
+                <default>false</default>
+                <label>Z018 - 30% Advance Balance on Fax copy of BL</label>
+            </value>
+            <value>
+                <fullName>Z019</fullName>
+                <default>false</default>
+                <label>Z019 - 50% Advance Balance on Fax copy of BL</label>
+            </value>
+            <value>
+                <fullName>Z020</fullName>
+                <default>false</default>
+                <label>Z020 - 70% Advance Balance on Fax copy of BL</label>
+            </value>
+            <value>
+                <fullName>Z021</fullName>
+                <default>false</default>
+                <label>Z021 - Payment against copy of Bill of Lading</label>
+            </value>
+            <value>
+                <fullName>Z022</fullName>
+                <default>false</default>
+                <label>Z022 - 50% Adv agnst Documents &amp; 50% 45 days-BL date</label>
+            </value>
+            <value>
+                <fullName>Z023</fullName>
+                <default>false</default>
+                <label>Z023 - 50% Adv agnst Documents &amp; 50% 60 days-BL date</label>
+            </value>
+            <value>
+                <fullName>Z024</fullName>
+                <default>false</default>
+                <label>Z024 - 20% Advance and balance against Copy of B/L</label>
+            </value>
+            <value>
+                <fullName>Z025</fullName>
+                <default>false</default>
+                <label>Z025 - 15 Days from LR Date</label>
+            </value>
+            <value>
+                <fullName>Z026</fullName>
+                <default>false</default>
+                <label>Z026 - 75 Days from LR Date</label>
+            </value>
+            <value>
+                <fullName>Z027</fullName>
+                <default>false</default>
+                <label>Z027 - 120 Days from LR Date</label>
+            </value>
+            <value>
+                <fullName>Z028</fullName>
+                <default>false</default>
+                <label>Z028 - 60 Days from LR Date</label>
+            </value>
+            <value>
+                <fullName>Z029</fullName>
+                <default>false</default>
+                <label>Z029 - Samples having no commercial value</label>
+            </value>
+            <value>
+                <fullName>Z030</fullName>
+                <default>false</default>
+                <label>Z030 - 50% Down</label>
+            </value>
+            <value>
+                <fullName>Z031</fullName>
+                <default>false</default>
+                <label>Z031 - 1% 10 Net 30</label>
+            </value>
+            <value>
+                <fullName>Z032</fullName>
+                <default>false</default>
+                <label>Z032 - 2% 10 Net 30</label>
+            </value>
+            <value>
+                <fullName>Z033</fullName>
+                <default>false</default>
+                <label>Z033 - 1% 20 Net 30</label>
+            </value>
+            <value>
+                <fullName>Z034</fullName>
+                <default>false</default>
+                <label>Z034 - 1% 10 Net 45</label>
+            </value>
+            <value>
+                <fullName>Z035</fullName>
+                <default>false</default>
+                <label>Z035 - Cash In Advance</label>
+            </value>
+            <value>
+                <fullName>Z036</fullName>
+                <default>false</default>
+                <label>Z036 - Credit Card</label>
+            </value>
+            <value>
+                <fullName>Z037</fullName>
+                <default>false</default>
+                <label>Z037 - Cheque Payment</label>
+            </value>
+            <value>
+                <fullName>Z038</fullName>
+                <default>false</default>
+                <label>Z038 - Net 7 Days</label>
+            </value>
+            <value>
+                <fullName>Z039</fullName>
+                <default>false</default>
+                <label>Z039 - Net 30 days</label>
+            </value>
+            <value>
+                <fullName>Z040</fullName>
+                <default>false</default>
+                <label>Z040 - Net 35 Days</label>
+            </value>
+            <value>
+                <fullName>Z041</fullName>
+                <default>false</default>
+                <label>Z041 - Net 40 Days</label>
+            </value>
+            <value>
+                <fullName>Z042</fullName>
+                <default>false</default>
+                <label>Z042 - Net 45 Days</label>
+            </value>
+            <value>
+                <fullName>Z043</fullName>
+                <default>false</default>
+                <label>Z043 - Net 50 Days</label>
+            </value>
+            <value>
+                <fullName>Z044</fullName>
+                <default>false</default>
+                <label>Z044 - Net 60 Days</label>
+            </value>
+            <value>
+                <fullName>Z045</fullName>
+                <default>false</default>
+                <label>Z045 - Net 90 Days</label>
+            </value>
+            <value>
+                <fullName>Z046</fullName>
+                <default>false</default>
+                <label>Z046 - Net 10 Days</label>
+            </value>
+            <value>
+                <fullName>Z047</fullName>
+                <default>false</default>
+                <label>Z047 - L/C at Sight</label>
+            </value>
+            <value>
+                <fullName>Z048</fullName>
+                <default>false</default>
+                <label>Z048 - L/C at 30 Days From B/L date</label>
+            </value>
+            <value>
+                <fullName>Z049</fullName>
+                <default>false</default>
+                <label>Z049 - L/C at 60 Days From B/L date</label>
+            </value>
+            <value>
+                <fullName>Z050</fullName>
+                <default>false</default>
+                <label>Z050 - L/C at 90 Days From B/L date</label>
+            </value>
+            <value>
+                <fullName>Z051</fullName>
+                <default>false</default>
+                <label>Z051 - 40% Adv and 60% Balance on fax copy of B/L</label>
+            </value>
+            <value>
+                <fullName>Z052</fullName>
+                <default>false</default>
+                <label>Z052 - FREE REPLACEMENT</label>
+            </value>
+            <value>
+                <fullName>Z053</fullName>
+                <default>false</default>
+                <label>Z053 - L/C at 45 Days From B/L date</label>
+            </value>
+            <value>
+                <fullName>Z054</fullName>
+                <default>false</default>
+                <label>Z054 - 25% Adv and Bal. after 60 days from B/L</label>
+            </value>
+            <value>
+                <fullName>Z055</fullName>
+                <default>false</default>
+                <label>Z055 - 50% DP sight and balance 50% 45 days from BL</label>
+            </value>
+            <value>
+                <fullName>Z056</fullName>
+                <default>false</default>
+                <label>Z056 - L/C at 120 Days From B/L date</label>
+            </value>
+            <value>
+                <fullName>Z057</fullName>
+                <default>false</default>
+                <label>Z057 - 75 Days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z059</fullName>
+                <default>false</default>
+                <label>Z059 - 1% 10 Net 60</label>
+            </value>
+            <value>
+                <fullName>Z060</fullName>
+                <default>false</default>
+                <label>Z060 - 1% 10 Net 30</label>
+            </value>
+            <value>
+                <fullName>Z061</fullName>
+                <default>false</default>
+                <label>Z061 - 0.5% 10 Net 30</label>
+            </value>
+            <value>
+                <fullName>Z062</fullName>
+                <default>false</default>
+                <label>Z062 - Net 15 Days</label>
+            </value>
+            <value>
+                <fullName>Z064</fullName>
+                <default>false</default>
+                <label>Z064 - 180 days from Invoice date</label>
+            </value>
+            <value>
+                <fullName>Z065</fullName>
+                <default>false</default>
+                <label>Z065 - Net 65 Days</label>
+            </value>
+            <value>
+                <fullName>Z066</fullName>
+                <default>false</default>
+                <label>Z066 - 2% 10 Net 60</label>
+            </value>
+            <value>
+                <fullName>Z067</fullName>
+                <default>false</default>
+                <label>Z067 - CIA/Net 30</label>
+            </value>
+            <value>
+                <fullName>Z068</fullName>
+                <default>false</default>
+                <label>Z068 - DA 90 days from the BL date</label>
+            </value>
+            <value>
+                <fullName>Z069</fullName>
+                <default>false</default>
+                <label>Z069 - 2% 30 Net 60</label>
+            </value>
+            <value>
+                <fullName>Z070</fullName>
+                <default>false</default>
+                <label>Z070 - 30% Advance 70% DA 30 days</label>
+            </value>
+            <value>
+                <fullName>Z072</fullName>
+                <default>false</default>
+                <label>Z072 - 2% 15 Net 45</label>
+            </value>
+            <value>
+                <fullName>Z076</fullName>
+                <default>false</default>
+                <label>Z076 - DA 60 Days from Shipment Date</label>
+            </value>
+            <value>
+                <fullName>Z077</fullName>
+                <default>false</default>
+                <label>Z077 - DA 75 Days from Shipment Date</label>
+            </value>
+            <value>
+                <fullName>Z078</fullName>
+                <default>false</default>
+                <label>Z078 - DA 120 Days from Shipment Date</label>
+            </value>
+            <value>
+                <fullName>Z079</fullName>
+                <default>false</default>
+                <label>Z079 - DA 60 Days from Invoice Date</label>
+            </value>
+            <value>
+                <fullName>Z081</fullName>
+                <default>false</default>
+                <label>Z081 - Letter Of Credit at 60 Days from shipment Date</label>
+            </value>
+            <value>
+                <fullName>Z082</fullName>
+                <default>false</default>
+                <label>Z082 - Letter Of Credit at 90 Days from shipment Date</label>
+            </value>
+            <value>
+                <fullName>Z083</fullName>
+                <default>false</default>
+                <label>Z083 - 40% adv with PO, Bal before dispatch</label>
+            </value>
+            <value>
+                <fullName>Z084</fullName>
+                <default>false</default>
+                <label>Z084 - Net 75 Days</label>
+            </value>
+            <value>
+                <fullName>Z085</fullName>
+                <default>false</default>
+                <label>Z085 - 50% CIA, 50% Net 8</label>
+            </value>
+            <value>
+                <fullName>Z086</fullName>
+                <default>false</default>
+                <label>Z086 - 50% CIA, 50% Net 30</label>
+            </value>
+            <value>
+                <fullName>Z087</fullName>
+                <default>false</default>
+                <label>Z087 - 25% CIA, 75% Net 30</label>
+            </value>
+            <value>
+                <fullName>Z088</fullName>
+                <default>false</default>
+                <label>Z088 - 50% Adv. with PO &amp; 50% before dispatch</label>
+            </value>
+            <value>
+                <fullName>Z090</fullName>
+                <default>false</default>
+                <label>Z090 - 1% CIA</label>
+            </value>
+            <value>
+                <fullName>Z091</fullName>
+                <default>false</default>
+                <label>Z091 - Net 105 Days</label>
+            </value>
+            <value>
+                <fullName>Z092</fullName>
+                <default>false</default>
+                <label>Z092 - 1% 10 Net 90</label>
+            </value>
+            <value>
+                <fullName>Z093</fullName>
+                <default>false</default>
+                <label>Z093 - L/C at 15 Days From B/L date</label>
+            </value>
+            <value>
+                <fullName>Z094</fullName>
+                <default>false</default>
+                <label>Z094 - LC 45 Days after LR date</label>
+            </value>
+            <value>
+                <fullName>Z095</fullName>
+                <default>false</default>
+                <label>Z095 - TT Credit 15 days from the BL</label>
+            </value>
+            <value>
+                <fullName>Z096</fullName>
+                <default>false</default>
+                <label>Z096 - TT Credit 30 days from the BL</label>
+            </value>
+            <value>
+                <fullName>Z097</fullName>
+                <default>false</default>
+                <label>Z097 - TT Credit 45 days from the BL</label>
+            </value>
+            <value>
+                <fullName>Z098</fullName>
+                <default>false</default>
+                <label>Z098 - TT Credit 60 days from the BL</label>
+            </value>
+            <value>
+                <fullName>Z099</fullName>
+                <default>false</default>
+                <label>Z099 - TT Credit 90 days from the BL</label>
+            </value>
+            <value>
+                <fullName>Z100</fullName>
+                <default>false</default>
+                <label>Z100 - Net 120 Days</label>
+            </value>
+            <value>
+                <fullName>Z101</fullName>
+                <default>false</default>
+                <label>Z101 - 120 days at sight</label>
+            </value>
+            <value>
+                <fullName>Z102</fullName>
+                <default>false</default>
+                <label>Z102 - 180 Days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z103</fullName>
+                <default>false</default>
+                <label>Z103 - L/C at 75 Days From B/L date</label>
+            </value>
+            <value>
+                <fullName>Z104</fullName>
+                <default>false</default>
+                <label>Z104 - 225 Days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z105</fullName>
+                <default>false</default>
+                <label>Z105 - LC 30 days after LR date</label>
+            </value>
+            <value>
+                <fullName>Z106</fullName>
+                <default>false</default>
+                <label>Z106 - Net 95 days</label>
+            </value>
+            <value>
+                <fullName>Z107</fullName>
+                <default>false</default>
+                <label>Z107 - 1% 20 Net 75</label>
+            </value>
+            <value>
+                <fullName>Z108</fullName>
+                <default>false</default>
+                <label>Z108 - 50% with Order, 50% prior to Shipment</label>
+            </value>
+            <value>
+                <fullName>Z109</fullName>
+                <default>false</default>
+                <label>Z109 - 30% with Order, 70% prior to Shipment</label>
+            </value>
+            <value>
+                <fullName>Z110</fullName>
+                <default>false</default>
+                <label>Z110 - 30 Days from Invoice Date</label>
+            </value>
+            <value>
+                <fullName>Z111</fullName>
+                <default>false</default>
+                <label>Z111 - 60 Days from Invoice Date</label>
+            </value>
+            <value>
+                <fullName>Z112</fullName>
+                <default>false</default>
+                <label>Z112 - 90 Days from Invoice Date</label>
+            </value>
+            <value>
+                <fullName>Z113</fullName>
+                <default>false</default>
+                <label>Z113 - 2% 10 Net 45</label>
+            </value>
+            <value>
+                <fullName>Z114</fullName>
+                <default>false</default>
+                <label>Z114 - 1% 20 Net 45</label>
+            </value>
+            <value>
+                <fullName>Z115</fullName>
+                <default>false</default>
+                <label>Z115 - 25% advance, 75% against LC at sight</label>
+            </value>
+            <value>
+                <fullName>Z116</fullName>
+                <default>false</default>
+                <label>Z116 - 0.5% 10 Net 45</label>
+            </value>
+            <value>
+                <fullName>Z117</fullName>
+                <default>false</default>
+                <label>Z117 - 10% w/Order, 40% 30 days prior Prod, 50% Net 30</label>
+            </value>
+            <value>
+                <fullName>Z118</fullName>
+                <default>false</default>
+                <label>Z118 - 50% Advance with PO &amp; 50% 30 Days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z119</fullName>
+                <default>false</default>
+                <label>Z119 - 1.5% 20 Net 60</label>
+            </value>
+            <value>
+                <fullName>Z120</fullName>
+                <default>false</default>
+                <label>Z120 - DA 21 days from the BL date</label>
+            </value>
+            <value>
+                <fullName>Z121</fullName>
+                <default>false</default>
+                <label>Z121 - 30 DAYS, EOM, 15TH OF THE NEXT MONTH</label>
+            </value>
+            <value>
+                <fullName>Z122</fullName>
+                <default>false</default>
+                <label>Z122 - 90 DAYS, EOM, 15TH OF THE NEXT MONTH</label>
+            </value>
+            <value>
+                <fullName>Z123</fullName>
+                <default>false</default>
+                <label>Z123 - 30 DAYS, END OF THE MONTH</label>
+            </value>
+            <value>
+                <fullName>Z124</fullName>
+                <default>false</default>
+                <label>Z124 - 60 DAYS, END OF THE MONTH</label>
+            </value>
+            <value>
+                <fullName>Z125</fullName>
+                <default>false</default>
+                <label>Z125 - 45 DAYS, END OF THE MONTH</label>
+            </value>
+            <value>
+                <fullName>Z126</fullName>
+                <default>false</default>
+                <label>Z126 - 45 DAYS, EOM, 15TH OF THE NEXT MONTH</label>
+            </value>
+            <value>
+                <fullName>Z127</fullName>
+                <default>false</default>
+                <label>Z127 - 60 DAYS, EOM, 15TH OF THE NEXT MONTH</label>
+            </value>
+            <value>
+                <fullName>Z128</fullName>
+                <default>false</default>
+                <label>Z128 - 45 days from invoice date</label>
+            </value>
+            <value>
+                <fullName>Z129</fullName>
+                <default>false</default>
+                <label>Z129 - L/C at 60 Days from LR Date</label>
+            </value>
+            <value>
+                <fullName>Z130</fullName>
+                <default>false</default>
+                <label>Z130 - Cash Against Documents</label>
+            </value>
+            <value>
+                <fullName>Z131</fullName>
+                <default>false</default>
+                <label>Z131 - 15 days credit from invoice date</label>
+            </value>
+            <value>
+                <fullName>Z132</fullName>
+                <default>false</default>
+                <label>Z132 - 30 days DP from invoice date</label>
+            </value>
+            <value>
+                <fullName>Z133</fullName>
+                <default>false</default>
+                <label>Z133 - 10 Days from BL Date</label>
+            </value>
+            <value>
+                <fullName>Z134</fullName>
+                <default>false</default>
+                <label>Z134 - 120 Days from Invoice date</label>
+            </value>
+            <value>
+                <fullName>Z135</fullName>
+                <default>false</default>
+                <label>Z135 - 25% Advance and Balance against Shipping Documents</label>
+            </value>
+            <value>
+                <fullName>Z136</fullName>
+                <default>false</default>
+                <label>Z136 - 25% CIA, 75% Net 45</label>
+            </value>
+            <value>
+                <fullName>Z137</fullName>
+                <default>false</default>
+                <label>Z137 - 25% with Order, 75% prior to Shipment</label>
+            </value>
+            <value>
+                <fullName>Z138</fullName>
+                <default>false</default>
+                <label>Z138 - 10% Advance &amp; balance 30 days from Invoice date</label>
+            </value>
+            <value>
+                <fullName>Z139</fullName>
+                <default>false</default>
+                <label>Z139 - L/C at 100 days from B/L date</label>
+            </value>
+            <value>
+                <fullName>Z140</fullName>
+                <default>false</default>
+                <label>Z140 - LC at 30 days from Invoice Date</label>
+            </value>
+            <value>
+                <fullName>Z141</fullName>
+                <default>false</default>
+                <label>Z141 - LC at 45 days from Invoice Date</label>
+            </value>
+            <value>
+                <fullName>Z142</fullName>
+                <default>false</default>
+                <label>Z142 - LC at 60 days from Invoice Date</label>
+            </value>
+            <value>
+                <fullName>Z143</fullName>
+                <default>false</default>
+                <label>Z143 - LC at 90 days from Invoice Date</label>
+            </value>
+            <value>
+                <fullName>Z144</fullName>
+                <default>false</default>
+                <label>Z144 - LC at 120 days from Invoice Date</label>
+            </value>
+            <value>
+                <fullName>Z146</fullName>
+                <default>false</default>
+                <label>Z146 - 25% Advance &amp; 75% against delivery</label>
+            </value>
+            <value>
+                <fullName>Z147</fullName>
+                <default>false</default>
+                <label>Z147 - Open Account (7 days from BL date)</label>
+            </value>
+            <value>
+                <fullName>Z148</fullName>
+                <default>false</default>
+                <label>Z148 - Open Account (10 Days from BL date)</label>
+            </value>
+            <value>
+                <fullName>Z149</fullName>
+                <default>false</default>
+                <label>Z149 - Open Account (15 Days from BL date)</label>
+            </value>
+            <value>
+                <fullName>Z150</fullName>
+                <default>false</default>
+                <label>Z150 - Open Account (30 Days from BL date)</label>
+            </value>
+            <value>
+                <fullName>Z151</fullName>
+                <default>false</default>
+                <label>Z151 - Open Account (45 Days from BL date)</label>
+            </value>
+            <value>
+                <fullName>Z152</fullName>
+                <default>false</default>
+                <label>Z152 - Open Account (60 Days from BL date)</label>
+            </value>
+            <value>
+                <fullName>Z153</fullName>
+                <default>false</default>
+                <label>Z153 - Open Account (90 Days from BL date)</label>
+            </value>
+            <value>
+                <fullName>Z154</fullName>
+                <default>false</default>
+                <label>Z154 - Open Account (120 Days from BL date)</label>
+            </value>
+            <value>
+                <fullName>Z155</fullName>
+                <default>false</default>
+                <label>Z155 - Open Account (7 Days from Invoice date)</label>
+            </value>
+            <value>
+                <fullName>Z156</fullName>
+                <default>false</default>
+                <label>Z156 - Open Account (10 Days from Invoice date)</label>
+            </value>
+            <value>
+                <fullName>Z157</fullName>
+                <default>false</default>
+                <label>Z157 - Open Account (15 Days from Invoice date)</label>
+            </value>
+            <value>
+                <fullName>Z158</fullName>
+                <default>false</default>
+                <label>Z158 - Open Account (30 Days from Invoice date)</label>
+            </value>
+            <value>
+                <fullName>Z159</fullName>
+                <default>false</default>
+                <label>Z159 - Open Account (45 Days from Invoice date)</label>
+            </value>
+            <value>
+                <fullName>Z160</fullName>
+                <default>false</default>
+                <label>Z160 - Open Account (60 Days from Invoice date)</label>
+            </value>
+            <value>
+                <fullName>Z161</fullName>
+                <default>false</default>
+                <label>Z161 - Open Account (90 Days from Invoice date)</label>
+            </value>
+            <value>
+                <fullName>Z162</fullName>
+                <default>false</default>
+                <label>Z162 - Open Account (120 Days from Invoice date)</label>
+            </value>
+            <value>
+                <fullName>Z163</fullName>
+                <default>false</default>
+                <label>Z163 - DP (100% value of contract by D/P at sight)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

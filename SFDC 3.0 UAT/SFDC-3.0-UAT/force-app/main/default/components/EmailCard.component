@@ -1,0 +1,67 @@
+<apex:component controller="EmailCardController" access="global">
+  <apex:attribute name="headerLabel" type="String" description="Small caps line above the title, e.g. Salesphere - Sample Request" />
+  <apex:attribute name="title" type="String" description="Card title" />
+  <apex:attribute name="badgeText" type="String" description="Status pill text; no pill when blank" />
+  <apex:attribute name="badgeTone" type="String" assignTo="{!toneName}" description="success | danger | info | warning | neutral" />
+  <apex:attribute name="intro" type="String" description="Greeting / lead text (escaped)" />
+  <apex:attribute name="buttonLabel" type="String" description="Button text; no button when blank" />
+  <apex:attribute name="recordId" type="Id" assignTo="{!cardRecordId}" description="Record the button opens" />
+  <apex:attribute name="footerVariant" type="String" assignTo="{!footerType}" default="internal" description="internal | customer" />
+  <apex:attribute name="footerText" type="String" description="Own footer line; replaces the footerVariant text when set" />
+  <!-- Shared email shell. Email-client safe: tables and inline styles only (same look as the Account approval emails). -->
+  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #f4f6f9; padding: 16px 0; font-family: Arial, Helvetica, sans-serif; color: #1f2a37; font-size: 14px; line-height: 21px;">
+    <tr>
+      <td align="center">
+        <table cellpadding="0" cellspacing="0" border="0" width="680" style="background: #ffffff; border: 1px solid #dde3ea;">
+          <tr>
+            <td style="padding: 22px 26px 6px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 21px; color: #1f2a37;">
+              <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(headerLabel))}">
+                <div style="font-size: 11px; line-height: 16px; letter-spacing: 1px; text-transform: uppercase; color: #5b6b7d; margin: 0 0 10px;"><apex:outputText value="{!headerLabel}" /></div>
+              </apex:outputPanel>
+              <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(badgeText))}">
+                <div style="margin: 0 0 8px;"><span style="display: inline-block; background: {!badgeBackground}; color: {!badgeColor}; border: 1px solid {!badgeBorder}; border-radius: 12px; padding: 3px 12px; font-size: 12px; font-weight: bold;"><apex:outputText value="{!badgeText}" /></span></div>
+              </apex:outputPanel>
+              <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(title))}">
+                <div style="font-size: 20px; line-height: 26px; font-weight: bold; color: #1f2a37; margin: 0 0 14px;"><apex:outputText value="{!title}" /></div>
+              </apex:outputPanel>
+              <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(intro))}">
+                <p style="margin: 0 0 14px;"><apex:outputText value="{!intro}" /></p>
+              </apex:outputPanel>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 4px 26px 10px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 21px; color: #1f2a37;">
+              <apex:componentBody />
+            </td>
+          </tr>
+          <apex:outputPanel layout="none" rendered="{!AND(NOT(ISBLANK(buttonLabel)), NOT(ISBLANK(recordUrl)))}">
+            <tr>
+              <td style="padding: 10px 26px 18px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td bgcolor="#0176d3" style="background: #0176d3; border-radius: 6px; padding: 12px 30px; mso-padding-alt: 12px 30px;">
+                      <a href="{!HTMLENCODE(recordUrl)}" style="color: #ffffff; text-decoration: none; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; display: inline-block;"><span style="color: #ffffff;"><apex:outputText value="{!buttonLabel}" /></span></a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </apex:outputPanel>
+          <tr>
+            <td style="padding: 14px 26px 18px; border-top: 1px solid #e3e8ef; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 18px; color: #5b6b7d;">
+              <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(footerText))}">
+                <apex:outputText value="{!footerText}" />
+              </apex:outputPanel>
+              <apex:outputPanel layout="none" rendered="{!AND(ISBLANK(footerText), NOT(isCustomerFooter))}">
+                This is an automated Salesphere notification. Please do not reply to this email.
+              </apex:outputPanel>
+              <apex:outputPanel layout="none" rendered="{!AND(ISBLANK(footerText), isCustomerFooter)}">
+                Please reply to this email if you have any questions.
+              </apex:outputPanel>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</apex:component>

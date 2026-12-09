@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="SAP RFQ" icon-name="standard:opportunity">
+        <div class="slds-p-around_small">
+            <lightning-button-group>
+                <lightning-button
+                    label="Create RFQ"
+                    data-tile="create"
+                    variant="brand"
+                    icon-name="utility:add"
+                    onclick={handleClick}>
+                </lightning-button>
+                <lightning-button
+                    label="Update RFQ"
+                    data-tile="update"
+                    variant="neutral"
+                    icon-name="utility:edit"
+                    onclick={handleClick}>
+                </lightning-button>
+                <lightning-button
+                    label="Display RFQ"
+                    data-tile="display"
+                    variant="neutral"
+                    icon-name="utility:preview"
+                    onclick={handleClick}>
+                </lightning-button>
+            </lightning-button-group>
+        </div>
+    </lightning-card>
+</template>

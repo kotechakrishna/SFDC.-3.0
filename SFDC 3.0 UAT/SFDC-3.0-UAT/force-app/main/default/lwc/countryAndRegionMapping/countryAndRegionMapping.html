@@ -1,0 +1,31 @@
+<template>
+    <lightning-card title="Select Country and Region">
+        <div class="slds-p-horizontal_small">
+            <!-- Country Combobox -->
+            <lightning-combobox
+                name="countryCombobox"
+                label="Select Country"
+                value={countryValue}
+                required="true"
+                options={countryOptions}
+                onchange={handleCountryChange}
+                message-when-value-missing="Please select a country."
+            ></lightning-combobox>
+
+            <!-- Region Combobox -->
+            <lightning-combobox
+                name="regionCombobox"
+                label="Select Region"
+                value={regionValue}
+                options={regionOptions}
+                onchange={handleRegionChange}
+                message-when-value-missing="Please select a region."
+            ></lightning-combobox>
+            
+            <!-- Error Message -->
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error slds-m-top_small">{errorMessage}</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

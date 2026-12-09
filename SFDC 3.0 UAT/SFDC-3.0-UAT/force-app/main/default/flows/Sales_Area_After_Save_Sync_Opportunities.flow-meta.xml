@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <assignments>
+        <description>Fault path of the Opportunity read / update: records that the sync was skipped and ends the flow, so the Sales Area save is never blocked (e.g. a Sales Org or Payment Terms value missing from the restricted Opportunity picklist).</description>
+        <name>ASSIGN_Opp_Sync_Skipped</name>
+        <label>ASSIGN Opp Sync Skipped</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>OppSyncSkipped</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Applies the changed Sales Area Sales Org, Payment Terms and Inco Terms to the current Opportunity (see OppSync* formulas) and collects it for one bulk update.</description>
+        <name>ASSIGN_Opp_Values_From_Sales_Area</name>
+        <label>ASSIGN Opp Values From Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>LOOP_Opps_For_Sales_Area.Sales_Org__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OppSyncSalesOrg</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LOOP_Opps_For_Sales_Area.Payment_Terms__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OppSyncPaymentTerms</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LOOP_Opps_For_Sales_Area.Inco_Terms__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OppSyncIncoTerms</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OppsToSync</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>LOOP_Opps_For_Sales_Area</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>LOOP_Opps_For_Sales_Area</targetReference>
+        </connector>
+    </assignments>
+    <description>After-save flow on Sales Area. When Sales Org, Payment Terms or Inco Terms change, pushes them to the open pre-award Opportunities that use this Sales Area (Sales_Area__c = this record, not closed, not Business Awarded or a later stage): Sales Org follows the Sales Area; Payment Terms and Inco Terms are replaced only when the Opportunity value is blank or still equals the old Sales Area value (not negotiated on the deal). One Update for all Opportunities. Gated by Skip_Account_Flows__c. A failed read or update ends the flow without blocking the Sales Area save. Replaces the Account-level push of these three fields in After_Account_Save.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>New Sales Area value only if the Opportunity value is blank or still equals the old Sales Area value (not negotiated on the deal); otherwise keeps the Opportunity value.</description>
+        <name>OppSyncIncoTerms</name>
+        <dataType>String</dataType>
+        <expression>IF(AND(ISCHANGED({!$Record.Inco_Terms__c}), OR(ISBLANK(TEXT({!LOOP_Opps_For_Sales_Area.Inco_Terms__c})), TEXT({!LOOP_Opps_For_Sales_Area.Inco_Terms__c}) = TEXT({!$Record__Prior.Inco_Terms__c}))), TEXT({!$Record.Inco_Terms__c}), TEXT({!LOOP_Opps_For_Sales_Area.Inco_Terms__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>New Sales Area value only if the Opportunity value is blank or still equals the old Sales Area value (not negotiated on the deal); otherwise keeps the Opportunity value.</description>
+        <name>OppSyncPaymentTerms</name>
+        <dataType>String</dataType>
+        <expression>IF(AND(ISCHANGED({!$Record.Payment_Terms__c}), OR(ISBLANK(TEXT({!LOOP_Opps_For_Sales_Area.Payment_Terms__c})), TEXT({!LOOP_Opps_For_Sales_Area.Payment_Terms__c}) = TEXT({!$Record__Prior.Payment_Terms__c}))), TEXT({!$Record.Payment_Terms__c}), TEXT({!LOOP_Opps_For_Sales_Area.Payment_Terms__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>Sales Area Sales Org (the Opportunity always follows its Sales Area, as in Opportunity_Before_Save); keeps the current Opportunity Sales Org when the Sales Area value is blank.</description>
+        <name>OppSyncSalesOrg</name>
+        <dataType>String</dataType>
+        <expression>BLANKVALUE(TEXT({!$Record.Sales_Org__c}), TEXT({!LOOP_Opps_For_Sales_Area.Sales_Org__c}))</expression>
+    </formulas>
+    <interviewLabel>Sales Area After Save Sync Opportunities {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sales Area After Save Sync Opportunities</label>
+    <loops>
+        <name>LOOP_Opps_For_Sales_Area</name>
+        <label>LOOP Opps For Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>GET_Open_Opps_For_Sales_Area</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>ASSIGN_Opp_Values_From_Sales_Area</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>UPDATE_Opps_From_Sales_Area</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Open Opportunities that use this Sales Area and are not yet Business Awarded or later (same stage list as After_Account_Save and Opportunity_Before_Save); awarded deals keep their terms.</description>
+        <name>GET_Open_Opps_For_Sales_Area</name>
+        <label>GET Open Opps For Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>LOOP_Opps_For_Sales_Area</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>ASSIGN_Opp_Sync_Skipped</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Sales_Area__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Business Awarded</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Drawing under approval</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Sampling</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Re-sampling</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Samples under approval</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Under Commercial Molds</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Commercial in Pipeline</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Commercialized</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Sales_Org__c</queriedFields>
+        <queriedFields>Payment_Terms__c</queriedFields>
+        <queriedFields>Inco_Terms__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Saves the refreshed Sales Org, Payment Terms and Inco Terms on the collected Opportunities in one DML. On failure (e.g. a value missing from the restricted Opportunity picklist) the sync is skipped so the Sales Area save is not blocked.</description>
+        <name>UPDATE_Opps_From_Sales_Area</name>
+        <label>UPDATE Opps From Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>ASSIGN_Opp_Sync_Skipped</targetReference>
+        </faultConnector>
+        <inputReference>OppsToSync</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>GET_Open_Opps_For_Sales_Area</targetReference>
+        </connector>
+        <filterFormula>AND(NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Account_Flows__c}), OR(ISCHANGED({!$Record.Sales_Org__c}), ISCHANGED({!$Record.Payment_Terms__c}), ISCHANGED({!$Record.Inco_Terms__c})))</filterFormula>
+        <object>Sales_Area__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Opportunities with refreshed Sales Org, Payment Terms and Inco Terms, saved in one Update.</description>
+        <name>OppsToSync</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+    <variables>
+        <description>Set to true when the Opportunity read or update failed and the sync was skipped.</description>
+        <name>OppSyncSkipped</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

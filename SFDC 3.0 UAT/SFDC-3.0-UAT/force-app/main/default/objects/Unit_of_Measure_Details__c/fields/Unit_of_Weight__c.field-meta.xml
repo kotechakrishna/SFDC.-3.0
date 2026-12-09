@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unit_of_Weight__c</fullName>
+    <label>Unit of Weight</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>BTU</fullName>
+                <default>false</default>
+                <label>British Thermal Unit</label>
+            </value>
+            <value>
+                <fullName>G</fullName>
+                <default>false</default>
+                <label>Gram</label>
+            </value>
+            <value>
+                <fullName>KG</fullName>
+                <default>false</default>
+                <label>Kilogram</label>
+            </value>
+            <value>
+                <fullName>KT</fullName>
+                <default>false</default>
+                <label>Kiloton</label>
+            </value>
+            <value>
+                <fullName>MT</fullName>
+                <default>false</default>
+                <label>Metrc Tonne</label>
+            </value>
+            <value>
+                <fullName>MG</fullName>
+                <default>false</default>
+                <label>Milligram</label>
+            </value>
+            <value>
+                <fullName>MMB</fullName>
+                <default>false</default>
+                <label>Million British Thermal Unit</label>
+            </value>
+            <value>
+                <fullName>OZ</fullName>
+                <default>false</default>
+                <label>Ounce</label>
+            </value>
+            <value>
+                <fullName>LB</fullName>
+                <default>false</default>
+                <label>Pound</label>
+            </value>
+            <value>
+                <fullName>TO</fullName>
+                <default>false</default>
+                <label>Ton</label>
+            </value>
+            <value>
+                <fullName>TON</fullName>
+                <default>false</default>
+                <label>US Ton</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

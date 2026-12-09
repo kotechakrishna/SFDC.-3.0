@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sales Order Creation in Progress</fullName>
+                <default>false</default>
+                <label>Sales Order Creation in Progress</label>
+            </value>
+            <value>
+                <fullName>Credit check failed</fullName>
+                <default>false</default>
+                <label>Credit check failed</label>
+            </value>
+            <value>
+                <fullName>Stock Available</fullName>
+                <default>false</default>
+                <label>Stock Available</label>
+            </value>
+            <value>
+                <fullName>Production In Progress</fullName>
+                <default>false</default>
+                <label>Production In Progress</label>
+            </value>
+            <value>
+                <fullName>Ready for Dispatch</fullName>
+                <default>false</default>
+                <label>Ready for Dispatch</label>
+            </value>
+            <value>
+                <fullName>Goods in Transit - Gate Out Process</fullName>
+                <default>false</default>
+                <label>Goods in Transit - Gate Out Process</label>
+            </value>
+            <value>
+                <fullName>Goods delivered</fullName>
+                <default>false</default>
+                <label>Goods delivered</label>
+            </value>
+            <value>
+                <fullName>Goods delivered.Payment Pending</fullName>
+                <default>false</default>
+                <label>Goods delivered.Payment Pending</label>
+            </value>
+            <value>
+                <fullName>Payment received</fullName>
+                <default>false</default>
+                <label>Payment received</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

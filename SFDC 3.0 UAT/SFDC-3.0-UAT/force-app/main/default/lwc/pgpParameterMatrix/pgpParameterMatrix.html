@@ -1,0 +1,148 @@
+<template>
+    <div class="scroll" style={scrollStyle}>
+        <table class="ptbl" style={tableStyle}>
+            <thead lwc:if={showHeader}>
+                <tr>
+                    <!-- one compact header band: items sit in a row and wrap only when the column is narrow -->
+                    <th class="pcol">
+                        <div class="pcwrap">
+                            <span class="pctitle">{parameterLabel}</span>
+                            <span lwc:if={parameterHint} class="pcolhint">{parameterHint}</span>
+                            <button lwc:if={headerActionLabel} class="hdrbtn" type="button" onclick={handleHeaderAction}>&#x21bb; {headerActionLabel}</button>
+                        </div>
+                    </th>
+                    <template for:each={viewColumns} for:item="col">
+                        <th key={col.key} class={col.thClass}>
+                            <div class="colwrap">
+                                <span class="ptitle" title={col.titleAttr}>
+                                    <span lwc:if={col.hasNumber} class="pnum">{col.number}</span>
+                                    <span class="pnamebox">
+                                        <span lwc:if={col.hasInfo} class="phwrap" tabindex="0" aria-label={col.title}>
+                                            <span class="phname has-info">{col.title}</span>
+                                            <span class="pop" role="tooltip">
+                                                <span class="pop-h">Product Information</span>
+                                                <template for:each={col.info} for:item="i">
+                                                    <span key={i.key} class="pop-r"><span class="pop-l">{i.label}</span><span class="pop-v">{i.value}</span></span>
+                                                </template>
+                                            </span>
+                                        </span>
+                                        <span lwc:else class="phname">{col.title}</span>
+                                        <span lwc:if={col.caption} class="pcap">{col.caption}</span>
+                                    </span>
+                                </span>
+                                <span class="psync">
+                                    <span lwc:if={col.badgeLabel} class={col.badgeClass}>{col.badgeLabel}</span>
+                                    <template for:each={col.actions} for:item="a">
+                                        <button
+                                            key={a.name}
+                                            class="synic"
+                                            type="button"
+                                            title={a.title}
+                                            aria-label={a.title}
+                                            data-column={col.key}
+                                            data-action={a.name}
+                                            onclick={handleColumnAction}
+                                        >
+                                            <lightning-icon icon-name={a.iconName} size="xx-small"></lightning-icon>
+                                        </button>
+                                    </template>
+                                    <span lwc:if={col.subtitle} class={col.subClass}>{col.subtitle}</span>
+                                </span>
+                            </div>
+                        </th>
+                    </template>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={viewSections} for:item="section">
+                    <tr key={section.key} class={section.grpClass}>
+                        <td colspan={columnCount}>
+                            <template lwc:if={section.collapsible}>
+                                <button
+                                    type="button"
+                                    class="grpbtn"
+                                    aria-expanded={section.ariaExpanded}
+                                    data-section={section.key}
+                                    onclick={handleToggle}
+                                >
+                                    <lightning-icon icon-name={section.chevron} size="xx-small" class="chev"></lightning-icon>
+                                    <span>{section.title}</span>
+                                </button>
+                            </template>
+                            <template lwc:else><span class="grptitle">{section.title}</span></template>
+                        </td>
+                    </tr>
+                    <template for:each={section.rows} for:item="row">
+                        <tr key={row.key} class={row.rowClass}>
+                            <!-- two fields in one row (pairFields): both labels left, both values side by side per column -->
+                            <!-- single-column tables (inline-pairs): fields flow as 'Label [value]' in a responsive grid -->
+                            <template lwc:if={row.isInline}>
+                                <td colspan={columnCount} class="ipcell">
+                                    <div class="igrid">
+                                        <template for:each={row.fields} for:item="f">
+                                            <div key={f.key} class="ifld">
+                                                <span class="il" title={f.label}><span class="iltxt">{f.label}</span><c-pgp-source-badge source={f.source} help={f.help}></c-pgp-source-badge></span>
+                                                <c-pgp-field-input class="iv" variant="cell" cell={f.cell} data-row={f.key} data-column={f.column} onvaluechange={handleCellChange}></c-pgp-field-input>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </td>
+                            </template>
+                            <template lwc:elseif={row.isTotalBar}>
+                                <td colspan={columnCount} class="tcell">
+                                    <div class="tbar">
+                                        <span class="tl">{row.label}<c-pgp-source-badge source={row.source} help={row.help}></c-pgp-source-badge></span>
+                                        <span class="tv">{row.totalValue}</span>
+                                    </div>
+                                </td>
+                            </template>
+                            <template lwc:elseif={row.isPair}>
+                                <td class="plabel">
+                                    <div class="pl">
+                                        <span>{row.a.label}</span>
+                                        <c-pgp-source-badge source={row.a.source} help={row.a.help}></c-pgp-source-badge>
+                                    </div>
+                                    <div class="pl">
+                                        <span>{row.b.label}</span>
+                                        <c-pgp-source-badge source={row.b.source} help={row.b.help}></c-pgp-source-badge>
+                                    </div>
+                                </td>
+                                <template for:each={row.pairCells} for:item="pc">
+                                    <td key={pc.key}>
+                                        <div class="pair">
+                                            <div class="pf">
+                                                <span class="cap" title={row.a.label}>{row.a.label}</span>
+                                                <c-pgp-field-input variant="cell" cell={pc.a} data-row={row.a.key} data-column={pc.key} onvaluechange={handleCellChange}></c-pgp-field-input>
+                                            </div>
+                                            <div class="pf">
+                                                <span class="cap" title={row.b.label}>{row.b.label}</span>
+                                                <c-pgp-field-input variant="cell" cell={pc.b} data-row={row.b.key} data-column={pc.key} onvaluechange={handleCellChange}></c-pgp-field-input>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </template>
+                            </template>
+                            <template lwc:else>
+                                <td class="plabel">
+                                    {row.label}
+                                    <span lwc:if={row.hint} class="hint">{row.hint}</span>
+                                    <c-pgp-source-badge source={row.source} help={row.help}></c-pgp-source-badge>
+                                </td>
+                                <template for:each={row.cells} for:item="cell">
+                                    <td key={cell.key}>
+                                        <c-pgp-field-input variant="cell"
+                                            cell={cell}
+                                            data-row={row.key}
+                                            data-column={cell.key}
+                                            onvaluechange={handleCellChange}
+                                        ></c-pgp-field-input>
+                                    </td>
+                                </template>
+                            </template>
+                        </tr>
+                    </template>
+                </template>
+            </tbody>
+        </table>
+    </div>
+</template>

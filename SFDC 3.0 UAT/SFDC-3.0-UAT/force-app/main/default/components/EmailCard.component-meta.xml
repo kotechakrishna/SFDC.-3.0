@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexComponent xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>Shared card shell of the backend emails (header label, title, status pill, intro, body slot, record button, internal or customer footer).</description>
+    <label>Email Card</label>
+</ApexComponent>

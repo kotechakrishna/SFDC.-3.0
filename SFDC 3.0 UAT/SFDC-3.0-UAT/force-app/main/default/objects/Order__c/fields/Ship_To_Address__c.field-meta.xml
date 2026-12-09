@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ship_To_Address__c</fullName>
+    <description>Set by Apex (AccountAddressText via SalesOrderPartnerValidation) from the Ship-To Party account, in the Account page order with region and country names.</description>
+    <inlineHelpText>Filled automatically from the party account, in the Account address order.</inlineHelpText>
+    <label>Ship To Address</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Information" icon-name="action:preview">
+        <!-- Spinner and Status -->
+        <template if:true={showSpinner}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            <div class="slds-m-top_medium slds-text-align_center">
+                <p>Processing your request, please wait...</p>
+            </div>
+        </template>
+
+        <!-- Response Section -->
+        <template if:false={showSpinner}>
+            <div class="slds-m-top_medium slds-text-align_center" >
+                <template if:true={resultData}>
+                    <p><strong>Response:</strong><br></p>
+                    <pre>{resultData}</pre>
+                </template>
+                <template if:true={errorMessage}>
+                    <p class="slds-text-color_error"><strong>Error:</strong> {errorMessage}</p>
+                </template>
+            </div>
+        </template>
+    </lightning-card>
+</template>

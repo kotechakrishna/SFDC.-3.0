@@ -1,0 +1,15 @@
+:host {
+    display: block;
+}
+
+.search-button {
+    margin-top: 1.75rem;
+}
+
+/* Expanded view modal - table area height follows the row count (set inline by modalTableStyle) and is capped at 60vh,
+   so a few rows leave no grey space and many rows scroll vertically under the sticky header.
+   Width hugs the fixed column widths but never exceeds the modal, so wider tables scroll horizontally */
+.modal-table-container {
+    width: fit-content;
+    max-width: 100%;
+}

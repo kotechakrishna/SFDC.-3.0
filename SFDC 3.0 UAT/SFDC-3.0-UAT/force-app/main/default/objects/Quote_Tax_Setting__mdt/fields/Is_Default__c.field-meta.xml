@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Default__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>[NEW - Configure Quote] Used when no row matches the customer country.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Default</label>
+    <type>Checkbox</type>
+</CustomField>

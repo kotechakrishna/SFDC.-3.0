@@ -1,0 +1,4 @@
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false" cache="false">
+    <!-- [NEW - Configure Quote] Renders the Quote Approval Request email body for the Submit-for-Approval preview (02-Nov-2026). -->
+    <c:QuoteApprovalEmailBody recordId="{!$CurrentPage.parameters.id}" preview="true"/>
+</apex:page>

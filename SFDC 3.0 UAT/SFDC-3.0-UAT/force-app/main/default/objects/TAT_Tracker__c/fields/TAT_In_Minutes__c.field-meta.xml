@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TAT_In_Minutes__c</fullName>
+    <description>Calculates the Turnaround Time (TAT) in minutes for the lead status, measuring the time taken to move between status in the lead process.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+ISBLANK( Exit_Time__c ),
+TEXT(FLOOR(( NOW() - Entry_Time__c )* 24 * 60 )) &amp; &apos; Minutes&apos;,
+TEXT(FLOOR(( Exit_Time__c - Entry_Time__c )* 24 * 60)) &amp; &apos; Minutes&apos;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Turnaround Time (TAT) In Minutes</inlineHelpText>
+    <label>TAT In Minutes</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

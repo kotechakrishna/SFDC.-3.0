@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manufacturing_Plant__c</fullName>
+    <description>This picklist is used to select which is the manufacturing plant of a particular product. This field is available on Product Plant Record Page</description>
+    <inlineHelpText>Manufacturing Plant relevant to the particular product.</inlineHelpText>
+    <label>Manufacturing Plant</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Manufacturing_Plant</valueSetName>
+    </valueSet>
+</CustomField>

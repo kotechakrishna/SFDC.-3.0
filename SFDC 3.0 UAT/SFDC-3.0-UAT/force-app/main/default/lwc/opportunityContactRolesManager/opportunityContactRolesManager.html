@@ -1,0 +1,120 @@
+<template>
+    <lightning-card title="Contact Roles" icon-name="standard:contact">
+        <lightning-button slot="actions" label="Add Contact Roles" variant="brand" onclick={openAdd} class="slds-m-right_x-small"></lightning-button>
+        <lightning-button slot="actions" label="Edit Contact Roles" onclick={openEdit} disabled={editDisabled}></lightning-button>
+
+        <div class="slds-p-horizontal_small">
+            <template if:true={rows.length}>
+                <lightning-datatable
+                    key-field="id"
+                    data={rows}
+                    columns={columns}
+                    hide-checkbox-column
+                    onrowaction={onRowAction}>
+                </lightning-datatable>
+            </template>
+            <template if:false={rows.length}>
+                <p class="slds-text-color_weak slds-p-around_small">No contact roles yet.</p>
+            </template>
+        </div>
+    </lightning-card>
+
+    <template if:true={showAdd}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close" onclick={closeAdd}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Close" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="slds-text-heading_medium">Add Contact Roles</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <template if:true={loading}>
+                        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                    </template>
+
+                    <p class="slds-text-body_small slds-m-bottom_small">
+                        Pick contacts (direct + relationship contacts of this Opportunity's Account). Roles are pre-filled; edit as needed.
+                    </p>
+
+                    <lightning-datatable
+                        key-field="contactId"
+                        data={eligible}
+                        columns={eligibleColumns}
+                        selected-rows={selectedIds}
+                        onrowselection={onRowSelect}
+                        oncellchange={onEligibleCellChange}
+                        draft-values={addDrafts}>
+                    </lightning-datatable>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={closeAdd} class="slds-m-right_x-small"></lightning-button>
+                    <lightning-button label="Save" variant="brand" onclick={saveAdd} disabled={addSaveDisabled}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={showEdit}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close" onclick={closeEdit}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Close" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="slds-text-heading_medium">Edit Contact Roles</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <template if:true={loading}>
+                        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                    </template>
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th><div class="slds-truncate">Contact</div></th>
+                                <th><div class="slds-truncate">Role</div></th>
+                                <th><div class="slds-truncate">Primary</div></th>
+                                <th><div class="slds-truncate">Account</div></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={rows} for:item="row">
+                                <tr key={row.id}>
+                                    <td>{row.contactName}</td>
+                                    <td>
+                                        <lightning-combobox
+                                            data-id={row.id}
+                                            data-field="roles"
+                                            value={row.roles}
+                                            options={roleOptions}
+                                            variant="label-hidden"
+                                            placeholder="--None--"
+                                            onchange={onEditFieldChange}>
+                                        </lightning-combobox>
+                                    </td>
+                                    <td>
+                                        <lightning-input
+                                            type="checkbox"
+                                            data-id={row.id}
+                                            data-field="isPrimary"
+                                            checked={row.isPrimary}
+                                            variant="label-hidden"
+                                            onchange={onEditFieldChange}>
+                                        </lightning-input>
+                                    </td>
+                                    <td>{row.accountName}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={closeEdit} class="slds-m-right_x-small"></lightning-button>
+                    <lightning-button label="Save" variant="brand" onclick={saveEdit} disabled={editSaveDisabled}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

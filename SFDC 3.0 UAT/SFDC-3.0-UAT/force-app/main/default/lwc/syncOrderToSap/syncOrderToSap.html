@@ -1,0 +1,95 @@
+<template>
+    <lightning-quick-action-panel header="Sync Order to SAP">
+        <template lwc:if={showSpinner}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+        <template lwc:if={result}>
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <div class="slds-box slds-box_small">
+                        <h2 class="slds-text-heading_small slds-m-bottom_x-small">{orderTitle}</h2>
+                        <template for:each={orderRows} for:item="p">
+                            <div key={p.role} class="slds-grid slds-grid_vertical-align-center slds-p-vertical_x-small slds-border_top">
+                                <div class="slds-col">
+                                    <p class="slds-text-title">{p.role}</p>
+                                    <template lwc:if={p.url}>
+                                        <a href={p.url} target="_blank">{p.name}</a>
+                                        <p class="slds-text-body_small slds-text-color_weak">{p.meta}</p>
+                                    </template>
+                                    <template lwc:else>
+                                        <p class="slds-text-color_weak"><em>Not selected</em></p>
+                                    </template>
+                                    <template lwc:if={p.issue}>
+                                        <p class="slds-text-body_small slds-text-color_error slds-m-top_xx-small">{p.issue}</p>
+                                    </template>
+                                </div>
+                                <lightning-icon icon-name={p.icon} variant={p.variant} size="x-small" alternative-text={p.alt}></lightning-icon>
+                            </div>
+                        </template>
+                    </div>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <div class="slds-box slds-box_small">
+                        <h2 class="slds-text-heading_small slds-m-bottom_x-small">{quoteTitle}</h2>
+                        <template for:each={quoteRows} for:item="p">
+                            <div key={p.role} class="slds-grid slds-grid_vertical-align-center slds-p-vertical_x-small slds-border_top">
+                                <div class="slds-col">
+                                    <p class="slds-text-title">{p.role}</p>
+                                    <template lwc:if={p.url}>
+                                        <a href={p.url} target="_blank">{p.name}</a>
+                                        <p class="slds-text-body_small slds-text-color_weak">{p.meta}</p>
+                                    </template>
+                                    <template lwc:else>
+                                        <p class="slds-text-color_weak"><em>Not selected</em></p>
+                                    </template>
+                                    <template lwc:if={p.issue}>
+                                        <p class="slds-text-body_small slds-text-color_error slds-m-top_xx-small">{p.issue}</p>
+                                    </template>
+                                </div>
+                                <lightning-icon icon-name={p.icon} variant={p.variant} size="x-small" alternative-text={p.alt}></lightning-icon>
+                            </div>
+                        </template>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+            <div class="slds-p-horizontal_small">
+                <template lwc:if={result.ok}>
+                    <div class="slds-scoped-notification slds-media slds-media_center slds-theme_success" role="status">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:success" size="small" variant="inverse" alternative-text="Ready"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p class="slds-text-heading_small">Ready to sync</p>
+                            <p>All accounts are Active, have SAP codes and match between Order and Quote.</p>
+                        </div>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <div class="slds-scoped-notification slds-media slds-theme_warning" role="alert">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:warning" size="small" alternative-text="Warning"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p class="slds-text-heading_small slds-m-bottom_xx-small">{issueTitle}</p>
+                            <ul class="slds-list_dotted slds-m-left_small">
+                                <template for:each={result.errors} for:item="e">
+                                    <li key={e}>{e}</li>
+                                </template>
+                            </ul>
+                            <p class="slds-m-top_x-small slds-text-body_small">
+                                Update the Order/Quote or activate the accounts, then reopen this action.
+                            </p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={close}></lightning-button>
+            <template lwc:if={canProceed}>
+                <lightning-button class="slds-m-left_x-small" variant="brand" label="Proceed to Sync Order"
+                    onclick={syncOrder} disabled={showSpinner}></lightning-button>
+            </template>
+        </div>
+    </lightning-quick-action-panel>
+</template>

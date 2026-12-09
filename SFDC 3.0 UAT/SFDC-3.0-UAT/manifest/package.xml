@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Apex Components -->
+    <types>
+        <members>*</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ApexComponent</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ApexPage</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ApexTrigger</name>
+    </types>
+    
+    <!-- Lightning Components -->
+    <types>
+        <members>*</members>
+        <name>AuraDefinitionBundle</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    
+    <!-- Objects and Fields -->
+    <types>
+        <members>*</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>FieldSet</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ListView</name>
+    </types>
+    
+    <!-- Layouts and UI -->
+    <types>
+        <members>*</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CustomTab</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>HomePageLayout</name>
+    </types>
+    
+    <!-- Security and Sharing -->
+    <types>
+        <members>*</members>
+        <name>Profile</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>PermissionSetGroup</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>SharingSet</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>SharingRules</name>
+    </types>
+    
+    <!-- Flows and Processes -->
+    <types>
+        <members>*</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>FlowDefinition</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>Workflow</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowAlert</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowFieldUpdate</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowKnowledgePublish</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowOutboundMessage</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowRule</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowSend</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowTask</name>
+    </types>
+    
+    <!-- Validation Rules -->
+    <types>
+        <members>*</members>
+        <name>ValidationRule</name>
+    </types>
+    
+    <!-- Global Value Sets -->
+    <types>
+        <members>*</members>
+        <name>GlobalValueSet</name>
+    </types>
+    
+    <!-- Custom Metadata -->
+    <types>
+        <members>*</members>
+        <name>CustomMetadata</name>
+    </types>
+    
+    <!-- Reports and Dashboards -->
+    <!-- Folder list snapshot from dev org on 2026-10-09. Re-run
+         `sf org list metadata -m ReportFolder -o dev` / `-m DashboardFolder`
+         if new folders are added later and append them here. -->
+    <types>
+        <members>ActivityReports</members>
+        <members>AdminReports</members>
+        <members>DashboardReportsAdoption</members>
+        <members>Getting_Started_Business_Sponsor</members>
+        <members>Getting_Started_Company_KPI</members>
+        <members>Getting_Started_Sales_Manager</members>
+        <members>Getting_Started_Sales_Representative</members>
+        <members>PGPPhase2</members>
+        <members>PGPUSA</members>
+        <members>Sales_Marketing_Reports</members>
+        <members>Sales_and_Marketing_Reports</members>
+        <members>Service_Dashboards_Reports</members>
+        <members>unfiled$public</members>
+        <name>ReportFolder</name>
+    </types>
+    <types>
+        <members>ActivityReports/Accounts_with_Activities</members>
+        <members>ActivityReports/Opportunities_with_Activities_this_Month</members>
+        <members>ActivityReports/Opptys_Report</members>
+        <members>ActivityReports/Sales_Rep_Activities</members>
+        <members>AdminReports/Active_Users_XtO</members>
+        <members>AdminReports/ES_Open_Opportunities_92A</members>
+        <members>AdminReports/ES_Open_Opportunities_in_the_Pi_H9H</members>
+        <members>AdminReports/Products_Report_qIh</members>
+        <members>AdminReports/of_Leads_sA7</members>
+        <members>DashboardReportsAdoption/UsageActivitiesCompleted</members>
+        <members>Getting_Started_Business_Sponsor/ES_Average_Deal_Size</members>
+        <members>Getting_Started_Business_Sponsor/ES_Closed_Lost_Opportunities_FYTD</members>
+        <members>Getting_Started_Business_Sponsor/ES_Closed_Won_By_FY_Month</members>
+        <members>Getting_Started_Business_Sponsor/ES_Closed_Won_By_FY_Quarter</members>
+        <members>Getting_Started_Business_Sponsor/ES_FYTD_Open_Opps_by_Acct</members>
+        <members>Getting_Started_Business_Sponsor/ES_FYTD_Won_Opps_by_Acct</members>
+        <members>Getting_Started_Business_Sponsor/ES_Open_Opportunities</members>
+        <members>Getting_Started_Business_Sponsor/ES_Open_Opportunities_in_the_Pipeline</members>
+        <members>Getting_Started_Business_Sponsor/ES_Total_Win_Ratio</members>
+        <members>Getting_Started_Company_KPI/Closed_Won_Opptys_By_Mon_n66</members>
+        <members>Getting_Started_Company_KPI/KPI_Average_Days_to_Close</members>
+        <members>Getting_Started_Company_KPI/KPI_Average_Deal_Size</members>
+        <members>Getting_Started_Company_KPI/KPI_Closed_Won_By_FY_Month</members>
+        <members>Getting_Started_Company_KPI/KPI_Closed_Won_By_FY_QT</members>
+        <members>Getting_Started_Company_KPI/KPI_Open_Opportunities_in_the_Pipeline</members>
+        <members>Getting_Started_Company_KPI/KPI_Total_Win_Ratio</members>
+        <members>Getting_Started_Company_KPI/KPI_Total_Win_Ratio_in_Range_vix</members>
+        <members>Getting_Started_Company_KPI/KPI_Won_Plus_70_Probability</members>
+        <members>Getting_Started_Company_KPI/Total_Win_Ratio_in_LOB_ypP</members>
+        <members>Getting_Started_Sales_Manager/Closed_Won_This_FY_by_Owner_6qB</members>
+        <members>Getting_Started_Sales_Manager/New_Activities_Leaderboard_9ZT</members>
+        <members>Getting_Started_Sales_Manager/New_Opptys_Leaderboard_p5H</members>
+        <members>Getting_Started_Sales_Manager/SM_Average_Days_to_Close</members>
+        <members>Getting_Started_Sales_Manager/SM_Average_Deal_Size_X58</members>
+        <members>Getting_Started_Sales_Manager/SM_Closed_Won_By_FYMonth_m1S</members>
+        <members>Getting_Started_Sales_Manager/SM_Closed_Won_This_M_by_Type_hUc</members>
+        <members>Getting_Started_Sales_Manager/SM_Closed_Won_This_Q_by_Type_h88</members>
+        <members>Getting_Started_Sales_Manager/SM_Open_Opportunities_in_the_Pipeline_9H9</members>
+        <members>Getting_Started_Sales_Manager/SM_Win_Ratio_Current_FY_JUg</members>
+        <members>Getting_Started_Sales_Representative/My_Top_Accounts_PHw</members>
+        <members>Getting_Started_Sales_Representative/SR_Clean_your_Room</members>
+        <members>Getting_Started_Sales_Representative/SR_Closed_Won_By_FYMonth_MdW</members>
+        <members>Getting_Started_Sales_Representative/SR_Closed_Won_MTD</members>
+        <members>Getting_Started_Sales_Representative/SR_Closed_Won_This_Q_by_Type_dCK</members>
+        <members>Getting_Started_Sales_Representative/SR_Neglected_Accounts</members>
+        <members>Getting_Started_Sales_Representative/SR_Open_Opportunities_in_the_Pipeline</members>
+        <members>Getting_Started_Sales_Representative/SR_Stuck_Opportunities_Report</members>
+        <members>Getting_Started_Sales_Representative/Top_Open_Opportunities_r6f</members>
+        <members>PGPPhase2/Duplicate_Account_Report_ECi</members>
+        <members>PGPPhase2/Duplicate_Account_Reports_Branch</members>
+        <members>PGPPhase2/New_Contacts_Accounts_Report_jqv</members>
+        <members>PGPPhase2/New_Invoice_Collection_History_Report_nNw</members>
+        <members>PGPPhase2/Sales_Data_Report_on_Order_Amount_cVg</members>
+        <members>PGPPhase2/User_LOB_Test_Report_4pX</members>
+        <members>PGPUSA/AB_Opportunities_by_Amount</members>
+        <members>PGPUSA/AB_Opportunities_wrt_LOB</members>
+        <members>PGPUSA/PGPUSA_Opportunity_by_Age</members>
+        <members>Sales_Marketing_Reports/Closed_Lost_by_Reason</members>
+        <members>Sales_Marketing_Reports/Closed_Won_80_This_Q_by_Owner</members>
+        <members>Sales_Marketing_Reports/Closed_Won_This_Q_by_Owner</members>
+        <members>Sales_Marketing_Reports/Closed_Won_This_Q_by_Type</members>
+        <members>Sales_Marketing_Reports/Closed_Won_by_Type</members>
+        <members>Sales_Marketing_Reports/Hot_Leads_w_o_Activity_96_Hours</members>
+        <members>Sales_Marketing_Reports/Leads_Converted_All_Time</members>
+        <members>Sales_Marketing_Reports/Leads_Converted_Current_FQ2</members>
+        <members>Sales_Marketing_Reports/Leads_Converted_by_FQ</members>
+        <members>Sales_Marketing_Reports/Leads_Created_Current_FQ</members>
+        <members>Sales_Marketing_Reports/Open_Oppties_This_Q</members>
+        <members>Sales_Marketing_Reports/Open_Oppties_This_Q_No_Acti_Last_96hrs</members>
+        <members>Sales_Marketing_Reports/Pipeline_Report_This_Q</members>
+        <members>Sales_Marketing_Reports/Win_Ratio</members>
+        <members>Sales_and_Marketing_Reports/Activities_by_Salesperson</members>
+        <members>Sales_and_Marketing_Reports/CampaignROIbyCampaignType</members>
+        <members>Sales_and_Marketing_Reports/CampaignsbyROI</members>
+        <members>Sales_and_Marketing_Reports/Closed_Deals_leader_board</members>
+        <members>Sales_and_Marketing_Reports/Closed_opportunity</members>
+        <members>Sales_and_Marketing_Reports/Leads_by_Industry</members>
+        <members>Sales_and_Marketing_Reports/LeadsbySource</members>
+        <members>Sales_and_Marketing_Reports/Marketing_Exec_Amount_per_Camp</members>
+        <members>Sales_and_Marketing_Reports/Marketing_Exec_Conversion_Rate</members>
+        <members>Sales_and_Marketing_Reports/Marketing_Exec_Converted_Amount</members>
+        <members>Sales_and_Marketing_Reports/Marketing_Exec_Converted_and_Won_Amount</members>
+        <members>Sales_and_Marketing_Reports/Marketing_Exec_Converted_by_Month</members>
+        <members>Sales_and_Marketing_Reports/Marketing_Exec_Lead_Trends_by_Status</members>
+        <members>Sales_and_Marketing_Reports/Marketing_Exec_Leads_Converted</members>
+        <members>Sales_and_Marketing_Reports/Marketing_Exec_Leads_by_Campaigns</members>
+        <members>Sales_and_Marketing_Reports/Marketing_Exec_of_Leads</members>
+        <members>Sales_and_Marketing_Reports/OpportunityProductPipeline</members>
+        <members>Sales_and_Marketing_Reports/SP_Current_Month_Open_Pipeline</members>
+        <members>Sales_and_Marketing_Reports/Sales_Exec</members>
+        <members>Sales_and_Marketing_Reports/Sales_Exec_Bookings_Trend</members>
+        <members>Sales_and_Marketing_Reports/Sales_Exec_Closed_Deals_QTD</members>
+        <members>Sales_and_Marketing_Reports/Sales_Exec_Lost_Deals</members>
+        <members>Sales_and_Marketing_Reports/Sales_Exec_Open_Deals</members>
+        <members>Sales_and_Marketing_Reports/Sales_Exec_Open_Pipeline</members>
+        <members>Sales_and_Marketing_Reports/Sales_Exec_Open_Pipeline_next_90_days</members>
+        <members>Sales_and_Marketing_Reports/Sales_Exec_Top_Closed_Deals</members>
+        <members>Sales_and_Marketing_Reports/Sales_Manager_Closed_Deals</members>
+        <members>Sales_and_Marketing_Reports/Sales_Manager_Open_Opportunities</members>
+        <members>Sales_and_Marketing_Reports/Sales_Manager_Open_Pipeline</members>
+        <members>Sales_and_Marketing_Reports/Sales_Manager_Pipeline_Next_90_days</members>
+        <members>Sales_and_Marketing_Reports/Sales_Person_Activities_Completed</members>
+        <members>Sales_and_Marketing_Reports/Sales_Person_Activity</members>
+        <members>Sales_and_Marketing_Reports/Sales_Person_MTD_Sales</members>
+        <members>Sales_and_Marketing_Reports/Sales_Person_Open_Pipeline_by_stage</members>
+        <members>Service_Dashboards_Reports/Age_of_Cases_Currently_Open_by_Type</members>
+        <members>Service_Dashboards_Reports/Aged_Cases_by_Account</members>
+        <members>Service_Dashboards_Reports/Aged_Cases_by_Agent</members>
+        <members>Service_Dashboards_Reports/Average_Case_Resolution_Time_1</members>
+        <members>Service_Dashboards_Reports/Average_Case_Resolution_Time_MTD</members>
+        <members>Service_Dashboards_Reports/Avg_Case_Resolution_Time_MTD_by_Agen</members>
+        <members>Service_Dashboards_Reports/Case_Resolution_Time_MTD_by_Origin</members>
+        <members>Service_Dashboards_Reports/Cases_Closed_MTD</members>
+        <members>Service_Dashboards_Reports/Cases_Closed_MTD_by_Agent</members>
+        <members>Service_Dashboards_Reports/Cases_Created_MTD</members>
+        <members>Service_Dashboards_Reports/Cases_Currently_Open</members>
+        <members>Service_Dashboards_Reports/Cases_Currently_Open_by_Account</members>
+        <members>Service_Dashboards_Reports/Cases_Currently_Open_by_Agent</members>
+        <members>Service_Dashboards_Reports/Cases_Currently_Open_by_Origin</members>
+        <members>Service_Dashboards_Reports/Cases_Currently_Open_by_Priority</members>
+        <members>Service_Dashboards_Reports/Cases_Currently_Open_by_Type</members>
+        <members>Service_Dashboards_Reports/Cases_by_Origin</members>
+        <members>Service_Dashboards_Reports/Cases_by_Origin_and_Open_Status</members>
+        <members>Service_Dashboards_Reports/Cases_by_Priority</members>
+        <members>Service_Dashboards_Reports/Cases_by_Type_and_Open_Status</members>
+        <members>Service_Dashboards_Reports/High_Priority_Open_Cases_by_Account</members>
+        <members>Service_Dashboards_Reports/Top_10_Cases_by_Age</members>
+        <members>Service_Dashboards_Reports/Trend_of_Case_Resolution_Time</members>
+        <members>Service_Dashboards_Reports/Trend_of_Cases_Closed</members>
+        <members>Service_Dashboards_Reports/Trend_of_Cases_Created</members>
+        <members>unfiled$public/All_EPAcce_Opportunities_Report_Sam_LGP</members>
+        <members>unfiled$public/All_NPD_Opportunities_Report_Sample_CTt</members>
+        <members>unfiled$public/All_Opportunities_Amount_Sample_Kqb</members>
+        <members>unfiled$public/All_Opportunities_Region_Wise_LpM</members>
+        <members>unfiled$public/All_Opportunities_Report_Account_Wise_jcB</members>
+        <members>unfiled$public/All_Opportunities_Report_Country_Wise_Iy4</members>
+        <members>unfiled$public/CP_Sales_Performance_Top_Accounts_hdD</members>
+        <members>unfiled$public/Campaign_Lead_Reports_5XJ</members>
+        <members>unfiled$public/Contacts_for_Campaigns_cAT</members>
+        <members>unfiled$public/Conversion_Rate</members>
+        <members>unfiled$public/Dummy_Influence_report_Kwf</members>
+        <members>unfiled$public/KPI_MTD_Open_Opportunities_JlK</members>
+        <members>unfiled$public/Lead_LoB_wise_report_Qt0</members>
+        <members>unfiled$public/Lead_Source_wise_report_SUm</members>
+        <members>unfiled$public/Leads_by_Users_esn</members>
+        <members>unfiled$public/Leads_by_type_wise_report_EmT</members>
+        <members>unfiled$public/MTD_New_Leads_Generated_by_Sales_Team_oW2</members>
+        <members>unfiled$public/MTD_Opportunity_win_loss_reason_F2k</members>
+        <members>unfiled$public/NPD_Closed_Won_Opptys_By_Mon_spJ</members>
+        <members>unfiled$public/New_Accounts_Report_bLL</members>
+        <members>unfiled$public/New_Accounts_Report_eSb</members>
+        <members>unfiled$public/New_Accounts_Report_mKB</members>
+        <members>unfiled$public/New_Leads_Report_Of5</members>
+        <members>unfiled$public/New_Opportunities_Report_5J5</members>
+        <members>unfiled$public/New_Opportunities_Report_5JB</members>
+        <members>unfiled$public/New_Opportunities_Report_OoQ</members>
+        <members>unfiled$public/New_Opportunities_Report_SOf</members>
+        <members>unfiled$public/New_Opportunities_Report_Sample_v4v</members>
+        <members>unfiled$public/New_Opportunities_Sanjay_k0z</members>
+        <members>unfiled$public/New_Report_4EG</members>
+        <members>unfiled$public/New_Report_YYO</members>
+        <members>unfiled$public/New_Users_Report_8hV</members>
+        <members>unfiled$public/Opportunities_Pipeline</members>
+        <members>unfiled$public/Opportunities_by_Users_8pG</members>
+        <members>unfiled$public/Opportunities_without_Account_Je9</members>
+        <members>unfiled$public/Opportunities_without_LOB_closed_Amount_mQo</members>
+        <members>unfiled$public/Opportunity_Amount_by_Stage_Sample</members>
+        <members>unfiled$public/Opportunity_Competitor_with_Account</members>
+        <members>unfiled$public/Opportunity_win_loss_reason_jSG</members>
+        <members>unfiled$public/Products_Report_TTy</members>
+        <members>unfiled$public/Products_Report_nmv</members>
+        <members>unfiled$public/Report_Login_Leaderboard_last_30_days_lyP</members>
+        <members>unfiled$public/Report_Users_Logged_In_30_days_sUR</members>
+        <members>unfiled$public/SampleReportActiveUsers</members>
+        <members>unfiled$public/SampleReportCasesStatusbyRep</members>
+        <members>unfiled$public/SampleReportClosedSales</members>
+        <members>unfiled$public/SampleReportCompletedActivities</members>
+        <members>unfiled$public/SampleReportCustomReportsbyUser</members>
+        <members>unfiled$public/SampleReportDocumentLibrary</members>
+        <members>unfiled$public/SampleReportLastModifiedBy</members>
+        <members>unfiled$public/SampleReportLeadsbyLeadSource</members>
+        <members>unfiled$public/SampleReportLoginLeaderboard</members>
+        <members>unfiled$public/SampleReportLoginWallofShame</members>
+        <members>unfiled$public/SampleReportMonthtoDateTrending</members>
+        <members>unfiled$public/SampleReportOpenCasesByPriority</members>
+        <members>unfiled$public/SampleReportOpenDeals</members>
+        <members>unfiled$public/SampleReportPipelineByCloseMonth</members>
+        <members>unfiled$public/SampleReportPipelineHistory</members>
+        <members>unfiled$public/SampleReportSalesLeaderboard</members>
+        <members>unfiled$public/SampleReportSalesPipelinebyStage</members>
+        <members>unfiled$public/SampleReportSolutionsAdded</members>
+        <members>unfiled$public/SampleReportTopAccounts</members>
+        <members>unfiled$public/SampleReportUsersLoggedIn</members>
+        <members>unfiled$public/SampleReportofAccounts</members>
+        <members>unfiled$public/SampleReportofCases</members>
+        <members>unfiled$public/SampleReportofContacts</members>
+        <members>unfiled$public/SampleReportofDocuments</members>
+        <members>unfiled$public/SampleReportofLeads</members>
+        <members>unfiled$public/SampleReportofOpenTasks</members>
+        <members>unfiled$public/SampleReportofOpportunities</members>
+        <members>unfiled$public/SampleReportofReports</members>
+        <members>unfiled$public/SampleReportofSolutions</members>
+        <members>unfiled$public/SampleReportofTasksandActivities</members>
+        <members>unfiled$public/SampleReportsLeadsbyStatus</members>
+        <members>unfiled$public/Users_Not_Logged_In_30_days_brT</members>
+        <members>unfiled$public/YTD_All_Opportunities_Report_AccountWise_B5V</members>
+        <members>unfiled$public/flow_orchestration_log_ootb_report_two_four_eight</members>
+        <members>unfiled$public/flow_orchestration_run_ootb_report_two_four_eight</members>
+        <members>unfiled$public/flow_orchestration_stage_run_ootb_report_two_four_eight</members>
+        <members>unfiled$public/flow_orchestration_step_run_ootb_report_two_four_eight</members>
+        <members>unfiled$public/flow_orchestration_work_item_ootb_report_two_four_eight</members>
+        <members>unfiled$public/flow_screen_prebuilt_report</members>
+        <members>unfiled$public/of_Accounts_tob</members>
+        <name>Report</name>
+    </types>
+    <types>
+        <members>Activities</members>
+        <members>Getting_Started_Pilot_Dashboards</members>
+        <members>PGPUSA</members>
+        <members>PublicFolder</members>
+        <members>Sales_and_Marketing_Dashboards</members>
+        <members>Service_Dashboards</members>
+        <name>DashboardFolder</name>
+    </types>
+    <types>
+        <members>Activities/NonA360EacDashboard</members>
+        <members>Getting_Started_Pilot_Dashboards/Best_Practices_Dashboard61211</members>
+        <members>PGPUSA/TRFjoqfBuvWWxrthbzxHqsOOyAlqGg</members>
+        <members>PGPUSA/rOaJQfpzwZLOsNMcjMQYbSUoEhGxRw</members>
+        <members>PGPUSA/rOaJQfpzwZLOsNMcjMQYbSUoEhGxRw1</members>
+        <members>PublicFolder/AdoptionDashboard1</members>
+        <members>PublicFolder/Best_Practices_Dashboard613111</members>
+        <members>PublicFolder/LihrktpbPBHCvSIecIomZlUVcCoyio1</members>
+        <members>Sales_and_Marketing_Dashboards/Best_Practice_Leads_Dashboard</members>
+        <members>Sales_and_Marketing_Dashboards/Best_Practices_Dashboard6</members>
+        <members>Service_Dashboards/Agent_Supervisor_Overview</members>
+        <members>Service_Dashboards/Service_Exec_Overview</members>
+        <members>Service_Dashboards/Service_KPIs</members>
+        <name>Dashboard</name>
+    </types>
+
+    <!-- Email Templates -->
+    <types>
+        <members>*</members>
+        <name>EmailTemplate</name>
+    </types>
+    
+    <!-- Connected Apps -->
+    <!-- NOTE: 'CPQIntegrationUserApp' fails to load from this org's metadata DB
+         (server-side issue, not a manifest error) - excluded until fixed in Setup -->
+    <types>
+        <members>*</members>
+        <name>ConnectedApp</name>
+    </types>
+    
+    <!-- Static Resources -->
+    <types>
+        <members>*</members>
+        <name>StaticResource</name>
+    </types>
+    
+    <!-- Labels -->
+    <types>
+        <members>*</members>
+        <name>CustomLabel</name>
+    </types>
+    
+    <!-- Quick Actions -->
+    <!-- NOTE: retrieve fails with "You do not have the proper permissions to
+         access QuickAction" - your user needs additional org permissions, or
+         list specific QuickAction members you do have access to below -->
+    <types>
+        <members>*</members>
+        <name>QuickAction</name>
+    </types>
+    
+    <!-- Record Types -->
+    <types>
+        <members>*</members>
+        <name>RecordType</name>
+    </types>
+    
+    <!-- Business Processes -->
+    <types>
+        <members>*</members>
+        <name>BusinessProcess</name>
+    </types>
+    
+    <!-- Settings -->
+    <types>
+        <members>*</members>
+        <name>Settings</name>
+    </types>
+    
+    <!-- Letterhead -->
+    <types>
+        <members>*</members>
+        <name>Letterhead</name>
+    </types>
+    
+    <!-- Documents -->
+    <types>
+        <members>*</members>
+        <name>Document</name>
+    </types>
+    
+    <!-- Translations -->
+    <!-- NOTE: Translation Workbench is not enabled in this org - removed -->
+
+    <version>61.0</version>
+</Package>

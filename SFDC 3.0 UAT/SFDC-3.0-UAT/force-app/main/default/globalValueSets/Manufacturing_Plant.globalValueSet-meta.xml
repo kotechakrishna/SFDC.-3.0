@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>9110</fullName>
+        <default>false</default>
+        <label>Ansa Decoglass Pvt. Ltd. - HO</label>
+    </customValue>
+    <customValue>
+        <fullName>9120</fullName>
+        <default>false</default>
+        <label>Ansa Decoglass Pvt Ltd. Unit-1</label>
+    </customValue>
+    <customValue>
+        <fullName>9130</fullName>
+        <default>false</default>
+        <label>Ansa Decoglass Pvt Ltd. Unit-2</label>
+    </customValue>
+    <customValue>
+        <fullName>9140</fullName>
+        <default>false</default>
+        <label>Ansa Decoglass Pvt Ltd. Unit-3</label>
+    </customValue>
+    <customValue>
+        <fullName>9150</fullName>
+        <default>false</default>
+        <label>Ansa Decoglass Pvt Ltd. Unit-4</label>
+    </customValue>
+    <customValue>
+        <fullName>5110</fullName>
+        <default>false</default>
+        <label>PGP EU PLANT</label>
+    </customValue>
+    <customValue>
+        <fullName>2120</fullName>
+        <default>false</default>
+        <label>PGP GLASS CEYLON PLC (2120)</label>
+    </customValue>
+    <customValue>
+        <fullName>2130</fullName>
+        <default>false</default>
+        <label>PGP GLASS CEYLON PLC (2130)</label>
+    </customValue>
+    <customValue>
+        <fullName>2140</fullName>
+        <default>false</default>
+        <label>PGP GLASS CEYLON PLC (2140)</label>
+    </customValue>
+    <customValue>
+        <fullName>2150</fullName>
+        <default>false</default>
+        <label>PGP GLASS CEYLON PLC (2150)</label>
+    </customValue>
+    <customValue>
+        <fullName>2160</fullName>
+        <default>false</default>
+        <label>PGP GLASS CEYLON PLC (2160)</label>
+    </customValue>
+    <customValue>
+        <fullName>1111</fullName>
+        <default>false</default>
+        <label>PGP Glass Limited</label>
+    </customValue>
+    <customValue>
+        <fullName>1110</fullName>
+        <default>false</default>
+        <label>PGP GLASS PVT LTD</label>
+    </customValue>
+    <customValue>
+        <fullName>1150</fullName>
+        <default>false</default>
+        <label>PGP GLASS PVT LTD - BADDI</label>
+    </customValue>
+    <customValue>
+        <fullName>1130</fullName>
+        <default>false</default>
+        <label>PGP GLASS PVT LTD - JAMBUSAR</label>
+    </customValue>
+    <customValue>
+        <fullName>1190</fullName>
+        <default>false</default>
+        <label>PGP GLASS PVT LTD- JAMMU</label>
+    </customValue>
+    <customValue>
+        <fullName>1120</fullName>
+        <default>false</default>
+        <label>PGP GLASS PVT LTD - KOSAMBA</label>
+    </customValue>
+    <customValue>
+        <fullName>1160</fullName>
+        <default>false</default>
+        <label>PGP GLASS PVT LTD - PAONTA SHB</label>
+    </customValue>
+    <customValue>
+        <fullName>1170</fullName>
+        <default>false</default>
+        <label>PGP GLASS PVT LTD - ROORKEE</label>
+    </customValue>
+    <customValue>
+        <fullName>1175</fullName>
+        <default>false</default>
+        <label>PGP GLASS PVT LTD- RUDRAPUR</label>
+    </customValue>
+    <customValue>
+        <fullName>1180</fullName>
+        <default>false</default>
+        <label>PGP GLASS PVT LTD - SILIGURI</label>
+    </customValue>
+    <customValue>
+        <fullName>1140</fullName>
+        <default>false</default>
+        <label>PGP GLASS PVT LTD - VADODARA</label>
+    </customValue>
+    <customValue>
+        <fullName>4160</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC - CALIFORNIA</label>
+    </customValue>
+    <customValue>
+        <fullName>4130</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC - DECORA</label>
+    </customValue>
+    <customValue>
+        <fullName>4180</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC - DIRECT</label>
+    </customValue>
+    <customValue>
+        <fullName>4143</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC - GEORGIA</label>
+    </customValue>
+    <customValue>
+        <fullName>4173</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC – HOUSTON</label>
+    </customValue>
+    <customValue>
+        <fullName>4170</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC - KENTUCKY</label>
+    </customValue>
+    <customValue>
+        <fullName>4142</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC - MARYLAND</label>
+    </customValue>
+    <customValue>
+        <fullName>4110</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC - MISSOURI</label>
+    </customValue>
+    <customValue>
+        <fullName>4141</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC - NEW HAMPSH</label>
+    </customValue>
+    <customValue>
+        <fullName>4140</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC - NEW JERSEY</label>
+    </customValue>
+    <customValue>
+        <fullName>4171</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC US01</label>
+    </customValue>
+    <customValue>
+        <fullName>4172</fullName>
+        <default>false</default>
+        <label>PGP GLASS USA INC US02</label>
+    </customValue>
+    <customValue>
+        <fullName>2110</fullName>
+        <default>false</default>
+        <label>PGP - HEAD OFFICE</label>
+    </customValue>
+    <customValue>
+        <fullName>4150</fullName>
+        <default>false</default>
+        <label>PGUI - DAYTON - CORPORATE</label>
+    </customValue>
+    <customValue>
+        <fullName>0003</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>0003</label>
+    </customValue>
+    <customValue>
+        <fullName>0001</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>0001</label>
+    </customValue>
+    <description>Global value set for manufacturing plant locations. Shared across Sample_Request__c, Sample_Manager_Mapping__c, and can be reused by other objects needing plant selection.</description>
+    <masterLabel>Manufacturing Plant</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

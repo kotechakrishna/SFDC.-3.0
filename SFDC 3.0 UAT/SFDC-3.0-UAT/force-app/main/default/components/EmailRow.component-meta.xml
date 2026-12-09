@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexComponent xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>One label and value row of a backend email card (N/A fallback, optional link, optional skip when blank).</description>
+    <label>Email Row</label>
+</ApexComponent>

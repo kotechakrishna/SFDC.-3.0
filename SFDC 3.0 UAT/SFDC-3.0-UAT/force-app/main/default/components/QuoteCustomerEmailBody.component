@@ -1,0 +1,62 @@
+<apex:component controller="QuoteApprovalEmailController" access="global">
+    <apex:attribute name="recordId" type="Id" assignTo="{!quoteId}" description="Quote sent to the customer"/>
+    <!-- Customer quote email (30-Oct-2026): summary of the quote; the Price Quotation PDF is attached by the template.
+         Customer-facing only - no reference prices, approvers or internal lead times. Wording to be replaced by the business template. -->
+    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f4f6f9;padding:16px 0;font-family:Arial,Helvetica,sans-serif;color:#1f2a37;font-size:13px">
+    <tr><td align="center">
+    <table cellpadding="0" cellspacing="0" border="0" width="680" style="background:#ffffff;border:1px solid #dde3ea">
+        <tr><td style="padding:18px 22px;border-bottom:3px solid #0176d3">
+            <div style="font-size:11px;letter-spacing:1px;color:#5b6b7d;font-weight:bold">PRICE QUOTATION</div>
+            <div style="font-size:19px;font-weight:bold;color:#0b3a6e;margin-top:4px">{!quote.Name}</div>
+            <div style="font-size:12.5px;color:#5b6b7d;margin-top:3px">Quotation #{!quote.QuoteNumber} &middot; {!quote.Account.Name}</div>
+        </td></tr>
+        <tr><td style="padding:16px 22px 4px;font-size:13px;line-height:20px">
+            Dear {!IF(ISBLANK(quote.Contact.Name), 'Customer', quote.Contact.Name)},<br/><br/>
+            Thank you for your enquiry. Please find our price quotation attached; a summary is given below.
+        </td></tr>
+        <tr><td style="padding:14px 22px 4px">
+            <div style="font-size:12px;font-weight:bold;color:#0b3a6e;letter-spacing:0.5px;margin-bottom:6px">QUOTATION SUMMARY</div>
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;font-size:12.5px">
+                <tr><td width="34%" style="padding:6px 10px;border:1px solid #e3e8ef;background:#f7f9fc;color:#5b6b7d">Currency</td><td style="padding:6px 10px;border:1px solid #e3e8ef">{!quote.CurrencyIsoCode}</td></tr>
+                <tr><td style="padding:6px 10px;border:1px solid #e3e8ef;background:#f7f9fc;color:#5b6b7d">Incoterm</td><td style="padding:6px 10px;border:1px solid #e3e8ef">{!quote.Inco_Term__c}{!IF(ISBLANK(quote.Inco_Location__c), '', ' - ' + quote.Inco_Location__c)}</td></tr>
+                <tr><td style="padding:6px 10px;border:1px solid #e3e8ef;background:#f7f9fc;color:#5b6b7d">Payment terms</td><td style="padding:6px 10px;border:1px solid #e3e8ef">{!paymentTermLabel}</td></tr>
+                <tr><td style="padding:6px 10px;border:1px solid #e3e8ef;background:#f7f9fc;color:#5b6b7d">Valid until</td><td style="padding:6px 10px;border:1px solid #e3e8ef"><apex:outputText value="{0,date,dd-MMM-yyyy}"><apex:param value="{!quote.ExpirationDate}"/></apex:outputText></td></tr>
+            </table>
+        </td></tr>
+        <tr><td style="padding:14px 22px 4px">
+            <div style="font-size:12px;font-weight:bold;color:#0b3a6e;letter-spacing:0.5px;margin-bottom:6px">PRODUCTS (PRICES PER 1,000 PCS)</div>
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;font-size:12px">
+                <tr style="background:#f7f9fc;color:#5b6b7d">
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef">#</td>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef">Product</td>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef;text-align:right">Quantity</td>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef;text-align:right">Price</td>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef;text-align:right">Line value</td>
+                </tr>
+                <apex:repeat value="{!lines}" var="l">
+                <tr>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef">{!l.num}</td>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef">{!l.product}<br/><span style="color:#6b7785;font-size:11px">{!l.materialNo}</span></td>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef;text-align:right">{!l.quantity}</td>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef;text-align:right">{!l.price}</td>
+                    <td style="padding:6px 8px;border:1px solid #e3e8ef;text-align:right">{!l.lineValue}</td>
+                </tr>
+                </apex:repeat>
+            </table>
+        </td></tr>
+        <tr><td style="padding:14px 22px 4px">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;font-size:12.5px">
+                <apex:repeat value="{!totals}" var="t">
+                <tr><td style="padding:5px 10px;border:1px solid #e3e8ef;color:#5b6b7d">{!t.label}</td><td style="padding:5px 10px;border:1px solid #e3e8ef;text-align:right">{!t.value}</td></tr>
+                </apex:repeat>
+                <tr><td style="padding:7px 10px;border:1px solid #e3e8ef;font-weight:bold">Grand total</td><td style="padding:7px 10px;border:1px solid #e3e8ef;text-align:right;font-weight:bold;color:#0b3a6e">{!grandTotal}</td></tr>
+            </table>
+        </td></tr>
+        <tr><td style="padding:16px 22px 20px;font-size:13px;line-height:20px">
+            Please refer to the attached PDF for the full specifications and terms. We look forward to your response.<br/><br/>
+            Kind regards,<br/>{!$User.FirstName} {!$User.LastName}
+        </td></tr>
+    </table>
+    </td></tr>
+    </table>
+</apex:component>

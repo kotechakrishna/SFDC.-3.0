@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Sends the cancellation email (template Sample_Request_Cancelled) to the Sample Manager when a sample request is cancelled.</description>
+        <name>SE_Send_Cancellation_Email</name>
+        <label>SE Send Cancellation Email</label>
+        <locationX>578</locationX>
+        <locationY>863</locationY>
+        <actionName>EmailServiceController</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>templateDeveloperName</name>
+            <value>
+                <stringValue>Sample_Request_Cancelled</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>toAddresses</name>
+            <value>
+                <elementReference>GET_Sample_Manager_Mapping_Cancel.Sample_Manager__r.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ccAddresses</name>
+            <value>
+                <elementReference>formula_CcEmailsCancel</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>EmailServiceController</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <description>Sends the new sample request email (template Sample_Request_New) to the Sample Manager.</description>
+        <name>SE_Send_Sample_Manager_Email</name>
+        <label>SE Send Sample Manager Email</label>
+        <locationX>402</locationX>
+        <locationY>1655</locationY>
+        <actionName>EmailServiceController</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>templateDeveloperName</name>
+            <value>
+                <stringValue>Sample_Request_New</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>toAddresses</name>
+            <value>
+                <elementReference>GET_Sample_Manager_Mapping.Sample_Manager__r.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ccAddresses</name>
+            <value>
+                <elementReference>formula_CcEmails</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>EmailServiceController</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <description>Sends the dispatch confirmation email (template Sample_Request_Dispatched) to the Requester when a sample request status transitions to Dispatched.</description>
+        <name>SEND_Dispatch_Email</name>
+        <label>SEND Dispatch Email</label>
+        <locationX>1282</locationX>
+        <locationY>755</locationY>
+        <actionName>EmailServiceController</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>templateDeveloperName</name>
+            <value>
+                <stringValue>Sample_Request_Dispatched</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>toAddresses</name>
+            <value>
+                <elementReference>GET_Requester_User_Dispatch.Email</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>EmailServiceController</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>61.0</apiVersion>
+    <customErrors>
+        <description>This element is used to display error.</description>
+        <name>Display_Error</name>
+        <label>Display Error</label>
+        <locationX>1370</locationX>
+        <locationY>647</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>Checks whether the record was created or updated. Uses $Record__Prior to determine context.</description>
+        <name>CHECK_Create_Or_Update</name>
+        <label>CHECK Create Or Update</label>
+        <locationX>534</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Status_Is_Requested_Update</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Update</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Is_Create</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CHECK_Status_Is_Requested_Create</targetReference>
+            </connector>
+            <label>Create</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether a Sample Manager Mapping record was found for the plant and has a valid email address.</description>
+        <name>CHECK_Manager_Found</name>
+        <label>CHECK Manager Found</label>
+        <locationX>534</locationX>
+        <locationY>1547</locationY>
+        <defaultConnectorLabel>No Manager Found</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Has_Manager_Email</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Sample_Manager_Mapping</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GET_Sample_Manager_Mapping.Sample_Manager__r.Email</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SE_Send_Sample_Manager_Email</targetReference>
+            </connector>
+            <label>Manager Email Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether a Sample Manager Mapping record was found for the plant for cancellation notification.</description>
+        <name>CHECK_Manager_Found_Cancel</name>
+        <label>CHECK Manager Found - Cancel</label>
+        <locationX>710</locationX>
+        <locationY>755</locationY>
+        <defaultConnectorLabel>No Manager Found</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Has_Manager_Email_Cancel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Sample_Manager_Mapping_Cancel</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GET_Sample_Manager_Mapping_Cancel.Sample_Manager__r.Email</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SE_Send_Cancellation_Email</targetReference>
+            </connector>
+            <label>Manager Email Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>On create, checks if the new record has Status equal to Requested to trigger email notification.</description>
+        <name>CHECK_Status_Is_Requested_Create</name>
+        <label>CHECK Status Is Requested - Create</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Not Requested</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Create_Status_Requested</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Requested</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Sample_Manager_Mapping</targetReference>
+            </connector>
+            <label>Status Is Requested</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>On update, checks if the Status was changed to Requested or Cancelled from a different value.</description>
+        <name>CHECK_Status_Is_Requested_Update</name>
+        <label>CHECK Status Changed - Update</label>
+        <locationX>1018</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>No Relevant Status Change</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Update_Status_Requested</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Requested</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Requested</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Sample_Manager_Mapping</targetReference>
+            </connector>
+            <label>Status Changed To Requested</label>
+        </rules>
+        <rules>
+            <name>CHECK_Update_Status_Cancelled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Cancelled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Cancelled</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Sample_Manager_Mapping_Cancel</targetReference>
+            </connector>
+            <label>Status Changed To Cancelled</label>
+        </rules>
+        <rules>
+            <name>CHECK_Update_Status_Dispatched</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Dispatched</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Dispatched</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Requester_User_Dispatch</targetReference>
+            </connector>
+            <label>Status Changed To Dispatched</label>
+        </rules>
+    </decisions>
+    <description>Record-triggered after save flow on Sample_Request__c. Sends an email notification to the designated Sample Manager when a sample request status is set to Requested or Cancelled. Looks up the manager email from Sample_Manager_Mapping__c based on the Plant field. CCs the requester and any additional email addresses.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Builds the CC email list combining the requester email and any additional emails from the record.</description>
+        <name>formula_CcEmails</name>
+        <dataType>String</dataType>
+        <expression>IF(!ISBLANK({!GET_Requester_User.Email}), {!GET_Requester_User.Email}, &apos;&apos;) &amp;
+IF(!ISBLANK({!$Record.Additional_Email__c}),
+    IF(!ISBLANK({!GET_Requester_User.Email}), &apos;,&apos;, &apos;&apos;) &amp; {!$Record.Additional_Email__c},
+    &apos;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <description>Builds the CC email list for cancellation combining the requester email and any additional emails.</description>
+        <name>formula_CcEmailsCancel</name>
+        <dataType>String</dataType>
+        <expression>IF(!ISBLANK({!GET_Requester_User_Cancel.Email}), {!GET_Requester_User_Cancel.Email}, &apos;&apos;) &amp;
+IF(!ISBLANK({!$Record.Additional_Email__c}),
+    IF(!ISBLANK({!GET_Requester_User_Cancel.Email}), &apos;,&apos;, &apos;&apos;) &amp; {!$Record.Additional_Email__c},
+    &apos;&apos;)</expression>
+    </formulas>
+    <interviewLabel>Sample Request After Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sample Request After Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Retrieves the email address of the user who requested the sample (Requested_By__c) for CC on the notification email.</description>
+        <name>GET_Requester_User</name>
+        <label>GET Requester User Email</label>
+        <locationX>534</locationX>
+        <locationY>1439</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_Manager_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Requested_By__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Email</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves the email address of the user who requested the sample for CC on the cancellation notification email.</description>
+        <name>GET_Requester_User_Cancel</name>
+        <label>GET Requester User Email - Cancel</label>
+        <locationX>710</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_Manager_Found_Cancel</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Requested_By__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Email</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves the Requester user Email and Name for the dispatch confirmation email.</description>
+        <name>GET_Requester_User_Dispatch</name>
+        <label>GET Requester User - Dispatch</label>
+        <locationX>1282</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>SEND_Dispatch_Email</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Requested_By__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Email</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves the Sample Manager Mapping record for the plant specified on the sample request. Only queries the Sample_Manager_Email__c field.</description>
+        <name>GET_Sample_Manager_Mapping</name>
+        <label>GET Sample Manager Mapping</label>
+        <locationX>534</locationX>
+        <locationY>1331</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GET_Requester_User</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Manufacturing_Plant__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Plant__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User_Matrix__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Sample_Manager__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves the Sample Manager Mapping record for the plant for cancellation notification.</description>
+        <name>GET_Sample_Manager_Mapping_Cancel</name>
+        <label>GET Sample Manager Mapping - Cancel</label>
+        <locationX>710</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GET_Requester_User_Cancel</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Manufacturing_Plant__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Plant__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User_Matrix__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Sample_Manager__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>408</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>CHECK_Create_Or_Update</targetReference>
+        </connector>
+        <filterFormula>NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Samples_Flow__c})</filterFormula>
+        <object>Sample_Request__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

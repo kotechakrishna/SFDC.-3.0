@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Quote_Approval_Alert</fullName>
+        <description>Quote Approval Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>poonam141194@gmail.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Quote_Approved_Template_for_Requester</template>
+    </alerts>
+    <alerts>
+        <fullName>Quote_Rejection_Alert</fullName>
+        <description>Quote Rejection Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>poonam141194@gmail.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Quote_Rejection_Template_for_Requester</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Approved</fullName>
+        <field>Status</field>
+        <literalValue>Costing Pricing Approved</literalValue>
+        <name>Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Callback</fullName>
+        <field>Status</field>
+        <literalValue>Draft</literalValue>
+        <name>Callback</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Costing_Pricing_Rejected</fullName>
+        <field>Status</field>
+        <literalValue>Costing Pricing Rejected</literalValue>
+        <name>Update Status to Costing Pricing Reject</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Rejected_by_HOD</fullName>
+        <field>Status</field>
+        <literalValue>Costing Pricing Rejected</literalValue>
+        <name>Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Approved_On</fullName>
+        <description>[NEW - Configure Quote] Quote approval dates (19-Oct-2026).</description>
+        <field>Approved_On__c</field>
+        <formula>NOW()</formula>
+        <name>Set Approved On</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Rejected_On</fullName>
+        <description>[NEW - Configure Quote] Quote approval dates (19-Oct-2026).</description>
+        <field>Rejected_On__c</field>
+        <formula>NOW()</formula>
+        <name>Set Rejected On</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Submitted_On</fullName>
+        <description>[NEW - Configure Quote] Quote approval dates (19-Oct-2026).</description>
+        <field>Submitted_On__c</field>
+        <formula>NOW()</formula>
+        <name>Set Submitted On</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Quote_Status_Rejection</fullName>
+        <field>Status</field>
+        <literalValue>Costing Pricing Rejected</literalValue>
+        <name>Update Quote Status Rejection</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status</fullName>
+        <field>Status</field>
+        <literalValue>Costing Pricing Approved</literalValue>
+        <name>Update Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_To_Draft</fullName>
+        <field>Status</field>
+        <literalValue>Draft</literalValue>
+        <name>Update Status To Draft</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_To_Rejected</fullName>
+        <field>Status</field>
+        <literalValue>Costing Pricing Rejected</literalValue>
+        <name>Update Status To Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_Costing_Pricing_Approve</fullName>
+        <field>Status</field>
+        <literalValue>Costing Pricing Approved</literalValue>
+        <name>Update Status to Costing Pricing Approve</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_Costing_Pricing_Reject</fullName>
+        <field>Status</field>
+        <literalValue>Costing Pricing Rejected</literalValue>
+        <name>Update Status to Costing Pricing Rejecte</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_Costing_Pricing_Rejecte</fullName>
+        <field>Status</field>
+        <literalValue>Costing Pricing Rejected</literalValue>
+        <name>Update Status to Costing Pricing Rejecte</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_Under_Review</fullName>
+        <field>Status</field>
+        <literalValue>Under Review</literalValue>
+        <name>Update Status to Under Review</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_Under_ReviewV1</fullName>
+        <field>Status</field>
+        <literalValue>Under Review</literalValue>
+        <name>Update Status to Under Review</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>update_status_under_review</fullName>
+        <field>Status</field>
+        <literalValue>Under Review</literalValue>
+        <name>update status under review</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <tasks>
+        <fullName>Quote_Approved_by_LOB_1</fullName>
+        <assignedToType>owner</assignedToType>
+        <description>[NEW - Configure Quote] Logs on the Quote activity history when LOB Approver 1 approves (sequential approval, 02-Nov-2026).</description>
+        <dueDateOffset>0</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Completed</status>
+        <subject>Quote approved by LOB Approver 1</subject>
+    </tasks>
+    <tasks>
+        <fullName>Quote_Approved_by_LOB_2</fullName>
+        <assignedToType>owner</assignedToType>
+        <description>[NEW - Configure Quote] Logs on the Quote activity history when LOB Approver 2 approves (sequential approval, 02-Nov-2026).</description>
+        <dueDateOffset>0</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Completed</status>
+        <subject>Quote approved by LOB Approver 2</subject>
+    </tasks>
+    <tasks>
+        <fullName>Quote_Approved_by_LOB_3</fullName>
+        <assignedToType>owner</assignedToType>
+        <description>[NEW - Configure Quote] Logs on the Quote activity history when LOB Approver 3 approves (sequential approval, 02-Nov-2026).</description>
+        <dueDateOffset>0</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Completed</status>
+        <subject>Quote approved by LOB Approver 3</subject>
+    </tasks>
+</Workflow>

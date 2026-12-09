@@ -1,0 +1,284 @@
+<template>
+    <div class="page">
+        <!-- header -->
+        <div class="topbar">
+            <div class="titlewrap">
+                <span class="title">Configure Quote</span>
+                <span class="region-badge">{regionLabel}</span>
+            </div>
+            <div class="headmeta">
+                <div class="meta"><span class="k">Quote</span><span class="v">{quoteNumber}</span></div>
+                <div class="meta"><span class="k">Customer</span><span class="v">{accountName}</span></div>
+                <div class="meta"><span class="k">Status</span><span class="v">{status}</span></div>
+            </div>
+            <div class="actions">
+                <button type="button" class="btn ghost" onclick={handleBack}>&larr; Back</button>
+                <button type="button" class="btn" onclick={openPreview}>Preview PDF</button>
+                <button type="button" class="btn" onclick={openSend}>Send</button>
+            </div>
+        </div>
+
+        <template if:true={wrongRegion}>
+            <div class="warn">This quote's region is <b>{regionLabel}</b>, not US/Canada — the US screen is intended for US/Canada quotes.</div>
+        </template>
+        <template if:true={error}>
+            <div class="warn">Could not load the quote. Please reopen from the Quote record.</div>
+        </template>
+        <!-- BA review #13.6: approved / under review / sent quotes are read-only -->
+        <template if:true={isLocked}>
+            <div class="locked">&#128274; {lockMessage}</div>
+        </template>
+        <!-- BA review #13.4: never let a failed tier load be saved over the real tiers -->
+        <template if:true={tiersError}>
+            <div class="warn err">{tiersError}</div>
+        </template>
+
+        <!-- UFRS-24: Customer AQL document check -->
+        <template if:true={aqlWarn}>
+            <div class="warn">AQL is <b>Customer</b>, but no <b>Customer AQL</b> document is attached to the account. Upload the customer's AQL document (type “Customer AQL”) on the Account before this quote goes out.</div>
+        </template>
+        <template if:true={aqlHasFile}>
+            <div class="aqlfile">
+                <span class="info" title="The customer's AQL document on the account">&#9432;</span>
+                <button type="button" class="linklike" onclick={handleOpenAqlFile}>{aqlFileLabel}</button>
+            </div>
+        </template>
+
+        <!-- card grid -->
+        <template for:each={layoutRows} for:item="lrow">
+            <div key={lrow.key} class={lrow.rowClass}>
+                <template for:each={lrow.cards} for:item="card">
+                    <div key={card.key} class={card.cardClass}>
+                        <div class="card-head">
+                            <span class="card-title">{card.title}</span>
+                        </div>
+
+                        <!-- BA review #8: centred product banner; specification appears on hover / focus only -->
+                        <template if:true={card.isGlass}>
+                            <template if:true={card.hasProduct}>
+                                <div class="prodline">
+                                    <span class="phwrap" tabindex="0" aria-label={card.productName}>
+                                        <span class="pname has-info">{card.productName}</span>
+                                        <span class="pcode">{card.productCode}</span>
+                                        <template if:true={card.hasSpec}>
+                                            <span class="pop" role="tooltip">
+                                                <span class="pop-h">Material specification</span>
+                                                <span class="pop-title">{card.productName}</span>
+                                                <span class="pop-grid">
+                                                    <template for:each={card.spec} for:item="sp">
+                                                        <span key={sp.uid} class="pop-r"><span class="pop-l">{sp.label}</span><span class="pop-v">{sp.value}</span></span>
+                                                    </template>
+                                                </span>
+                                            </span>
+                                        </template>
+                                    </span>
+                                    <template if:true={card.hasSpec}>
+                                        <span class="prodhint">hover for specification</span>
+                                    </template>
+                                </div>
+                            </template>
+                        </template>
+
+                        <!-- field card: India-style "label box | value box" units (BA review #3) -->
+                        <template if:true={card.isField}>
+                            <div class="card-body">
+                                <template for:each={card.cells} for:item="cell">
+                                    <div key={cell.key} class={cell.cellClass}>
+                                        <div class="cell-label">
+                                            <span class="lbl-text">{cell.label}</span>
+                                            <span class="lbl-icons">
+                                                <template if:true={cell.lock}><span class="lock" title="Segment-head only">&#128274;</span></template>
+                                                <template if:true={cell.hasHelp}><span class="info" title={cell.help}>&#9432;</span></template>
+                                            </span>
+                                        </div>
+                                        <div class="cell-v">
+                                            <template if:true={cell.isText}>
+                                                <input type="text" class={cell.boxClass} value={cell.value} title={cell.value}
+                                                    placeholder={cell.placeholder} aria-label={cell.label}
+                                                    data-key={cell.key} data-scope={cell.scope} oninput={handleInput} />
+                                            </template>
+                                            <template if:true={cell.isTextarea}>
+                                                <textarea class={cell.boxClass} value={cell.value} placeholder={cell.placeholder} aria-label={cell.label}
+                                                    data-key={cell.key} data-scope={cell.scope} oninput={handleInput}></textarea>
+                                            </template>
+                                            <template if:true={cell.isRead}>
+                                                <span class={cell.textClass}>{cell.text}</span>
+                                            </template>
+                                            <template if:true={cell.isCalc}>
+                                                <span class={cell.textClass}>{cell.text}</span>
+                                            </template>
+                                            <!-- 04-Dec-2026 UAT: competitor saves with the main Save; add a new one inline -->
+                                            <template if:true={cell.isCompetitor}>
+                                                <template if:false={newCompOpen}>
+                                                    <div class="pickrow">
+                                                        <template if:true={cell.hasCompOptions}>
+                                                            <div class="sel picker">
+                                                                <span class={cell.selTextClass}>{cell.selectedLabel}</span>
+                                                                <span class="caret" aria-hidden="true">&#9662;</span>
+                                                                <select class="sel-native" aria-label="Competitor" title={cell.selectedLabel} onchange={handleCompetitorSelect}>
+                                                                    <template for:each={cell.compOptions} for:item="o">
+                                                                        <option key={o.key} value={o.value} selected={o.selected}>{o.label}</option>
+                                                                    </template>
+                                                                </select>
+                                                            </div>
+                                                        </template>
+                                                        <template if:true={cell.noCompOptions}>
+                                                            <span class="cell-val muted picker">No competitors on the opportunity yet</span>
+                                                        </template>
+                                                        <button type="button" class="btn sm" onclick={openNewCompetitor}>+ New competitor</button>
+                                                    </div>
+                                                </template>
+                                                <template if:true={newCompOpen}>
+                                                    <div class="pickrow">
+                                                        <lightning-record-picker class="picker" label="Competitor company" variant="label-hidden"
+                                                            placeholder="Search competitor company…" object-api-name="Competitor__c"
+                                                            onchange={handleNewCompMaster}></lightning-record-picker>
+                                                        <input type="text" class="inp" placeholder="Country of origin" aria-label="Country of origin"
+                                                            value={newComp.origin} oninput={handleNewCompOrigin} />
+                                                        <button type="button" class="btn sm" onclick={cancelNewCompetitor}>Cancel</button>
+                                                    </div>
+                                                    <span class="newcomp-note">Added to the opportunity when you save.</span>
+                                                </template>
+                                            </template>
+                                            <template if:true={cell.hasError}>
+                                                <span class="cell-err" role="alert">&#9888; {cell.errorText}</span>
+                                            </template>
+                                            <!-- BA review #2/#5: full option text, selected value wraps instead of being cut off -->
+                                            <template if:true={cell.isSelect}>
+                                                <div class="sel">
+                                                    <span class={cell.selTextClass}>{cell.selectedLabel}</span>
+                                                    <span class="caret" aria-hidden="true">&#9662;</span>
+                                                    <select class="sel-native" aria-label={cell.label} title={cell.selectedLabel}
+                                                        data-key={cell.key} data-scope={cell.scope} onchange={handleNativeSelect}>
+                                                        <template for:each={cell.optionList} for:item="o">
+                                                            <option key={o.key} value={o.value} selected={o.selected}>{o.label}</option>
+                                                        </template>
+                                                    </select>
+                                                </div>
+                                            </template>
+                                            <template if:true={cell.isCheckbox}>
+                                                <lightning-input type="checkbox" variant="label-hidden" label={cell.label} checked={cell.checked}
+                                                    data-key={cell.key} data-scope={cell.scope} onchange={handleCheck}></lightning-input>
+                                            </template>
+                                            <template if:true={cell.isDate}>
+                                                <lightning-input type="date" variant="label-hidden" label={cell.label} value={cell.value}
+                                                    data-key={cell.key} data-scope={cell.scope} onchange={handleDate}></lightning-input>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <!-- MOQ grid card -->
+                        <template if:true={card.isGrid}>
+                            <div class="moq-wrap">
+                                <table class="moq">
+                                    <thead>
+                                        <tr>
+                                            <template for:each={card.columns} for:item="col">
+                                                <th key={col.key} title={col.help}>{col.label}</th>
+                                            </template>
+                                            <template if:true={card.editable}><th class="t-rm"></th></template>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={card.tiers} for:item="t">
+                                            <tr key={t.uid}>
+                                                <td class="t-tier">{t.tier}</td>
+                                                <td>
+                                                    <template if:true={card.editable}>
+                                                        <input type="text" class="inp" value={t.moq} placeholder={card.moqHint} aria-label="MOQ pieces"
+                                                            data-id={t.uid} data-field="moq" oninput={handleTierInput} onchange={handleTierBlur} />
+                                                    </template>
+                                                    <template if:true={card.readOnly}><span class="t-num">{t.moqText}</span></template>
+                                                </td>
+                                                <td class="t-calc">{t.pallets}</td>
+                                                <td class="t-calc">{t.containers}</td>
+                                                <td>
+                                                    <template if:true={card.editable}>
+                                                        <input type="text" class="inp" value={t.quoted} placeholder={card.priceHint} aria-label="Quoted price per 1,000"
+                                                            data-id={t.uid} data-field="quoted" oninput={handleTierInput} />
+                                                    </template>
+                                                    <template if:true={card.readOnly}><span class="t-num">{t.quotedText}</span></template>
+                                                </td>
+                                                <td class="t-calc">{t.incl}</td>
+                                                <td class="t-calc">{t.perTon}</td>
+                                                <template if:true={card.editable}>
+                                                    <td class="t-rm"><button type="button" class="rm" data-id={t.uid} onclick={removeMoq} title="Remove tier">&times;</button></td>
+                                                </template>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="moq-foot">
+                                <template if:true={card.editable}>
+                                    <button type="button" class="addmoq" onclick={addMoq} disabled={card.addDisabled}>+ Add MOQ (max 5)</button>
+                                </template>
+                                <span class="moq-note">{card.footnote}</span>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Previous quotes & prices (UFRS-37) -->
+        <template if:true={hasPrior}>
+            <div class="cardrow cols-1">
+                <div class="card">
+                    <div class="card-head"><span class="card-title">Previous quotes (same material, this customer)</span></div>
+                    <div class="moq-wrap">
+                        <table class="moq">
+                            <thead><tr><th>Quote</th><th>Date</th><th>Status</th><th>MOQ</th><th>Price / M</th></tr></thead>
+                            <tbody>
+                                <template for:each={priorQuotes} for:item="p">
+                                    <tr key={p.uid}>
+                                        <td class="t-tier">
+                                            <template if:true={p.url}><a href={p.url} target="_blank" rel="noopener" title="Open this quote in a new tab">{p.quoteNo}</a></template>
+                                            <template if:false={p.url}>{p.quoteNo}</template>
+                                        </td>
+                                        <td>{p.date}</td>
+                                        <td>{p.status}</td>
+                                        <td class="t-calc">{p.moq}</td>
+                                        <td class="t-calc">{p.priceM}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- 04-Dec-2026 UAT: PDF preview / Send reuse the Quote's own Create Price Quotation and Send components -->
+        <template if:true={modalOpen}>
+            <section role="dialog" aria-modal="true" aria-label={modalTitle} class="slds-modal slds-fade-in-open slds-modal_large">
+                <div class="slds-modal__container">
+                    <div class="slds-modal__header">
+                        <button type="button" class="slds-button slds-button_icon slds-modal__close" title="Close" onclick={closeModals}>&times;</button>
+                        <h2 class="slds-modal__title">{modalTitle}</h2>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <template if:true={showPreview}><c-pgp-price-quotation record-id={recordId}></c-pgp-price-quotation></template>
+                        <template if:true={showSend}><c-pgp-send-quote record-id={recordId}></c-pgp-send-quote></template>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- footer actions (BA review #10: same pattern as the India screen) -->
+        <div class="footbar">
+            <template if:true={isLocked}>
+                <span class="foot-note">&#128274; Read-only — {status}</span>
+            </template>
+            <template if:false={isLocked}>
+                <template if:true={showDirty}><span class="dirty">Unsaved changes</span></template>
+                <button type="button" class="btn" onclick={handleSaveFinish} disabled={actionsDisabled}>{saveLabel}</button>
+                <button type="button" class="btn primary" onclick={handleSaveSubmit} disabled={actionsDisabled}>{submitLabel}</button>
+            </template>
+        </div>
+    </div>
+</template>

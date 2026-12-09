@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>WebsiteInquiryLeadController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Apex access for the Website Inquiry to Lead Outlook pane component. Users also need Lead create and field edit (e.g. PGP_Lead_Activity_Permission_Set); grants no object or field access.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Lead.Interested_In__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Lead.Required_Quantity__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Website Inquiry Lead</label>
+</PermissionSet>

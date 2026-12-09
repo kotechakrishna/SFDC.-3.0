@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business_Partner__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Account acting as the business partner for this partner function.</description>
+    <inlineHelpText>Select the account that acts as this partner (e.g. ship-to or bill-to account). Not used for SR, SA, A1 and CP, which use BP User instead.</inlineHelpText>
+    <label>Business Partner</label>
+    <lookupFilter>
+        <active>false</active>
+        <errorMessage>Business Partner must be an account with a SAP code.</errorMessage>
+        <filterItems>
+            <field>Account.AccountNumber</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </filterItems>
+        <infoMessage>Only accounts with a SAP code are shown.</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Partner Functions</relationshipLabel>
+    <relationshipName>Partner_Functions</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

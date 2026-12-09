@@ -1,0 +1,152 @@
+<template>
+    <div class="slds-form-element" onclick={toggleResult} data-source="lookupContainer">
+    <template if:true={showSpinner}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+    
+    <lightning-quick-action-panel header={header} style="height: 90%;" class="custom-quick-action-panel fixed-size-modal">
+        <template lwc:if={showLookup}>
+            <!-- <div class="slds-form-element" onclick={toggleResult} data-source="lookupContainer"> -->
+                <div class="slds-combobox_container slds-has-selection">
+                    <!-- <label class="slds-form-element__label" for="combobox-id-1">{label}</label> -->
+                    <div
+                        class="lookupInputContainer slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click"
+                        aria-expanded="false"
+                        aria-haspopup="listbox"
+                        role="combobox"
+                    >
+                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left-right" role="none" style="position:relative;">
+                            <div class="searchBoxWrapper slds-show">
+                                <div class="slds-form-element">
+                                    <label class="slds-form-element__label" for="text-input-id-1">{label}</label>
+                                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+                                        <lightning-icon
+                                            size="x-small"
+                                            class="slds-icon slds-input__icon slds-input__icon_right slds-icon-text-default"
+                                            icon-name="utility:search"
+                                        ></lightning-icon>
+                                        <lightning-input
+                                            type="text"
+                                            data-source="searchInputField"
+                                            onclick={toggleResult}
+                                            onchange={handleKeyChange}
+                                            onkeypress={handleKeyPress}
+                                            is-loading={isSearchLoading}
+                                            variant="label-hidden"
+                                            placeholder={placeholder}
+                                        ></lightning-input>
+                                    </div>
+                                </div>
+                            </div>
+        
+                            <!-- START - LOOKUP SELECTED RECORD PILL CONTAINER -->
+                            <div class="pillDiv slds-hide">
+                                <div class="slds-form-element">
+                                    <label class="slds-form-element__label" for="text-input-id-1">{label}</label>
+                                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+                                        <span class="slds-icon_container slds-combobox__input-entity-icon">
+                                            <lightning-icon icon-name={iconName} size="x-small" alternative-text="icon"></lightning-icon>
+                                        </span>
+                                        <label>
+                                            <input
+                                                type="text"
+                                                id="combobox-id-1"
+                                                value={selectedRecord.Name}
+                                                class="slds-input slds-combobox__input slds-combobox__input-value"
+                                                readonly
+                                            />
+                                        </label>
+                                        <button
+                                            class="slds-button slds-button_icon slds-input__icon slds-input__icon_right"
+                                            title="Remove selected option"
+                                        >
+                                            <lightning-icon
+                                                icon-name="utility:close"
+                                                size="x-small"
+                                                alternative-text="close icon"
+                                                onclick={handleRemove}
+                                                ><label>refresh</label></lightning-icon
+                                            >
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- END - LOOKUP SELECTED RECORD PILL CONTAINER -->
+                        </div>
+                        <!-- START - LOOKUP SEARCH RESULT PART-->
+                        <div
+                            style="position: absolute !important; top: 57px;"
+                            id="listbox-id-5"
+                            class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid"
+                            role="listbox"
+                        >
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={lstResult} for:item="obj">
+                                    <li key={obj.Id} role="presentation" class="slds-listbox__item">
+                                        <div 
+                                            data-recid={obj.Id}
+                                            onclick={handelSelectedRecord}
+                                            class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                            role="option"
+                                        >
+                                            <span style="pointer-events: none" class="slds-media__figure slds-listbox__option-icon">
+                                                <span class="slds-icon_container">
+                                                    <lightning-icon icon-name={iconName} size="small" alternative-text="icon"></lightning-icon>
+                                                </span>
+                                            </span>
+                                            <span style="pointer-events: none" class="slds-media__body">
+                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity">{obj.Name}</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                        <!-- END - LOOKUP SEARCH RESULT PART-->
+                    </div>
+                </div>
+            <!-- </div> -->
+        <!-- <div> -->
+        </br>
+    </br>
+            <div style="margin-left: 50PX;">
+                <lightning-input class="slds-p-vertical--medium" type="checkbox" label="Send Email Notification"
+                    name="sendNotification"
+                    checked={sendNotification}
+                    onchange={handlechange}
+                ></lightning-input>
+            </br>
+        <!-- </div> -->
+        <p>
+            The new owner will also become the owner of these records related to <strong>{ currentRecord.Name }</strong> that 
+            are owned by <strong>{ currentRecord.Owner.Name }</strong>.
+        </p>
+    </br>
+    <div class="custom-list">
+        <ul class="custom-list-ul">
+            <li class="custom-list-item">
+                <span class="custom-list-bullet">&#8226;</span> Notes and attachments
+            </li>
+            <li class="custom-list-item">
+                <span class="custom-list-bullet">&#8226;</span> Open activities
+            </li>
+        </ul>
+    </div>
+        </div>
+        </template>
+        <div slot="footer">
+            <lightning-button
+                variant="neutral"
+                label="Cancel"    
+                onclick={handleCancel}
+            ></lightning-button>
+            <lightning-button
+                variant="brand"
+                label="Save"
+                onclick={handleSave}
+                class="slds-m-left_x-small"
+            ></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+ </div>    
+</template>

@@ -1,0 +1,83 @@
+<template>
+    <div class="slds-p-around_medium">
+        <template lwc:if={loading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+
+        <template lwc:if={errorMsg}>
+            <div class="slds-box slds-box_x-small slds-theme_error slds-text-color_inverse slds-m-bottom_small">{errorMsg}</div>
+        </template>
+
+        <template lwc:if={hasInfo}>
+            <p class="slds-m-bottom_medium slds-text-body_regular">
+                Email the Price Quotation for <b>{info.quoteName}</b> (#{info.quoteNumber}) and set the status to&nbsp;<b>Presented to Customer</b>.
+            </p>
+
+            <template lwc:if={info.canSend}>
+                <!-- Recipients card -->
+                <div class="slds-box slds-box_small slds-m-bottom_medium" style="background:#fbfcfd">
+                    <div class="row"><span class="k">From</span><span class="v">{info.fromAddress}</span></div>
+                    <div class="row"><span class="k">Subject</span><span class="v">{info.subject}</span></div>
+                    <div class="sep"></div>
+                    <div class="row">
+                        <span class="k">To</span>
+                        <div class="v">
+                            <template for:each={info.toList} for:item="r">
+                                <div key={r.email} class="rcp">
+                                    <span class="nm">{r.name}</span>
+                                    <span class="rl">{r.role}</span>
+                                    <span class="em">{r.email}</span>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <template lwc:if={info.ccList.length}>
+                        <div class="row">
+                            <span class="k">Cc</span>
+                            <div class="v">
+                                <template for:each={info.ccList} for:item="r">
+                                    <div key={r.email} class="rcp">
+                                        <span class="nm">{r.name}</span>
+                                        <span class="rl">{r.role}</span>
+                                        <span class="em">{r.email}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Preview switch -->
+                <div class="slds-m-bottom_x-small">
+                    <span class="slds-text-title_caps slds-text-color_weak slds-m-right_small">Preview</span>
+                    <lightning-button-group>
+                        <lightning-button label="Email" icon-name="utility:email" variant={emailBtnVariant} onclick={showEmailPreview}></lightning-button>
+                        <lightning-button label="Quotation (PDF)" icon-name="utility:preview" variant={pdfBtnVariant} onclick={showPdfPreview}></lightning-button>
+                    </lightning-button-group>
+                </div>
+
+                <template lwc:if={previewMode}>
+                    <div data-id="preview" class="preview"></div>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_xxx-small">
+                        <template lwc:if={showEmail}>This is the email the customer and sales rep will receive. The Price Quotation is attached as a PDF.</template>
+                        <template lwc:if={showPdf}>This is the Price Quotation attached to the email.</template>
+                    </p>
+                </template>
+
+                <template lwc:if={previewError}>
+                    <div class="slds-text-body_small slds-text-color_weak slds-m-top_xxx-small">Preview unavailable ({previewError}). The quote can still be sent.</div>
+                </template>
+            </template>
+
+            <template lwc:if={info.blockReason}>
+                <div class="slds-box slds-box_x-small slds-theme_warning slds-m-bottom_small">{info.blockReason}</div>
+            </template>
+        </template>
+
+        <div class="slds-m-top_large slds-grid slds-grid_align-end">
+            <lightning-button label="Cancel" onclick={handleCancel} class="slds-m-right_x-small"></lightning-button>
+            <lightning-button variant="brand" label={sendLabel} icon-name="utility:send" onclick={handleSend}
+                              disabled={canSendDisabled} lwc:if={hasInfo}></lightning-button>
+        </div>
+    </div>
+</template>

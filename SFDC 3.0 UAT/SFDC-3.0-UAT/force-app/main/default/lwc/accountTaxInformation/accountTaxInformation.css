@@ -1,0 +1,71 @@
+:host {
+    width: 95vw !important;
+    max-width: 95vw !important;
+}
+
+.main-content {
+    min-height: 60vh;
+    overflow: visible;
+}
+
+.row-number {
+    width: 2.5rem;
+    max-width: 2.5rem;
+    text-align: center;
+}
+
+.category-col {
+    width: 5rem;
+    max-width: 5rem;
+}
+
+.name-col {
+    width: 30%;
+}
+
+.tax-number-col {
+    width: 30%;
+}
+
+.status-col {
+    width: 20%;
+    overflow: visible;
+}
+
+td {
+    vertical-align: top;
+    white-space: normal;
+    overflow: visible;
+}
+
+.filled-row {
+    background-color: #f3f3f3;
+}
+
+.country-search-container {
+    position: relative;
+}
+
+.country-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 9001;
+    max-height: 300px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.16);
+    width: 100%;
+}
+
+.country-dropdown .slds-listbox__option:hover {
+    background-color: #f3f2f2;
+    cursor: pointer;
+}
+
+.table-container {
+    min-height: 40vh;
+    overflow: visible;
+}

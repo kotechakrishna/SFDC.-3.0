@@ -1,0 +1,142 @@
+<!--
+    lwcCustomLookup.html
+    Reusable custom lookup component with standard Salesforce look-and-feel.
+    Supports single-select (pill), multi-select (pills), Apex search, static options,
+    inline search with debounce, keyboard navigation, and configurable styling.
+-->
+<template>
+    <div class={computedFormElementClass}>
+        <!-- Label -->
+        <label class="slds-form-element__label">
+            <template lwc:if={required}>
+                <abbr class="slds-required" title="required">*</abbr>
+            </template>
+            {label}
+            <template lwc:if={showHelpText}>
+                <lightning-helptext content={fieldLevelHelp}></lightning-helptext>
+            </template>
+        </label>
+
+        <div class="slds-form-element__control">
+            <div class={computedInputContainerClass}>
+                <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+
+                    <!-- Single-select: show selected pill -->
+                    <template lwc:if={isSingleSelected}>
+                        <div class="slds-input_faux slds-combobox__input slds-combobox__input-value lwc-custom-lookup-selected">
+                            <span class="slds-media slds-listbox__option_entity">
+                                <span class="slds-media__figure lwc-custom-lookup-pill-icon">
+                                    <lightning-icon icon-name={singleSelectedIcon} size="x-small"></lightning-icon>
+                                </span>
+                                <span class="slds-media__body">
+                                    <span class="slds-truncate">{singleSelectedName}</span>
+                                </span>
+                            </span>
+                            <template lwc:if={disabled}>
+                            </template>
+                            <template lwc:else>
+                                <button
+                                    class="slds-button slds-button_icon slds-input__icon slds-input__icon_right lwc-custom-lookup-clear"
+                                    title="Clear Selection"
+                                    onclick={handleClearSingle}>
+                                    <lightning-icon icon-name="utility:close" size="x-small" alternative-text="Clear"></lightning-icon>
+                                </button>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- Search input -->
+                    <template lwc:if={showInput}>
+                        <lightning-icon
+                            icon-name="utility:search"
+                            size="x-small"
+                            class="slds-input__icon slds-input__icon_right lwc-custom-lookup-search-icon">
+                        </lightning-icon>
+                        <input
+                            type="text"
+                            class="slds-input slds-combobox__input lwc-custom-lookup-input"
+                            placeholder={placeholder}
+                            value={_searchTerm}
+                            role="combobox"
+                            aria-expanded={ariaExpanded}
+                            aria-haspopup="listbox"
+                            autocomplete="off"
+                            disabled={disabled}
+                            oninput={handleInputChange}
+                            onfocus={handleInputFocus}
+                            onblur={handleInputBlur}
+                            onkeydown={handleKeyDown} />
+                    </template>
+                </div>
+
+                <!-- Dropdown results -->
+                <template lwc:if={showResults}>
+                    <div class={computedDropdownClass} role="listbox">
+                        <!-- Loading spinner -->
+                        <template lwc:if={_isLoading}>
+                            <div class="slds-align_absolute-center slds-p-around_small">
+                                <lightning-spinner alternative-text="Searching..." size="small"></lightning-spinner>
+                            </div>
+                        </template>
+
+                        <!-- No results / search error -->
+                        <template lwc:elseif={_message}>
+                            <div class="slds-p-around_small" role="status">{_message}</div>
+                        </template>
+
+                        <!-- Results list -->
+                        <template lwc:else>
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={searchResults} for:item="item">
+                                    <li key={item.id}
+                                        class="slds-listbox__item"
+                                        role="presentation">
+                                        <div class={item.itemClass}
+                                             role="option"
+                                             data-id={item.id}
+                                             onclick={handleResultClick}>
+                                            <span class="slds-media__figure slds-listbox__option-icon">
+                                                <lightning-icon icon-name={item.itemIcon} size="small"></lightning-icon>
+                                            </span>
+                                            <span class="slds-media__body">
+                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity">{item.name}</span>
+                                                <template lwc:if={item.subtitle}>
+                                                    <span class="slds-listbox__option-meta slds-listbox__option-meta_entity">{item.subtitle}</span>
+                                                </template>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Multi-select pills -->
+            <template lwc:if={multiSelect}>
+                <template lwc:if={hasSelection}>
+                    <div class="slds-listbox_selection-group slds-p-top_xxx-small">
+                        <ul class="slds-listbox slds-listbox_horizontal" role="listbox" aria-orientation="horizontal">
+                            <template for:each={_selectedRecords} for:item="pill">
+                                <li key={pill.id} class="slds-listbox-item" role="presentation">
+                                    <lightning-pill
+                                        label={pill.name}
+                                        data-id={pill.id}
+                                        onremove={handleRemovePill}>
+                                        <lightning-icon icon-name={iconName} size="x-small"></lightning-icon>
+                                    </lightning-pill>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <!-- Validation error -->
+        <template lwc:if={_showError}>
+            <div class="slds-form-element__help">{messageWhenInvalid}</div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>false</isExposed>
+    <description>New Partner Function popup (LightningModal) opened from the salesAreaPartnerFunctions list and the partnerFunctionCreate New override. Business Partner limited to accounts with a SAP code, no New Account option.</description>
+</LightningComponentBundle>

@@ -1,0 +1,56 @@
+<template>
+    <lightning-modal-header label="New Partner Function"></lightning-modal-header>
+    <lightning-modal-body>
+        <lightning-record-edit-form
+            object-api-name="Partner_Function__c"
+            onsuccess={handleSuccess}
+            onerror={handleError}>
+            <lightning-messages></lightning-messages>
+            <template lwc:if={isSaving}>
+                <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+            </template>
+            <div class="slds-grid slds-wrap slds-gutters">
+                <template lwc:if={salesAreaId}>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input-field field-name="Sales_Area__c" value={salesAreaId} disabled></lightning-input-field>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-horizontal_medium">
+                        <lightning-record-picker
+                            data-id="salesArea"
+                            label="Sales Area"
+                            placeholder="Search sales areas..."
+                            object-api-name="Sales_Area__c"
+                            display-info={salesAreaDisplayInfo}
+                            required
+                            onchange={handleSalesAreaChange}>
+                        </lightning-record-picker>
+                    </div>
+                </template>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input-field data-id="partnerFunction" field-name="Partner_Function__c" required></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-horizontal_medium">
+                    <lightning-record-picker
+                        data-id="businessPartner"
+                        label="Business Partner"
+                        value={selectedBusinessPartnerId}
+                        placeholder="Search by account name or SAP code..."
+                        object-api-name="Account"
+                        filter={businessPartnerFilter}
+                        display-info={businessPartnerDisplayInfo}
+                        matching-info={businessPartnerMatchingInfo}
+                        field-level-help="Only accounts with a SAP code are listed."
+                        required
+                        onchange={handleBusinessPartnerChange}>
+                    </lightning-record-picker>
+                </div>
+            </div>
+        </lightning-record-edit-form>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Cancel" onclick={handleCancel} disabled={isSaving} class="slds-m-right_x-small"></lightning-button>
+        <lightning-button variant="brand" label="Save" onclick={handleSave} disabled={isSaving}></lightning-button>
+    </lightning-modal-footer>
+</template>

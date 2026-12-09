@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessHoursSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <businessHours>
+        <active>true</active>
+        <default>true</default>
+        <fridayEndTime>00:00:00.000Z</fridayEndTime>
+        <fridayStartTime>00:00:00.000Z</fridayStartTime>
+        <mondayEndTime>00:00:00.000Z</mondayEndTime>
+        <mondayStartTime>00:00:00.000Z</mondayStartTime>
+        <name>Default</name>
+        <saturdayEndTime>00:00:00.000Z</saturdayEndTime>
+        <saturdayStartTime>00:00:00.000Z</saturdayStartTime>
+        <sundayEndTime>00:00:00.000Z</sundayEndTime>
+        <sundayStartTime>00:00:00.000Z</sundayStartTime>
+        <thursdayEndTime>00:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>00:00:00.000Z</thursdayStartTime>
+        <timeZoneId>America/Los_Angeles</timeZoneId>
+        <tuesdayEndTime>00:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>00:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>00:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>00:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>18:00:00.000Z</fridayEndTime>
+        <fridayStartTime>10:00:00.000Z</fridayStartTime>
+        <mondayEndTime>18:00:00.000Z</mondayEndTime>
+        <mondayStartTime>10:00:00.000Z</mondayStartTime>
+        <name>Europe</name>
+        <thursdayEndTime>18:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>10:00:00.000Z</thursdayStartTime>
+        <timeZoneId>Europe/Paris</timeZoneId>
+        <tuesdayEndTime>18:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>10:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>18:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>10:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>18:00:00.000Z</fridayEndTime>
+        <fridayStartTime>10:00:00.000Z</fridayStartTime>
+        <mondayEndTime>18:00:00.000Z</mondayEndTime>
+        <mondayStartTime>10:00:00.000Z</mondayStartTime>
+        <name>India</name>
+        <saturdayEndTime>00:00:00.000Z</saturdayEndTime>
+        <saturdayStartTime>00:00:00.000Z</saturdayStartTime>
+        <sundayEndTime>00:00:00.000Z</sundayEndTime>
+        <sundayStartTime>00:00:00.000Z</sundayStartTime>
+        <thursdayEndTime>18:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>10:00:00.000Z</thursdayStartTime>
+        <timeZoneId>Asia/Kolkata</timeZoneId>
+        <tuesdayEndTime>18:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>10:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>18:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>10:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>18:00:00.000Z</fridayEndTime>
+        <fridayStartTime>10:00:00.000Z</fridayStartTime>
+        <mondayEndTime>18:00:00.000Z</mondayEndTime>
+        <mondayStartTime>10:00:00.000Z</mondayStartTime>
+        <name>Sri Lanka</name>
+        <saturdayEndTime>00:00:00.000Z</saturdayEndTime>
+        <saturdayStartTime>00:00:00.000Z</saturdayStartTime>
+        <sundayEndTime>00:00:00.000Z</sundayEndTime>
+        <sundayStartTime>00:00:00.000Z</sundayStartTime>
+        <thursdayEndTime>18:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>10:00:00.000Z</thursdayStartTime>
+        <timeZoneId>Asia/Colombo</timeZoneId>
+        <tuesdayEndTime>18:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>10:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>18:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>10:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>18:00:00.000Z</fridayEndTime>
+        <fridayStartTime>10:00:00.000Z</fridayStartTime>
+        <mondayEndTime>18:00:00.000Z</mondayEndTime>
+        <mondayStartTime>10:00:00.000Z</mondayStartTime>
+        <name>USA</name>
+        <saturdayEndTime>00:00:00.000Z</saturdayEndTime>
+        <saturdayStartTime>00:00:00.000Z</saturdayStartTime>
+        <sundayEndTime>00:00:00.000Z</sundayEndTime>
+        <sundayStartTime>00:00:00.000Z</sundayStartTime>
+        <thursdayEndTime>18:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>10:00:00.000Z</thursdayStartTime>
+        <timeZoneId>America/Detroit</timeZoneId>
+        <tuesdayEndTime>18:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>10:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>18:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>10:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <holidays>
+        <activityDate>2024-04-11</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Additional holiday in lieu of Sinhala &amp; Tamil New Year day falling on Saturday</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-02-05</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Additional holiday in lieu of independence day falling on Sunday</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-11-01</activityDate>
+        <businessHours>Europe</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>All Saints&apos; Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-11-11</activityDate>
+        <businessHours>Europe</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Armistice 1918</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-09</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Ascension</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-08-15</activityDate>
+        <businessHours>Europe</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Assumption</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-04-23</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Bak Full Moon Poya Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-08-17</activityDate>
+        <businessHours>Sri Lanka</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Binara Full Moon  Poya  Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-11-29</activityDate>
+        <businessHours>USA</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Black Friday</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-12-25</activityDate>
+        <businessHours>Europe</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Christmas</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-25</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Christmas Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-12-25</activityDate>
+        <businessHours>Sri Lanka</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Christmas Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-12-24</activityDate>
+        <businessHours>USA</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Christmas Eve</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-10-31</activityDate>
+        <businessHours>India</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>DIWALI</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-24</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Day following Vesak Full Moon Poya Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-04-12</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Day prior to Sinhala &amp; Tamil New Year</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-01-25</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Duruthu Full Moon Poya Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-04-01</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Easter Monday</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-07-20</activityDate>
+        <businessHours>Sri Lanka</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Esala Full Moon Poya  Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-11-01</activityDate>
+        <businessHours>India</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>GUJARATI (NEW YEAR)</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-03-25</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>HOLI (DHULETI)</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-09-16</activityDate>
+        <businessHours>Sri Lanka</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Holy Prophet’s Birthday (Milad-Un-Nabi)</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-08-15</activityDate>
+        <businessHours>India</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>INDEPENDENCE DAY</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-11-15</activityDate>
+        <businessHours>Sri Lanka</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Il  Full Moon Poya  Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-07-04</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Independence Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-02-04</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Independence Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-08-26</activityDate>
+        <businessHours>India</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>JANMASHTAMI</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-06-21</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Juneteenth</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-01</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Labor Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-09-02</activityDate>
+        <businessHours>USA</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Labor Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-01</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>May Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-03-24</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Medin Full Moon Poya  Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-27</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Memorial Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-01-01</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>NEW YEAR</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-07-14</activityDate>
+        <businessHours>Europe</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>National Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-02-23</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Navam Full Moon Poya Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-01-01</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>New Year&apos;s Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-31</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>New Year’s Eve</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-08-19</activityDate>
+        <businessHours>Sri Lanka</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Nikini Full Moon Poya  Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-20</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Pentecost Monday</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-06-21</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Poson Full Moon Poya  Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-08-19</activityDate>
+        <businessHours>India</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>RAKSHABANDHAN</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-01-26</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>REPUBLIC DAY</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-13</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Sinhala &amp; Tamil New Year Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-01-15</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Tamil Thai Pongal Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-28</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Test2</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-11-26</activityDate>
+        <businessHours>USA</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Thanksgiving Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-12-14</activityDate>
+        <businessHours>Sri Lanka</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Unduvap  Full Moon  Poya  Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-10-17</activityDate>
+        <businessHours>Sri Lanka</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Vap Full Moon Poya  Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-23</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Vesak Full Moon Poya Day</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-08</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Victory 1945</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-27</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>test</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-29</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>test 3</name>
+    </holidays>
+    <holidays>
+        <activityDate>2024-05-27</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>test1</name>
+    </holidays>
+</BusinessHoursSettings>

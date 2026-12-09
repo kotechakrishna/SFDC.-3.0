@@ -1,0 +1,40 @@
+<template>
+    <lightning-quick-action-panel header="Create Revision">
+        <lightning-spinner lwc:if={busy} alternative-text="Working" size="small"></lightning-spinner>
+
+        <div lwc:if={error} class="slds-text-color_error slds-m-bottom_small">{error}</div>
+
+        <template lwc:if={loaded}>
+            <template lwc:if={eligible}>
+                <p class="slds-m-bottom_small">
+                    This creates the next revision, <b>{info.nextName}</b>, from <b>{info.quoteName}</b> &mdash;
+                    copying all {info.lineCount} line(s) and their prices.
+                </p>
+                <p class="slds-m-bottom_small">
+                    <b>{info.quoteName}</b> is kept as history and its status becomes
+                    <i>Customer Denied &middot; Negotiation</i>.
+                </p>
+                <p class="slds-m-bottom_small slds-text-color_weak">
+                    Use this only when the customer asks for a change (price, quantity, product or terms).
+                    The new revision starts in Draft and must be approved again before it is sent to the customer.
+                </p>
+                <lightning-textarea
+                    label="What did the customer ask?"
+                    required
+                    value={request}
+                    onchange={handleRequest}
+                    placeholder="e.g. 5% lower price on MOQ 2, quantity 2,500"
+                ></lightning-textarea>
+            </template>
+            <template lwc:else>
+                <p>{info.reason}</p>
+            </template>
+        </template>
+
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button lwc:if={eligible} class="slds-m-left_x-small" variant="brand" label="Create Revision"
+                onclick={handleCreate} disabled={createDisabled}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

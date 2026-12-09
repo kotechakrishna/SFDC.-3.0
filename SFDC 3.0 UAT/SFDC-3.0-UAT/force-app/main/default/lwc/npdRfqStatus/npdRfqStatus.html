@@ -1,0 +1,152 @@
+<template>
+  <lightning-card title="SAP NPD Status" icon-name="standard:product_request">
+    <div slot="actions">
+      <lightning-button-icon
+        icon-name="utility:refresh"
+        alternative-text="Refresh SAP status"
+        title="Refresh SAP status"
+        disabled={isLoading}
+        onclick={handleRefresh}
+      ></lightning-button-icon>
+    </div>
+
+    <div class="slds-p-horizontal_medium slds-is-relative npd-body">
+      <template lwc:if={isLoading}>
+        <lightning-spinner
+          alternative-text="Fetching status from SAP"
+          size="small"
+        ></lightning-spinner>
+        <p class="slds-text-color_weak slds-p-vertical_large">
+          Fetching status from SAP...
+        </p>
+      </template>
+
+      <template lwc:if={hasNotice}>
+        <div class={noticeClass} role="alert">
+          <lightning-icon
+            icon-name={noticeIcon}
+            size="x-small"
+            alternative-text="Notice"
+            class="notice-icon"
+          ></lightning-icon>
+          <p>{noticeText}</p>
+        </div>
+      </template>
+
+      <template for:each={rfqs} for:item="rfq">
+        <section key={rfq.key} class="rfq">
+          <!-- Summary -->
+          <div class="slds-grid slds-wrap slds-gutters_x-small">
+            <template for:each={rfq.summaryFacts} for:item="fact">
+              <div
+                key={fact.key}
+                class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-m-bottom_x-small"
+              >
+                <div class="slds-form-element slds-form-element_readonly">
+                  <span class="slds-form-element__label">{fact.label}</span>
+                  <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">{fact.value}</div>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <template lwc:if={rfq.message}>
+            <div class="notice notice_neutral slds-m-top_small">
+              <lightning-icon
+                icon-name="utility:info"
+                size="x-small"
+                alternative-text="SAP message"
+                class="notice-icon"
+              ></lightning-icon>
+              <p>{rfq.message}</p>
+            </div>
+          </template>
+
+          <!-- SAP stage pipeline (horizontal) -->
+          <template lwc:if={rfq.hasPlans}>
+            <template for:each={rfq.plans} for:item="plan">
+              <div key={plan.key} class="block">
+                <p class="feas-head">
+                  <span class="feas-title">{plan.title}</span>
+                  <span class="slds-text-color_weak slds-m-left_x-small"
+                    >{plan.progress}</span
+                  >
+                </p>
+                <ol class={plan.trackClass} style={plan.trackStyle} aria-label={plan.title}>
+                  <template for:each={plan.rows} for:item="stage">
+                    <li key={stage.key} class={stage.stepClass} style={stage.stepStyle} tabindex="0">
+                      <span class="marker" aria-hidden="true"></span>
+                      <span class="step-label">{stage.label}</span>
+                      <span class="step-status">{stage.statusLabel}</span>
+                      <template lwc:if={stage.date}>
+                        <span class="step-date">{stage.date}</span>
+                      </template>
+                      <div class="step-card" role="tooltip">
+                        <p class="card-title">{stage.seq} · {stage.label}</p>
+                        <p class={stage.cardStatusClass}>{stage.statusLabel}</p>
+                        <dl class="card-facts">
+                          <template for:each={stage.facts} for:item="fact">
+                            <div key={fact.key} class="card-fact">
+                              <dt>{fact.label}</dt>
+                              <dd>{fact.value}</dd>
+                            </div>
+                          </template>
+                        </dl>
+                        <template lwc:if={stage.note}>
+                          <p class="card-note">{stage.note}</p>
+                        </template>
+                      </div>
+                    </li>
+                  </template>
+                </ol>
+              </div>
+            </template>
+          </template>
+
+          <!-- Feasibility documents (7 SAP work steps each) -->
+          <template lwc:if={rfq.hasFeasibilities}>
+            <details class="block feas-details" open={rfq.detailsOpen}>
+              <summary class="feas-summary">
+                <span class="slds-text-title_caps">Feasibility details</span>
+                <span class="slds-text-body_small slds-text-color_weak">
+                  {rfq.feasibilityCount}</span
+                >
+              </summary>
+              <template for:each={rfq.feasibilities} for:item="feas">
+                <div key={feas.key} class="feas">
+                  <p class="feas-head">
+                    <span class="feas-title">{feas.title}</span>
+                    <span class="slds-text-color_weak slds-m-left_x-small"
+                      >{feas.progress}</span
+                    >
+                  </p>
+                  <ol class="track" aria-label={feas.title}>
+                    <template for:each={feas.steps} for:item="step">
+                      <li key={step.key} class={step.stepClass}>
+                        <span class="marker" aria-hidden="true"></span>
+                        <span class="step-label">{step.label}</span>
+                        <span class="slds-assistive-text">{step.stateLabel}</span>
+                        <span class="step-status">{step.statusText}</span>
+                        <template lwc:if={step.date}>
+                          <span class="step-date">{step.date}</span>
+                        </template>
+                      </li>
+                    </template>
+                  </ol>
+                </div>
+              </template>
+            </details>
+          </template>
+        </section>
+      </template>
+
+      <template lwc:if={showFetchedAt}>
+        <p class="slds-text-body_small slds-text-color_weak slds-text-align_right slds-m-bottom_xx-small">
+          {fetchedAtLabel}
+        </p>
+      </template>
+    </div>
+  </lightning-card>
+</template>

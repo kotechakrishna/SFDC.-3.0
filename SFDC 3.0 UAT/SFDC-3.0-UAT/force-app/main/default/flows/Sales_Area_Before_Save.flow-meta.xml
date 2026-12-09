@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description>Clears Unique Key (Unique_Key__c) when the Account or any of Sales Organization, Distribution Channel, Division is blank, so a stale key cannot block another record.</description>
+        <name>ASSIGN_Clear_Unique_Key</name>
+        <label>ASSIGN Clear Unique Key</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Unique_Key__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>New Sales Area: defaults Sales Group (Sales_Group__c) from the matched Account Default (Account_Default__mdt) row. Only runs when Sales Group is blank, so a supplied value is never overwritten.</description>
+        <name>ASSIGN_Sales_Group_from_Account_Default</name>
+        <label>ASSIGN Sales Group from Account Default</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Group__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GET_Account_Default.Sales_Group__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Key_Fields_Populated</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Sets Unique Key (Unique_Key__c) = Account Id|Sales Organization|Distribution Channel|Division. The field is unique, so the database also rejects duplicates the lookup cannot see (same combination twice in one bulk load, concurrent saves).</description>
+        <name>ASSIGN_Unique_Key</name>
+        <label>ASSIGN Unique Key</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Unique_Key__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FORMULA_Unique_Key</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>New India (1100, 9100) or Europe (5100) Sales Area with no Shipping Condition: defaults Shipping Condition to 01 (standard); stays editable.</description>
+        <name>SET_Default_Shipping_Condition</name>
+        <label>SET Default Shipping Condition</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Shipping_Condition__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>01</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_US_Payment_Terms_Default</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Update path: clears Sales_Group__c because it does not fit the new Sales Office (Sales Group is a restricted picklist dependent on Sales Office); the user or SAP sync must pick a valid group.</description>
+        <name>SET_Sales_Group_Blank</name>
+        <label>SET Sales Group Blank</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Group__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Key_Fields_Populated</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Insert path: sets Sales Office (Sales_Office__c) to the same code as Sales Org, only when Sales Office is blank and a Sales Group default that fits that office is about to be applied. Sales Office is a restricted picklist dependent on Sales Org (one-to-one) and Sales Group depends on Sales Office, so the office is filled only to make the Sales Group valid.</description>
+        <name>SET_Sales_Office_From_Sales_Org</name>
+        <label>SET Sales Office From Sales Org</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Office__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Sales_Org__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ASSIGN_Sales_Group_from_Account_Default</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Update path: the Sales Org changed and Sales Office was still equal to the old Sales Org, so Sales Office follows the new Sales Org (a blank new Sales Org gives a blank Sales Office). Sales Office is a restricted picklist dependent on Sales Org (one-to-one), so a stale office would fail the save.</description>
+        <name>SET_Sales_Office_To_New_Sales_Org</name>
+        <label>SET Sales Office To New Sales Org</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Office__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Sales_Org__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Sales_Group_Fits_New_Office</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>New Sales Area with Sales Org 4100 (PGP US) and no Payment Terms: defaults Payment Terms to Z035 (Cash In Advance); stays editable.</description>
+        <name>SET_US_Default_Payment_Terms</name>
+        <label>SET US Default Payment Terms</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Payment_Terms__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Z035</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Sales_Group_Lookup_Needed</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <description>This element is used to display error.</description>
+        <name>Display_Error</name>
+        <label>Display Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <description>Blocks the save when another Sales Area on the same Account already has this Sales Organization, Distribution Channel and Division, and names that record so the user can use it instead.</description>
+        <name>ERROR_Duplicate_Sales_Area</name>
+        <label>ERROR Duplicate Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>Sales Area {!GET_Existing_Sales_Area.Name} already exists on this Account for this Sales Org, Distribution Channel and Division.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>Checks that an active Account Default row was found for the running user&apos;s country and LOB, has a Sales Group, that this Sales Area&apos;s Sales Org (if filled) is allowed by the row&apos;s Sales Orgs list (blank list = any), and that the Sales Group fits the Sales Office this Sales Area will have (its Sales Office if set, else the Sales Org that will become the Sales Office; restricted dependent picklist).</description>
+        <name>CHECK_Account_Default_Applicable</name>
+        <label>CHECK Account Default Applicable</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Key_Fields_Populated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Account_Default_Applicable_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Account_Default.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GET_Account_Default.Sales_Group__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>AccountDefaultSalesOrgAllowed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>SalesGroupFitsOffice</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CHECK_Sales_Office_Default_Needed</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether another Sales Area with the same combination was found on this Account.</description>
+        <name>CHECK_Duplicate_Found</name>
+        <label>CHECK Duplicate Found</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>ASSIGN_Unique_Key</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Duplicate_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Existing_Sales_Area.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ERROR_Duplicate_Sales_Area</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether Account, Sales Organization, Distribution Channel and Division are all populated; only then is the combination checked for duplicates.</description>
+        <name>CHECK_Key_Fields_Populated</name>
+        <label>CHECK Key Fields Populated</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>ASSIGN_Clear_Unique_Key</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Key_Fields_Populated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sales_Org__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Distribution_Channel__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Division__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Existing_Sales_Area</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>On insert only: checks that the new-Sales-Area defaults apply, i.e. the record is new, the Skip Account Flows setting is off and the running user is not the API integration profile (SAP values are never defaulted over). Otherwise continues to the Sales Org change check (update path).</description>
+        <name>CHECK_Sales_Area_Defaults_Apply</name>
+        <label>CHECK Sales Area Defaults Apply</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Sales_Org_Change_Applies</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Sales_Area_Defaults_Apply_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SalesAreaDefaultsApply</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CHECK_Shipping_Condition_Default</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Update path, after Sales Office followed the new Sales Org: checks whether the existing Sales Group no longer fits the new Sales Office (restricted dependent picklist); if so it is cleared.</description>
+        <name>CHECK_Sales_Group_Fits_New_Office</name>
+        <label>CHECK Sales Group Fits New Office</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Key_Fields_Populated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Fits or Blank</defaultConnectorLabel>
+        <rules>
+            <name>Sales_Group_Does_Not_Fit</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SalesGroupMisfitsOffice</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SET_Sales_Group_Blank</targetReference>
+            </connector>
+            <label>Does Not Fit</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>New Sales Area: checks that Sales Group is blank and the running user has a Country and LOB, so the Account Default lookup only runs when it can match.</description>
+        <name>CHECK_Sales_Group_Lookup_Needed</name>
+        <label>CHECK Sales Group Lookup Needed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Key_Fields_Populated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Sales_Group_Lookup_Needed_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Sales_Group__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.CountryCode</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.LoB__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Account_Default</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Insert path, reached only when a Sales Group default that fits is about to be applied: checks that Sales Office is blank and Sales Org is filled, so the office is filled from the Sales Org together with the group. A user-chosen Sales Office is never overwritten (when it is set, the group is applied without touching it).</description>
+        <name>CHECK_Sales_Office_Default_Needed</name>
+        <label>CHECK Sales Office Default Needed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>ASSIGN_Sales_Group_from_Account_Default</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Sales_Office_Default_Needed_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Sales_Office__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sales_Org__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SET_Sales_Office_From_Sales_Org</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Update path: checks whether Sales Office was still equal to the old Sales Org (so it should follow the new one). An office the user set to anything else, or a blank office, is left alone.</description>
+        <name>CHECK_Sales_Office_Follows_Sales_Org</name>
+        <label>CHECK Sales Office Follows Sales Org</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Key_Fields_Populated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No, Leave Office</defaultConnectorLabel>
+        <rules>
+            <name>Sales_Office_Equals_Old_Sales_Org</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SalesOfficeFollowsOldOrg</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SET_Sales_Office_To_New_Sales_Org</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Update path: checks that the Sales Org changed on an existing Sales Area (Skip Account Flows setting off, running user not the API integration profile), so Sales Office and Sales Group can be kept valid for the new Sales Org.</description>
+        <name>CHECK_Sales_Org_Change_Applies</name>
+        <label>CHECK Sales Org Change Applies</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Key_Fields_Populated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Sales_Org_Change_Applies_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SalesOrgChangeApplies</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CHECK_Sales_Office_Follows_Sales_Org</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>New Sales Area: checks whether an India (1100 PGPGPL IN, 9100 Ansa Decoglass) or Europe (5100 PGP FR) Sales Area is being created without Shipping Condition.</description>
+        <name>CHECK_Shipping_Condition_Default</name>
+        <label>CHECK Shipping Condition Default</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_US_Payment_Terms_Default</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Shipping_Condition_Default_Yes</name>
+            <conditionLogic>1 AND (2 OR 3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Shipping_Condition__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sales_Org__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>1100</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sales_Org__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>5100</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sales_Org__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>9100</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SET_Default_Shipping_Condition</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>New Sales Area: checks whether a Sales Org 4100 (PGP US) Sales Area is being created without Payment Terms.</description>
+        <name>CHECK_US_Payment_Terms_Default</name>
+        <label>CHECK US Payment Terms Default</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Sales_Group_Lookup_Needed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_US_Payment_Terms_Default_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Payment_Terms__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sales_Org__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>4100</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SET_US_Default_Payment_Terms</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>This before-save flow prevents duplicate Sales Areas on one Account: the combination Sales Organization + Distribution Channel + Division must be unique per Account (the same combination is allowed on other Accounts). (1) When all key fields are populated, looks up another Sales Area on the same Account with the same combination and, if found, blocks the save with an error naming the existing record. (2) Otherwise maintains Unique Key (Unique_Key__c), a unique field that backs the rule at database level for bulk loads and concurrent saves. (3) On insert only (not when Skip_Account_Flows__c is on, not for the API integration profile): defaults Shipping Condition to 01 when Sales Org is 1100, 5100 or 9100 (India, Europe) and Shipping Condition is blank, Payment Terms to Z035 when Sales Org is 4100 and Payment Terms is blank, and Sales Group from Account_Default__mdt (running user Country + LOB, optional Sales Orgs list checked against this Sales Area&apos;s Sales Org) when Sales Group is blank and the group fits the Sales Office the record will have; when the Sales Office is blank it is set from the Sales Org (same code) together with the group, and only then. Dependencies: Sales Office is a restricted picklist dependent on Sales Org (one-to-one) and Sales Group is a restricted picklist dependent on Sales Office; a group that does not fit is skipped silently and supplied values are never overwritten. (4) On update when Sales Org changes (same gates): if Sales Office still equals the old Sales Org it follows the new Sales Org (blank org gives blank office) and a Sales Group that no longer fits the new office is cleared; an office set to anything else is left alone.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>True when the Sales Org of this Sales Area is allowed for the matched Account Default row: row Sales Orgs list blank, or Sales Org blank, or Sales Org is a whole code in the comma-separated list.</description>
+        <name>AccountDefaultSalesOrgAllowed</name>
+        <dataType>Boolean</dataType>
+        <expression>ISBLANK({!GET_Account_Default.Sales_Orgs__c}) || ISBLANK(TEXT({!$Record.Sales_Org__c})) || CONTAINS(&quot;,&quot; &amp; SUBSTITUTE({!GET_Account_Default.Sales_Orgs__c}, &quot; &quot;, &quot;&quot;) &amp; &quot;,&quot;, &quot;,&quot; &amp; TEXT({!$Record.Sales_Org__c}) &amp; &quot;,&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Account Id|Sales Organization|Distribution Channel|Division of the record being saved.</description>
+        <name>FORMULA_Unique_Key</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Account__c} &amp; &quot;|&quot; &amp; TEXT({!$Record.Sales_Org__c}) &amp; &quot;|&quot; &amp; TEXT({!$Record.Distribution_Channel__c}) &amp; &quot;|&quot; &amp; TEXT({!$Record.Division__c})</expression>
+    </formulas>
+    <formulas>
+        <description>True on insert when Skip_Account_Flows__c is off and the running user is not the API integration profile.</description>
+        <name>SalesAreaDefaultsApply</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(ISNEW(), NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Account_Flows__c}), {!$Profile.Name} &lt;&gt; &quot;Minimum Access - API Only Integrations&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Insert path: true when the Account Default Sales Group belongs to the Sales Office this Sales Area will have: its Sales Office if set, otherwise its Sales Org (which then becomes the Sales Office, one-to-one). Dependencies: Sales_Office__c depends on Sales_Org__c (1100, 2100, 4100, 5100, 9100 map to the same code; office 0001 has no org) and Sales_Group__c is a restricted picklist controlled by Sales_Office__c, each group valid for exactly one office: 001 = 0001, AD1 = 9100, F01 = 5100, I01-I06 = 1100, S01/S02 = 2100, U01-U04 = 4100. The group prefix is mapped to its office (0 = 0001, A = 9100, F = 5100, I = 1100, S = 2100, U = 4100). Update this mapping (also in SalesGroupMisfitsOffice) if groups or offices are added to the picklist dependency. A group that does not fit is skipped silently.</description>
+        <name>SalesGroupFitsOffice</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(NOT(ISBLANK({!GET_Account_Default.Sales_Group__c})), NOT(ISBLANK(IF(ISBLANK(TEXT({!$Record.Sales_Office__c})), TEXT({!$Record.Sales_Org__c}), TEXT({!$Record.Sales_Office__c})))), CASE(LEFT({!GET_Account_Default.Sales_Group__c}, 1), &quot;I&quot;, &quot;1100&quot;, &quot;S&quot;, &quot;2100&quot;, &quot;U&quot;, &quot;4100&quot;, &quot;F&quot;, &quot;5100&quot;, &quot;A&quot;, &quot;9100&quot;, &quot;0&quot;, &quot;0001&quot;, &quot;&quot;) = IF(ISBLANK(TEXT({!$Record.Sales_Office__c})), TEXT({!$Record.Sales_Org__c}), TEXT({!$Record.Sales_Office__c})))</expression>
+    </formulas>
+    <formulas>
+        <description>Update path: true when the Sales Area has a Sales Group that does not belong to its current Sales Office (a blank office counts as not fitting). Group prefix to office mapping as in SalesGroupFitsOffice: 0 = 0001, A = 9100, F = 5100, I = 1100, S = 2100, U = 4100; keep both formulas in step when groups or offices change.</description>
+        <name>SalesGroupMisfitsOffice</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(NOT(ISBLANK(TEXT({!$Record.Sales_Group__c}))), CASE(LEFT(TEXT({!$Record.Sales_Group__c}), 1), &quot;I&quot;, &quot;1100&quot;, &quot;S&quot;, &quot;2100&quot;, &quot;U&quot;, &quot;4100&quot;, &quot;F&quot;, &quot;5100&quot;, &quot;A&quot;, &quot;9100&quot;, &quot;0&quot;, &quot;0001&quot;, &quot;&quot;) &lt;&gt; TEXT({!$Record.Sales_Office__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>Update path: true when Sales Office is filled and still equals the old (prior) Sales Org, i.e. the user never chose a different office, so it should follow the new Sales Org.</description>
+        <name>SalesOfficeFollowsOldOrg</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(NOT(ISBLANK(TEXT({!$Record.Sales_Office__c}))), TEXT({!$Record.Sales_Office__c}) = TEXT({!$Record__Prior.Sales_Org__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>True on update when the Sales Org changed, Skip_Account_Flows__c is off and the running user is not the API integration profile.</description>
+        <name>SalesOrgChangeApplies</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(NOT(ISNEW()), NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Account_Flows__c}), {!$Profile.Name} &lt;&gt; &quot;Minimum Access - API Only Integrations&quot;, ISCHANGED({!$Record.Sales_Org__c}))</expression>
+    </formulas>
+    <interviewLabel>Sales Area Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sales Area Before Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>New Sales Area: finds the first active Account Default row matching the running user&apos;s Country (User.CountryCode) and LOB (User.LoB__c), to read its Sales Group and allowed Sales Orgs.</description>
+        <name>GET_Account_Default</name>
+        <label>GET Account Default</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_Account_Default_Applicable</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Country_Code__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.CountryCode</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>User_LOB__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.LoB__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Active__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account_Default__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Finds another Sales Area (not this record) on the same Account with the same Sales Organization, Distribution Channel and Division.</description>
+        <name>GET_Existing_Sales_Area</name>
+        <label>GET Existing Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_Duplicate_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Sales_Org__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Sales_Org__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Distribution_Channel__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Distribution_Channel__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Division__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Division__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Sales_Area__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>CHECK_Sales_Area_Defaults_Apply</targetReference>
+        </connector>
+        <object>Sales_Area__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

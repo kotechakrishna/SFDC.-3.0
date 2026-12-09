@@ -1,0 +1,756 @@
+/*
+ * Columns share the width until they reach the minimum column width (set inline as the
+ * table's min-width); after that the table scrolls sideways. The Parameter column is
+ * frozen on the left and the header row is frozen on top (when max-height is set).
+ * border-collapse: separate keeps borders on sticky cells.
+ */
+.scroll {
+    overflow-x: auto;
+    /* lets the table size its columns from the visible width (cqw) */
+    container-type: inline-size;
+}
+.ptbl {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    table-layout: fixed;
+}
+.ptbl th,
+.ptbl td {
+    border-right: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 6px 8px;
+    vertical-align: middle;
+    background: #ffffff;
+}
+
+/* header (frozen on top) */
+.ptbl thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #032d60;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: top;
+    padding: 8px 8px 6px;
+    border-right-color: #0b4a86;
+    border-bottom-color: #0b4a86;
+}
+.ptbl thead th.highlighted {
+    background: #0176d3;
+}
+
+/* parameter column (frozen on the left); the corner cell is frozen both ways */
+.ptbl th.pcol,
+.ptbl td.plabel {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 240px;
+    box-shadow: 2px 0 3px rgba(0, 0, 0, 0.06);
+}
+.ptbl thead th.pcol {
+    z-index: 3;
+    text-align: left;
+    vertical-align: middle;
+    background: #032d60;
+    border-right-color: rgba(255, 255, 255, 0.18);
+}
+.pctitle {
+    font-size: 13px;
+    font-weight: 700;
+}
+.hdrbtn {
+    margin-top: 8px;
+    padding: 3px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.hdrbtn:hover {
+    background: #0176d3;
+    border-color: #0176d3;
+}
+.plabel {
+    color: #080707;
+}
+.hint {
+    margin-left: 4px;
+    font-size: 10px;
+    color: #706e6b;
+}
+.pcolhint {
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 400;
+    color: #cfe0f5;
+}
+
+/* compact column header */
+.ptitle {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    margin-bottom: 6px;
+}
+.pnum {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #032d60;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.highlighted .pnum {
+    color: #0176d3;
+}
+/* product name: at most 2 lines, full name on hover */
+.phname {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: left;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.psync {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.psub {
+    font-size: 10px;
+    opacity: 0.85;
+    margin-top: 4px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.synic {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.synic:hover {
+    background: #0176d3;
+    border-color: #0176d3;
+}
+.badge {
+    font-size: 11px;
+    padding: 1px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+.badge-ok { background: #2e844a; color: #ffffff; }
+.badge-wait { background: #fe9339; color: #ffffff; }
+.badge-na { background: #c9c7c5; color: #3e3e3c; }
+
+/* section rows */
+.grp td {
+    background: #f3f6fc;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #032d60;
+    letter-spacing: 0.4px;
+}
+.grp.hidden {
+    display: none;
+}
+.grp.tog td {
+    padding: 0;
+}
+.grp.tog.open td {
+    background: #e8f0fb;
+}
+/* the title stays in view while the table scrolls sideways */
+.grpbtn,
+.grptitle {
+    position: sticky;
+    left: 0;
+}
+.grpbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+}
+.grpbtn:hover {
+    color: #0176d3;
+}
+.chev {
+    --slds-c-icon-color-foreground-default: #032d60;
+}
+.gcount {
+    font-weight: 400;
+    text-transform: none;
+    color: #54698d;
+    letter-spacing: 0;
+}
+
+/* value rows */
+.prow:hover td {
+    background: #fbfdff;
+}
+.total td {
+    background: #eef4ff;
+    font-weight: 700;
+    color: #032d60;
+}
+.grand td {
+    color: #0b6b3a;
+}
+
+/* ---- compact header (row layout, wraps only when narrow) ---- */
+.ptbl thead th {
+    padding: 6px 10px;
+    vertical-align: middle;
+}
+.pcwrap,
+.colwrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+}
+.colwrap {
+    justify-content: center;
+}
+.pcwrap .pcolhint {
+    margin-top: 0;
+}
+.pcwrap .hdrbtn {
+    margin-top: 0;
+    padding: 2px 10px;
+}
+.colwrap .ptitle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 0;
+    margin-bottom: 0;
+}
+.colwrap .psync {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.colwrap .psub {
+    margin-top: 0;
+}
+/* quantity (or other caption) right under the product name */
+.pnamebox {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+.pcap {
+    margin-top: 2px;
+    padding: 0 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+/* ===== Light Salesforce theme (05-Oct-2026): standard SLDS greys, no dark or bright fills ===== */
+.ptbl thead th,
+.ptbl thead th.pcol {
+    background: #f3f3f3;
+    color: #181818;
+    border-right-color: #e5e5e5;
+    border-bottom-color: #d8d8d8;
+}
+.ptbl thead th.highlighted { background: #eef4ff; }
+.pcolhint { color: #747474; }
+.pnum { background: #ffffff; color: #444444; border: 1px solid #c9c9c9; }
+.highlighted .pnum { color: #014486; }
+.pcap { background: #ffffff; color: #444444; border: 1px solid #e5e5e5; }
+.psub { opacity: 1; color: #747474; }
+.psub.ok { color: #2e844a; }
+.synic { border: 1px solid #c9c9c9; background: #ffffff; }
+.synic:hover { background: #f3f3f3; border-color: #747474; }
+.grp td { background: #fafaf9; color: #444444; }
+.grp.tog.open td { background: #f3f3f3; }
+.grpbtn:hover { color: #014486; }
+.chev { --slds-c-icon-color-foreground-default: #747474; }
+.total td { background: #f3f9ff; color: #181818; }
+.grand td { color: #2e844a; }
+
+/* ===== Soft tint (05-Oct-2026 b): light SLDS blue on headers / totals - not white, no navy or bright fills ===== */
+.ptbl thead th,
+.ptbl thead th.pcol { background: #e3edfb; color: #032d60; border-right-color: #c9dcf5; border-bottom-color: #b8cfee; }
+.ptbl thead th.highlighted { background: #d6e6fb; }
+.pcolhint { color: #3e5a7d; }
+.pnum { border-color: #b8cfee; color: #014486; }
+.grp td { background: #f0f5fc; color: #032d60; }
+.grp.tog.open td { background: #e8f0fb; }
+.chev { --slds-c-icon-color-foreground-default: #0176d3; }
+.total td { background: #e6f0fb; color: #032d60; }
+.grand td { background: #e5f4e1; color: #2e844a; }
+
+/* ===== Consistent column header (05-Oct-2026 c): always name + qty on top, sync line below, centred ===== */
+.ptbl thead th.colh { vertical-align: middle; text-align: center; }
+.colwrap { flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 4px; }
+.colwrap .ptitle { justify-content: center; max-width: 100%; }
+.pnamebox { align-items: center; }
+.phname { text-align: center; }
+.colwrap .psync { justify-content: center; }
+
+/* ===== One header blue everywhere (06-Oct-2026 d) ===== */
+.ptbl thead th,
+.ptbl thead th.pcol { background: #dce8f8; border-right-color: #b8cfee; border-bottom-color: #b8cfee; }
+.ptbl thead th.highlighted { background: #c9dcf5; }
+
+/* ===== Key field row (06-Oct-2026): light blue - choosing a value reveals more fields (Decoration Type) ===== */
+.hl td { background: transparent; } /* blue highlight removed 16-Oct-2026 */
+.hl td.plabel { box-shadow: none; }
+
+/* ===== Product Information pop-up on the product name (06-Oct-2026): hover or keyboard focus ===== */
+.phwrap { position: relative; display: inline-block; max-width: 100%; cursor: help; outline: none; }
+.has-info { border-bottom: 1px dashed #5b8fd0; }
+.phwrap:focus-visible .has-info { outline: 2px solid #0176d3; outline-offset: 2px; }
+.pop {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    width: 340px;
+    max-width: 80vw;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #b8cfee;
+    border-top: 3px solid #0176d3;
+    border-radius: 0.375rem;
+    box-shadow: 0 8px 20px rgba(3, 45, 96, 0.18);
+    text-align: left;
+    white-space: normal;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+}
+.phwrap:hover .pop,
+.phwrap:focus .pop,
+.phwrap:focus-within .pop { display: block; }
+.pop-h { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #0176d3; }
+.pop-r { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid #eef2f7; font-size: 12px; line-height: 1.3; }
+.pop-r:last-child { border-bottom: none; }
+.pop-l { color: #5b6b7d; }
+.pop-v { color: #032d60; font-weight: 600; text-align: right; word-break: break-word; }
+
+/* ===== Pop-up fix (06-Oct-2026): every sticky header cell is its own layer, so the next column painted over the
+   pop-up. The hovered cell is lifted above its neighbours (and the frozen Parameter column), and the pop-up is
+   anchored to the whole header cell (sticky = positioned) so it opens below the Qty / sync line, centred on the column. ===== */
+.ptbl thead th.colh:hover,
+.ptbl thead th.colh:focus-within { z-index: 6; }
+.colh .phwrap { position: static; }
+.colh .pop { top: calc(100% + 4px); }
+
+/* ===== Column number like the MOQ screen (06-Oct-2026): solid brand-blue circle, white number ===== */
+.pnum,
+.highlighted .pnum { width: 26px; height: 26px; background: #0176d3; color: #ffffff; border: none; font-size: 13px; }
+
+/* ===== Compact rows (14-Oct-2026, checkpoint: checkpoints/2026-10-14_before-compact-inputs) ===== */
+.ptbl td {
+    padding: 4px 8px;
+}
+.ptbl td.plabel {
+    padding: 4px 10px;
+    font-size: 12.5px;
+    line-height: 1.3;
+}
+.grp td {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+/* ===== Paired fields (14-Oct-2026, checkpoint: checkpoints/2026-10-14_before-paired-fields) =====
+   two fields per row: labels stacked on the left, both values side by side in each column */
+.pair {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+.pf {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.cap {
+    font-size: 10.5px;
+    color: #5b6b7d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pl {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    line-height: 1.35;
+}
+.pl + .pl {
+    margin-top: 3px;
+    padding-top: 3px;
+    border-top: 1px dashed #e5e5e5;
+}
+
+/* ===== Dense redesign (14-Oct-2026, checkpoint: checkpoints/2026-10-14_before-dense-redesign) ===== */
+.ptbl td {
+    padding: 2px 6px;
+    height: 30px;
+    border-right-color: #edf1f6;
+    border-bottom-color: #edf1f6;
+}
+.ptbl td.plabel {
+    padding: 3px 10px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: #2f3b4b;
+}
+.prow:hover td {
+    background: #f7faff;
+}
+.prow:hover td.plabel {
+    background: #f1f6fd;
+}
+.hint {
+    display: none;   /* hints live in the (i) help instead */
+}
+.grp td {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+.total td {
+    height: 32px;
+}
+
+/* ===== Inline pairs (14-Oct-2026, checkpoint: checkpoints/2026-10-14_before-inline-pairs) =====
+   MOQ screen: "Label [value]   Label [value]"; the first label lines up with the 240px label column */
+.ptbl td.ipcell {
+    padding: 2px 6px 2px 10px;
+}
+.ipair {
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr) 210px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+}
+.il {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 12.5px;
+    color: #2f3b4b;
+    line-height: 1.3;
+}
+.il2 {
+    padding-left: 12px;
+    border-left: 1px solid #edf1f6;
+}
+
+/* ===== Field grid (14-Oct-2026, checkpoint: checkpoints/2026-10-14_before-field-grid) =====
+   MOQ screen: 'Label [value]' units flow 3-4 per row and wrap with the screen width */
+.ptbl td.ipcell {
+    padding: 4px 10px;
+}
+.igrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    column-gap: 18px;
+    row-gap: 0;
+}
+.ifld {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    min-width: 0;
+    border-bottom: 1px solid #f1f4f8;
+}
+.ifld .il {
+    flex: 0 0 150px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    color: #3e4a59;
+    line-height: 1.25;
+    min-width: 0;
+}
+.iltxt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+.ifld .iv {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* ===== Field units (14-Oct-2026): each 'Label | value' is its own outlined unit so the next field is easy to tell apart ===== */
+.igrid {
+    column-gap: 10px;
+    row-gap: 6px;
+    padding: 4px 0;
+}
+.ifld {
+    gap: 0;
+    min-height: 32px;
+    border: 1px solid #dde6f1;
+    border-radius: 4px;
+    background: #ffffff;
+    overflow: hidden;
+}
+.ifld:hover {
+    border-color: #b8cfee;
+}
+.ifld .il {
+    align-self: stretch;
+    padding: 2px 8px;
+    background: #f2f6fc;
+    border-right: 1px solid #dde6f1;
+    color: #1f3b5c;
+    font-weight: 600;
+}
+.ifld .iv {
+    padding: 2px 4px;
+}
+
+/* ===== Compact Product-Based screen (14-Oct-2026, checkpoint: checkpoints/2026-10-14_before-compact-product-screen) ===== */
+/* 5) narrower label column, slimmer section bars */
+.ptbl td.plabel,
+.ptbl thead th.pcol {
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+}
+.grp td {
+    padding-top: 3px;
+    padding-bottom: 3px;
+    font-size: 11.5px;
+}
+/* 2) one-line product header: (1) name - total - sync */
+.ptbl thead th.colh {
+    padding: 5px 8px;
+}
+.colwrap {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+.colwrap .ptitle {
+    min-width: 0;
+    flex: 0 1 auto;
+}
+.pnamebox {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+.phname {
+    -webkit-line-clamp: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    text-align: left;
+    min-width: 0;
+}
+.pcap {
+    background: #ffffff;
+    border: 1px solid #b8cfee;
+    color: #032d60;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.colwrap .psync {
+    flex: 0 0 auto;
+    margin-left: auto;
+    gap: 4px;
+}
+.colwrap .psub {
+    white-space: nowrap;
+}
+/* 6) light zebra rows instead of inner grid lines */
+.prow td {
+    border-bottom-color: transparent;
+}
+.ptbl tbody tr.prow:nth-child(even) td {
+    background: #f8fbff;
+}
+.ptbl tbody tr.prow:nth-child(even) td.plabel {
+    background: #f3f7fd;
+}
+
+/* ===== Header fix (14-Oct-2026): name shrinks with an ellipsis, Total chip and sync never overlap ===== */
+.colwrap .ptitle {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+.pnamebox {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+.phname {
+    flex: 0 1 auto;
+}
+.pcap {
+    flex: 0 0 auto;
+}
+.colwrap .psync {
+    margin-left: 0;
+}
+
+/* ===== 15-Oct-2026: no alternate row colours; clearer section headings ===== */
+.ptbl tbody tr.prow:nth-child(even) td,
+.ptbl tbody tr.prow td {
+    background: #ffffff;
+    border-bottom-color: #edf1f6;
+}
+.ptbl tbody tr.prow:nth-child(even) td.plabel,
+.ptbl tbody tr.prow td.plabel {
+    background: #ffffff;
+}
+.prow:hover td,
+.prow:hover td.plabel {
+    background: #f7faff;
+}
+.grp td {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+.grpbtn,
+.grptitle {
+    font-size: 13px;
+}
+
+/* ===== Colour roles (15-Oct-2026): headings = blue on white, labels = neutral grey, values = white ===== */
+.grp td {
+    background: #ffffff;
+    border-bottom: 1px solid #e3e7ec; /* blue line removed 16-Oct-2026 */
+    border-top: 1px solid #e3e7ec;
+}
+.grp.tog.open td {
+    background: #ffffff;
+}
+.grpbtn,
+.grptitle {
+    color: #0b5cab;
+}
+.grpbtn:hover {
+    color: #014486;
+}
+.chev {
+    --slds-c-icon-color-foreground-default: #0176d3;
+}
+/* field units on the MOQ screen */
+.ifld {
+    border-color: #e1e5ea;
+}
+.ifld:hover {
+    border-color: #b8c4d2;
+}
+.ifld .il {
+    background: #f4f5f7;
+    border-right-color: #e1e5ea;
+    color: #3e4a59;
+    font-weight: 600;
+}
+/* label column on the Product-Based table */
+.ptbl td.plabel {
+    color: #3e4a59;
+    font-weight: 600;
+}
+
+/* ===== Total bar (16-Oct-2026): Total Price / Total Price After Taxes as one compact bar ===== */
+.ptbl tbody tr.tbrow td.tcell {
+    padding: 6px 0;
+    background: transparent;
+    border: none;
+}
+.tbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 16px;
+    background: #f5f9ff;
+    border: 1px solid #d8e6f7;
+    border-radius: 6px;
+}
+.tl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #032d60;
+}
+.tv {
+    font-size: 17px;
+    font-weight: 800;
+    color: #014486;
+    font-variant-numeric: tabular-nums;
+}
+.grand-bar .tbar {
+    background: #f1f8ef;
+    border-color: #cde7c6;
+}
+.grand-bar .tl {
+    color: #22683b;
+}
+.grand-bar .tv {
+    color: #2e844a;
+    font-size: 19px;
+}

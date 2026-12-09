@@ -1,0 +1,59 @@
+<apex:component controller="AccountOwnerApprovalNoticeController" access="global">
+  <apex:attribute name="recordId" type="Id" assignTo="{!accountId}" description="Account in approval" />
+  <apex:attribute name="event" type="String" assignTo="{!noticeEvent}" description="SUBMITTED, STEP1, STEP2, APPROVED or REJECTED" />
+  <!-- Standard email card (EmailCard kit); same look as every other Salesphere email. -->
+  <c:EmailCard headerLabel="Salesphere · Account Approval" title="{!account.Name}" badgeText="{!badgeText}" badgeTone="{!badgeTone}" intro="Hi {!ownerName}," buttonLabel="View account" recordId="{!accountId}" footerText="This is an automated Salesphere notification. You are receiving it because you own this account. Please do not reply to this email.">
+    <p style="margin: 0 0 14px;"><apex:outputText value="{!message}" /></p>
+    <apex:outputPanel layout="none" rendered="{!showNext}">
+      <p style="margin: 0 0 14px; padding: 10px 14px; background: #ebf7ee; border: 1px solid #a8d5b5; border-radius: 6px; color: #2e844a;"><apex:outputText value="{!nextText}" /></p>
+    </apex:outputPanel>
+    <apex:outputPanel layout="none" rendered="{!showReason}">
+      <p style="margin: 0 0 14px; padding: 10px 14px; background: #fdecee; border: 1px solid #f0a8af; border-radius: 6px; color: #ba0517;"><apex:outputText value="{!reason}" /></p>
+    </apex:outputPanel>
+    <apex:outputPanel layout="none" rendered="{!isRejected}">
+      <p style="margin: 0 0 14px;"><apex:outputText value="{!resubmitText}" /></p>
+    </apex:outputPanel>
+
+    <p style="margin: 16px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">Account Summary</p>
+    <c:EmailRow label="Account" value="{!account.Name}" />
+    <apex:outputPanel layout="none" rendered="{!isReapproval}">
+      <c:EmailRow label="SAP customer" value="{!account.AccountNumber}" />
+    </apex:outputPanel>
+    <apex:outputPanel layout="none" rendered="{!NOT(isReapproval)}">
+      <c:EmailRow label="Account type" value="{!account.RecordType.Name}" />
+      <c:EmailRow label="Line of Business" value="{!account.Line_of_Business__c}" />
+    </apex:outputPanel>
+    <c:EmailRow label="Approval status" value="{!account.Approval_Status__c}" />
+
+    <apex:outputPanel layout="none" rendered="{!isReapproval}">
+      <p style="margin: 18px 0 6px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">What changed</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border: 1px solid #dde3ea; border-collapse: collapse; font-size: 14px;">
+        <tr>
+          <td bgcolor="#f4f6f9" style="background: #f4f6f9; padding: 8px 10px; border-bottom: 1px solid #dde3ea; font-size: 12px; color: #5b6b7d; font-weight: bold;">Field</td>
+          <td bgcolor="#f4f6f9" style="background: #f4f6f9; padding: 8px 10px; border-bottom: 1px solid #dde3ea; font-size: 12px; color: #5b6b7d; font-weight: bold;">Where</td>
+          <td bgcolor="#f4f6f9" style="background: #f4f6f9; padding: 8px 10px; border-bottom: 1px solid #dde3ea; font-size: 12px; color: #5b6b7d; font-weight: bold;">Before</td>
+          <td bgcolor="#f4f6f9" style="background: #f4f6f9; padding: 8px 10px; border-bottom: 1px solid #dde3ea; font-size: 12px; color: #5b6b7d; font-weight: bold;">After</td>
+        </tr>
+        <apex:repeat value="{!changeRows}" var="r">
+        <tr>
+          <td style="padding: 8px 10px; border-bottom: 1px solid #e3e8ef; color: #1f2a37; font-weight: bold; vertical-align: top;"><apex:outputText value="{!r.field}" /></td>
+          <td style="padding: 8px 10px; border-bottom: 1px solid #e3e8ef; color: #1f2a37; vertical-align: top;"><apex:outputText value="{!r.location}" /></td>
+          <td style="padding: 8px 10px; border-bottom: 1px solid #e3e8ef; color: #5b6b7d; vertical-align: top;"><apex:outputText value="{!r.oldValue}" /></td>
+          <td style="padding: 8px 10px; border-bottom: 1px solid #e3e8ef; color: #1f2a37; font-weight: bold; vertical-align: top;"><apex:outputText value="{!r.newValue}" /></td>
+        </tr>
+        </apex:repeat>
+      </table>
+      <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(changedBy))}">
+        <p style="margin: 8px 0 0; font-size: 13px; color: #5b6b7d;">Changed by: <apex:outputText value="{!changedBy}" /></p>
+      </apex:outputPanel>
+    </apex:outputPanel>
+
+    <p style="margin: 18px 0 6px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">Approval path</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size: 14px;">
+      <apex:repeat value="{!steps}" var="s">
+      <tr><td width="34" valign="top" style="padding: 6px 0;"><span style="display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 12px; background: {!s.dotBackground}; color: {!s.dotColor}; font-size: 12px; font-weight: bold;"><apex:outputText value="{!s.symbol}" /></span></td>
+          <td style="padding: 8px 0; color: {!s.textColor};"><b>Approver <apex:outputText value="{!s.num}" /></b> &middot; <apex:outputText value="{!s.name}" /> &nbsp;<span style="color: {!s.stateColor}; font-size: 12px; font-weight: bold;"><apex:outputText value="{!s.stateLabel}" /></span></td></tr>
+      </apex:repeat>
+    </table>
+  </c:EmailCard>
+</apex:component>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Incoterm_Location__c</fullName>
+    <description>Free-text Incoterms location entered by the user as a reference for the SAP user to select the correct Incoterms Location 1 ID.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the Incoterms location as a reference for SAP to select the correct Incoterms Location 1 ID.</inlineHelpText>
+    <label>Inco Terms Location</label>
+    <length>70</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

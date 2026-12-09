@@ -1,0 +1,38 @@
+<apex:component controller="SalesRecommendationNoticeController" access="global">
+  <apex:attribute name="recordId" type="Id" assignTo="{!accountId}" description="Approved Account" />
+  <!-- Standard email card (EmailCard kit); same look as every other Salesphere email. No action button: Finance has no Salesforce login. -->
+  <c:EmailCard headerLabel="Salesphere · Sales Recommendation" title="{!accountName}" badgeText="Approved" badgeTone="success" intro="{!accountName} has been approved. Sales recommendation for credit review." buttonLabel="" footerText="This is an automated Salesphere notification. You are receiving it because you are part of the Finance credit review. Please do not reply to this email.">
+    <p style="margin: 16px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">Sales Recommendation</p>
+    <apex:repeat value="{!recommendationRows}" var="r">
+      <c:EmailRow label="{!r.label}" value="{!r.value}" />
+    </apex:repeat>
+
+    <p style="margin: 18px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">Comments</p>
+    <apex:repeat value="{!commentRows}" var="m">
+      <c:EmailRow label="{!m.label}" value="{!m.value}" />
+    </apex:repeat>
+
+    <p style="margin: 18px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">Account</p>
+    <apex:repeat value="{!accountRows}" var="a">
+      <c:EmailRow label="{!a.label}" value="{!a.value}" />
+    </apex:repeat>
+
+    <apex:outputPanel layout="none" rendered="{!hasAttachedFiles}">
+      <p style="margin: 18px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">Attached documents</p>
+      <apex:repeat value="{!attachedFiles}" var="f">
+        <p style="margin: 2px 0; font-size: 14px; color: #1b2733;">{!f}</p>
+      </apex:repeat>
+    </apex:outputPanel>
+
+    <apex:outputPanel layout="none" rendered="{!attachmentsFailed}">
+      <p style="margin: 18px 0 4px; font-size: 14px; color: #b3261e;">The documents could not be attached to this email. Please open them on the account in Salesforce.</p>
+    </apex:outputPanel>
+
+    <apex:outputPanel layout="none" rendered="{!hasSkippedFiles}">
+      <p style="margin: 18px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d;">Not attached — open in Salesforce</p>
+      <apex:repeat value="{!skippedFiles}" var="s">
+        <p style="margin: 2px 0; font-size: 14px; color: #1b2733;">{!s}</p>
+      </apex:repeat>
+    </apex:outputPanel>
+  </c:EmailCard>
+</apex:component>

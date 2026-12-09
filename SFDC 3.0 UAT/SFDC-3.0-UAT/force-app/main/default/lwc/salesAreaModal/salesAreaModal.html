@@ -1,0 +1,10 @@
+<template>
+    <lightning-modal-header label="New Sales Area"></lightning-modal-header>
+    <lightning-modal-body>
+        <c-sales-area-with-partner-functions
+            parent-id={parentId}
+            onsaved={handleSaved}
+            oncancelled={handleCancelled}>
+        </c-sales-area-with-partner-functions>
+    </lightning-modal-body>
+</template>

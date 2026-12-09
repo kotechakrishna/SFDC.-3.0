@@ -1,0 +1,58 @@
+:host {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+}
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border: 1px solid #d8dde6;
+    border-top: 3px solid #0176d3;
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 0.25rem;
+    padding: 12px 18px;
+}
+.item {
+    display: flex;
+    flex-direction: column;
+}
+.l {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #54698d;
+    letter-spacing: 0.4px;
+}
+.v {
+    font-size: 16px;
+    font-weight: 700;
+    color: #032d60;
+}
+.grand {
+    margin-left: auto;
+}
+.grand .v {
+    font-size: 20px;
+    color: #0b6b3a;
+}
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* ===== Light Salesforce theme (05-Oct-2026): standard SLDS greys, no dark or bright fills ===== */
+.bar { border: 1px solid #e5e5e5; border-top: 1px solid #d8d8d8; box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.06); }
+.l { color: #747474; }
+.v { color: #181818; }
+.grand .v { color: #2e844a; }
+
+/* ===== Soft tint (05-Oct-2026 b): light SLDS blue on headers / totals - not white, no navy or bright fills ===== */
+.bar { background: #eef4ff; border: 1px solid #c9dcf5; border-top: 2px solid #0176d3; }
+.l { color: #3e5a7d; }
+.v { color: #032d60; }
+
+/* ===== Sit above the Salesforce utility bar (12-Oct-2026): the docked bar at the bottom of the app covered the totals ===== */
+:host { bottom: 44px; }

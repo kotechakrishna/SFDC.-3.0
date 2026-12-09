@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business_Partner_Matches_Function</fullName>
+    <active>true</active>
+    <description>SR - Sales Rep, SA - Sales Agent, A1 / CP - Contact person need BP User (a person) and no Business Partner Account. Every other Partner Function needs a Business Partner Account and no BP User. The SAP integration profile is exempt.</description>
+    <errorConditionFormula>AND(
+    $Profile.Name &lt;&gt; &quot;Minimum Access - API Only Integrations&quot;,
+    IF(
+        OR(
+            ISPICKVAL(Partner_Function__c, &quot;SR&quot;),
+            ISPICKVAL(Partner_Function__c, &quot;SA&quot;),
+            ISPICKVAL(Partner_Function__c, &quot;A1&quot;),
+            ISPICKVAL(Partner_Function__c, &quot;CP&quot;)
+        ),
+        OR(ISBLANK(BP_User__c), NOT(ISBLANK(Business_Partner__c))),
+        OR(ISBLANK(Business_Partner__c), NOT(ISBLANK(BP_User__c)))
+    )
+)</errorConditionFormula>
+    <errorMessage>Sales Rep, Sales Agent and Contact Person need a BP User and no Business Partner. All other Partner Functions need a Business Partner and no BP User.</errorMessage>
+</ValidationRule>

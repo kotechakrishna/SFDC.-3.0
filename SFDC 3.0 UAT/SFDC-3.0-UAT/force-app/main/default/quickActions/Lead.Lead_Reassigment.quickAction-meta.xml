@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>ScreenAction</actionSubtype>
+    <description>This custom LWC component is used to reassign Lead ownership. The quick action is available from the Lead Record Page Highlights Panel.</description>
+    <label>Lead Reassigment</label>
+    <lightningWebComponent>genericOwnerManager</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

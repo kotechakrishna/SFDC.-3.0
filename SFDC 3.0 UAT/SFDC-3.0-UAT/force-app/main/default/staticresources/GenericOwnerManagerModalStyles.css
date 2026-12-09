@@ -1,0 +1,18 @@
+/*
+ * Loaded document-wide (loadStyle) by genericOwnerManager to widen the Quick Action modal it is
+ * rendered in. Every rule is scoped with :has(c-generic-owner-manager), so it only ever matches
+ * the one modal that actually contains that component - any other modal in the app (e.g. the
+ * accountOwnerEmailConfirm dialog, or other LightningModals opened later in the same session)
+ * keeps its own size, and on Tab/App/Record pages (no enclosing modal) nothing matches at all.
+ */
+.slds-modal__container:has(c-generic-owner-manager) {
+    width: 80% !important;
+    max-width: 80% !important;
+}
+
+@media screen and (max-width: 1024px) {
+    .slds-modal__container:has(c-generic-owner-manager) {
+        width: 95% !important;
+        max-width: 95% !important;
+    }
+}

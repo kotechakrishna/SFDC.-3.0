@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Skip_Contact_Flows__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Used to skip Contact Flows</description>
+    <label>Skip Contact Flows</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

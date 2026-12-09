@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EAN_Category__c</fullName>
+    <label>EAN Category</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>E5</fullName>
+                <default>false</default>
+                <label>E5 - PerishEAN, var. wt, indl art. no. 5-fig.</label>
+            </value>
+            <value>
+                <fullName>EA</fullName>
+                <default>false</default>
+                <label>EA - PerishEAN, var. pr, indl art. no. 4-fig.</label>
+            </value>
+            <value>
+                <fullName>HE</fullName>
+                <default>false</default>
+                <label>HE - Manufacturer EAN</label>
+            </value>
+            <value>
+                <fullName>HK</fullName>
+                <default>false</default>
+                <label>HK - Manufacturer short EAN</label>
+            </value>
+            <value>
+                <fullName>I6</fullName>
+                <default>false</default>
+                <label>I6 - ITF code, 16-character</label>
+            </value>
+            <value>
+                <fullName>IC</fullName>
+                <default>false</default>
+                <label>IC - ITF code</label>
+            </value>
+            <value>
+                <fullName>IE</fullName>
+                <default>false</default>
+                <label>IE - Instore EAN (int. assignment possible)</label>
+            </value>
+            <value>
+                <fullName>IK</fullName>
+                <default>false</default>
+                <label>IK - Instore short EAN (int.assignment poss.)</label>
+            </value>
+            <value>
+                <fullName>SA</fullName>
+                <default>false</default>
+                <label>SA - Perishables EAN, variable price, SAN</label>
+            </value>
+            <value>
+                <fullName>SG</fullName>
+                <default>false</default>
+                <label>SG - PerishEAN, var. pr., SAN, trad. unit dgt</label>
+            </value>
+            <value>
+                <fullName>UC</fullName>
+                <default>false</default>
+                <label>UC - UPC</label>
+            </value>
+            <value>
+                <fullName>VC</fullName>
+                <default>false</default>
+                <label>VC - Velocity code (int. assignment possible)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

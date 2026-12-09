@@ -1,0 +1,24 @@
+.srd-container {
+    position: relative;
+    padding: 0.5rem;
+    min-height: 3rem;
+}
+
+.srd-title {
+    display: flex;
+    align-items: center;
+}
+
+.srd-summary p {
+    margin-bottom: 0.15rem;
+}
+
+.srd-form lightning-input {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.srd-actions {
+    display: flex;
+    flex-wrap: wrap;
+}

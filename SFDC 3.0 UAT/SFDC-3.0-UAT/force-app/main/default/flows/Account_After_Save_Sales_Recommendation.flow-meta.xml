@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>acc-22 Queues the Sales Recommendation email to the finance queue (CC owner and CSR); SalesRecommendationNotifier re-checks eligibility and logs its own errors.</description>
+        <name>Send_Sales_Recommendation_Request</name>
+        <label>Send Sales Recommendation Request</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>SalesRecommendationNotifier</actionName>
+        <actionType>apex</actionType>
+        <faultConnector>
+            <targetReference>Sales_Recommendation_Failed</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>accountIds</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>SalesRecommendationNotifier</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
+    <assignments>
+        <description>acc-22 Quiet end for a failed Sales Recommendation request: the failure is captured and ignored so the account approval is never affected.</description>
+        <name>Sales_Recommendation_Failed</name>
+        <label>Sales Recommendation Failed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>SalesRecommendationFaultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Deactivated for acc-29: Finance email is sent manually via Send_To_Finance_Flow. acc-22 When a US or Canada Branch Sold-To account without an SAP code becomes Approved on its first approval, emails the Sales Recommendation and credit documents to the finance queue (User_Matrix__c &apos;Sales Recommendation - Finance&apos;), CC owner and CSR, through the SalesRecommendationNotifier invocable.</description>
+    <environments>Default</environments>
+    <interviewLabel>Account After Save - Sales Recommendation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account After Save - Sales Recommendation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Send_Sales_Recommendation_Request</targetReference>
+        </connector>
+        <filterFormula>AND(NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Account_Flows__c}), ISCHANGED({!$Record.Approval_Status__c}), TEXT({!$Record.Approval_Status__c}) = &quot;Approved&quot;, ISBLANK({!$Record.AccountNumber}), {!$Record.RecordType.DeveloperName} = &quot;Branch&quot;, TEXT({!$Record.Partner_Function_Grouping__c}) = &quot;BP01&quot;, OR(TEXT({!$Record.Country__c}) = &quot;US&quot;, TEXT({!$Record.Country__c}) = &quot;CA&quot;))</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+    <variables>
+        <description>acc-22 Holds the fault message of a failed Sales Recommendation request (not surfaced).</description>
+        <name>SalesRecommendationFaultMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

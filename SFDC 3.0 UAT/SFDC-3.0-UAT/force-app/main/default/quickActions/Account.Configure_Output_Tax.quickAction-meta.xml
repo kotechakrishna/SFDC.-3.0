@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>ScreenAction</actionSubtype>
+    <description>Fetch the customer&apos;s Output Tax from SAP (Output_Tax API endpoint) and select the Tax Classification for each Tax Condition Type.</description>
+    <label>Configure Output Tax</label>
+    <lightningWebComponent>accountOutputTax</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

@@ -1,0 +1,43 @@
+<!-- creditExposureSearch.html: Displays SAP credit exposure for a Credit Management Detail record. -->
+<!-- Used on Credit_Management_Detail__c record page (auto-fetch on load). -->
+<template>
+    <lightning-card title={cardTitle} icon-name={cardIcon}>
+        <!-- Refresh button -->
+        <lightning-button-icon
+            icon-name="utility:refresh"
+            alternative-text="Refresh"
+            slot="actions"
+            onclick={handleRefresh}>
+        </lightning-button-icon>
+
+        <div class="slds-p-around_medium">
+            <!-- Loading spinner -->
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <!-- Inline error message banner -->
+            <template lwc:if={hasError}>
+                <h2 class="slds-text-heading_small">{errorMessage}</h2>
+            </template>
+
+            <!-- Credit exposure result -->
+            <template lwc:if={hasResult}>
+                <lightning-datatable
+                    key-field="id"
+                    data={exposureData}
+                    columns={columns}
+                    hide-checkbox-column
+                    wrap-table-header="all">
+                </lightning-datatable>
+            </template>
+
+            <!-- No results info message -->
+            <template lwc:if={showNoResults}>
+                <div class="slds-align_absolute-center slds-p-around_large slds-text-color_weak">
+                    No credit exposure data returned from SAP.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

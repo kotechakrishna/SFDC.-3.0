@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Invoice_List_Sched</fullName>
+    <active>true</active>
+    <description>This validation rule ensures Invoice List Sched. is mandatory when Sales Organization is 1100 (PGPGPL IN) and Distribution Channel is 02 (Export). Prevents saving the Sales Area record if the field is blank.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Sales_Org__c, &quot;1100&quot;),
+    ISPICKVAL(Distribution_Channel__c, &quot;02&quot;),
+     ISBLANK(TEXT(Invoice_List_Schedule__c))
+)</errorConditionFormula>
+    <errorMessage>Invoice List Sched. is required for Sales Organization 1100 (PGPGPL IN) with Distribution Channel 02 (Export).</errorMessage>
+</ValidationRule>

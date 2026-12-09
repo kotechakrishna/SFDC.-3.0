@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexComponent xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>Picklist label (instead of the stored value/code) for backend email templates.</description>
+    <label>Email Picklist Label</label>
+</ApexComponent>

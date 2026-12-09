@@ -1,0 +1,67 @@
+/*
+ * lwcCustomLookup.css
+ * Styles for the reusable custom lookup component.
+ * Scoped styles only - follows standard SLDS lookup patterns.
+ */
+
+/* Dropdown positioning */
+.lwc-custom-lookup-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    transform: none;
+    z-index: 9001;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+/* Hover state for dropdown options */
+.lwc-custom-lookup-dropdown .slds-listbox__option:hover {
+    background-color: #f3f2f2;
+    cursor: pointer;
+}
+
+/* Focus highlight for keyboard navigation */
+.lwc-custom-lookup-dropdown .slds-has-focus {
+    background-color: #f3f2f2;
+}
+
+/* Single-select selected state */
+.lwc-custom-lookup-selected {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: default;
+    background-color: #ffffff;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    padding: 0 0.75rem;
+    min-height: 2rem;
+    line-height: 2rem;
+}
+
+/* Clear button in single-select */
+.lwc-custom-lookup-clear {
+    flex-shrink: 0;
+    margin-left: 0.25rem;
+}
+
+/* Pill icon spacing */
+.lwc-custom-lookup-pill-icon {
+    margin-right: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Search icon in input */
+.lwc-custom-lookup-search-icon {
+    pointer-events: none;
+}
+
+/* Multi-select pill container */
+.slds-listbox_selection-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}

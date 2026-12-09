@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Packaging__c</fullName>
+    <description>Specifies the packaging type or method used for the material. This field is available on the Competitor Record Page.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the applicable packaging type or method.</inlineHelpText>
+    <label>Packaging</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

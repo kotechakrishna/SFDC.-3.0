@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>ACM</fullName>
+        <default>false</default>
+        <label>Accessory Manufacturer</label>
+    </customValue>
+    <customValue>
+        <fullName>AG</fullName>
+        <default>false</default>
+        <label>Agent</label>
+    </customValue>
+    <customValue>
+        <fullName>COS</fullName>
+        <default>false</default>
+        <label>Cosmetics</label>
+    </customValue>
+    <customValue>
+        <fullName>DE</fullName>
+        <default>false</default>
+        <label>Deemed Exporter</label>
+    </customValue>
+    <customValue>
+        <fullName>DIR</fullName>
+        <default>false</default>
+        <label>Direct</label>
+    </customValue>
+    <customValue>
+        <fullName>DIS</fullName>
+        <default>false</default>
+        <label>Distributor</label>
+    </customValue>
+    <customValue>
+        <fullName>FB</fullName>
+        <default>false</default>
+        <label>Food &amp; Beverage</label>
+    </customValue>
+    <customValue>
+        <fullName>PGE</fullName>
+        <default>false</default>
+        <label>Piramal Glass Entity</label>
+    </customValue>
+    <customValue>
+        <fullName>PH</fullName>
+        <default>false</default>
+        <label>Pharma</label>
+    </customValue>
+    <customValue>
+        <fullName>SPL</fullName>
+        <default>false</default>
+        <label>Specialty</label>
+    </customValue>
+    <masterLabel>Customer Group</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

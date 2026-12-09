@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>ScreenAction</actionSubtype>
+    <description>Entity: pushes the Sold-To branches with partner functions not yet in SAP (customer update) and sets SAP partner synced. Shown only when Partner Sync Pending is checked.</description>
+    <label>Sync Partner Functions</label>
+    <lightningWebComponent>entityPartnerSync</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

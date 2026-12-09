@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Country_Name__c</fullName>
+    <description>Country name exactly as it appears in the Account.Country__c (&quot;Country2&quot;) picklist. The Before_Account_Save flow joins Account.Country__c to this field to default the Account Currency (falling back to the running user&apos;s country when this Account has no Country2). Add a separate row per alternate picklist spelling (e.g. &quot;UK&quot; vs &quot;United Kingdom&quot;).</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Must match an Account Country2 picklist value verbatim. Leave blank for rows keyed only on User.CountryCode.</inlineHelpText>
+    <label>Country Name</label>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

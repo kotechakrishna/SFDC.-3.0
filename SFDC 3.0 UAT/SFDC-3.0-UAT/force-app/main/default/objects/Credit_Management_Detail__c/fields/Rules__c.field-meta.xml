@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rules__c</fullName>
+    <description>SAP rule used to calculate the credit score and risk class.</description>
+    <inlineHelpText>Select the rule for scoring and credit limit calculation.</inlineHelpText>
+    <label>Rules</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>B2B-EXIST</fullName>
+                <default>false</default>
+                <label>B2B-EXIST - Rule for Existing Customers - Business Area</label>
+            </value>
+            <value>
+                <fullName>B2B-NEW</fullName>
+                <default>false</default>
+                <label>B2B-NEW - Rule for New Business Customers</label>
+            </value>
+            <value>
+                <fullName>B2C-EXIST</fullName>
+                <default>false</default>
+                <label>B2C-EXIST - Rule for Existing Customers - Private</label>
+            </value>
+            <value>
+                <fullName>B2C-NEW</fullName>
+                <default>false</default>
+                <label>B2C-NEW - Rule for New Private Customers</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,17 @@
+<template>
+  <!-- Single-item loop keyed on resetKey: when the parent bumps resetKey (Clear), LWC discards
+         this picker and renders a brand-new, empty one instead of patching the old instance. -->
+  <template for:each={pickerKeys} for:item="pickerKey">
+    <lightning-record-picker
+      key={pickerKey}
+      label="New Owner"
+      variant="label-hidden"
+      placeholder={placeholderText}
+      object-api-name={pickerObjectApiName}
+      filter={pickerFilter}
+      value={pickerValue}
+      disabled={disabled}
+      onchange={handleChange}
+    ></lightning-record-picker>
+  </template>
+</template>

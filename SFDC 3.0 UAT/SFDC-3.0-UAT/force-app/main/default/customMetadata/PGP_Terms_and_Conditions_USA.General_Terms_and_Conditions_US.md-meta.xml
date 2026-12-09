@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>General Terms and Conditions US</label>
+    <protected>false</protected>
+    <values>
+        <field>General_Terms_and_Conditions_US__c</field>
+        <value xsi:type="xsd:string">General Terms &amp; Conditions (Version 2018)
+
+1. Buyer agrees that these terms and conditions shall take precedence over any conflicting provisions of a purchase order or similar document issued by Buyer. All sales to Buyer are specifically limited to the terms and conditions specified herein and no additional terms may be provided or imposed by Buyer unless affirmatively agreed to,in writing, by Seller.
+
+2. In the event price is not specifically agreed upon between Buyer and Seller, price shall be determined as the last price quoted by Seller or Seller&apos;s prevailing list price for similar goods if no price quote was given by Seller.
+
+3. Unless otherwise agreed, in writing, by Seller: (i) all sales shall be F.O.B. Seller&apos;s plant, (ii) Seller shall have the sole right to select the means, method and route for
+transportation,(iii) rates for freight or transportation shall be as charged by the carrier, (iv) freight bills and charges shall be the sole responsibility of Buyer, (v) any charges prepaid by Seller will be invoiced and will be due and payable by Buyer.and (vi) manifest weights taken by carrier at point nearest the loading point shall control and govern all shipments.
+
+4. Buyer shall pay all invoices within thirty (30) days of the date of the invoice. Interest will accrue on an overdue/outstanding balance at the rate of 1.5% per month (18% per annum), or the maximum amount permitted by law. Additionally, a late fee may be assessed by Seller equal to 5% of the unpaid principal amount of any invoice not paid timely in order to compensate Seller for the increased administrative costs associated with delinquent accounts.
+
+5. Each invoice shall be deemed correct and accurate as to product, quantity, and price unless Buyer sends written notice to Seller describing the nature of a dispute within (10) days of the invoice date.
+
+6. The goods listed or included on an invoice shall be deemed to be conforming to all requirements requested or imposed by Buyer unless Buyer gives written notice to Seller specifically describing the nature and extent of any claim of nonconformity within ten (10) days of the receipt of the goods. Seller shall be afforded reasonable opportunity to inspect any such goods, at Seller&apos;s cost. Buyer shall have the obligation to maintain and preserve such goods for Seller&apos;s inspection. Failure to preserve or maintain such goods for inspection shall constitute a waiver of any claim of nonconformity.
+
+7. Buyer shall have no right to return any conforming goods to Seller for any reason, unless such return is specifically permitted, in writing, by Seller, which permission may be withheld in Seller&apos;s sole and absolute discretion. In the event that the return of any goods generally is permitted pursuant to this provision, such goods must be returned to Seller&apos;s plant in the exact condition such goods were in when originally provided by Seller to the relevant carrier for delivery to Buyer. Buyer shall arrange and prepay all costs for shipping the returned goods to Seller. Upon receipt, Seller shall inspect any goods attempting to be returned by Buyer and title of such goods shall not vest in Seller until Seller has confirmed that the goods are in the same condition as when originally provided to the relevant carrier for shipment to Buyer. For any goods for which Seller accepts return, Seller will charge Buyer a restocking fee equal to 25% of the invoiced amount attributable to such returned and accepted goods. The amount paid for such returned and accepted goods less such restocking fee shall be returned to Buyer within twenty (20) days of such acceptance by Seller. For any goods not accepted for return by Seller following such inspection, Buyer shall arrange and prepay for shipping such goods back to Buyer within two (2) days of Seller&apos;s rejection of such return. Until such time as Seller inspects and approves any good for return, Seller shall have no responsibility for such goods and sole risk of loss of such goods shall remain at all times with Buyer.
+
+8. Any taxes levied or otherwise due arising out of the purchase or sale of goods between Seller and Buyer shall be the sole responsibility of Buyer. However, Seller may collect any (whether in whole or in part) such taxes from Buyer in order to remit same to the applicable taxing authority.
+
+9. In the event collection activities are initiated by Seller due to Buyer being delinquent in the payment of any invoices, Buyer agrees to pay the costs of any such collection
+
+
+activity, including all fees and costs of any collection agency retained by Seller and attorneys&apos; fees incurred by Seller which fees shall not exceed 20% of the total principal and interest due.
+
+10. Seller warrants that the goods are free from manufacturing defects for a period of six (6) months from the date such goods are received by Buyer. Expressly excluded from this warranty are any defects arising out of or otherwise related to designs or specifications mandated by Buyer. Buyer understands that any technical advice provided by Seller is provided as an accommodation and that such information is not guaranteed in any way. The warranty specified here in shall be the sole and exclusive warranty made by Seller. SELLER MAKES NO OTHER PROMISES, WARRANTIES OR GUARANTEES , OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING ANY WARRANTY OF MERCHANT ABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+11. Buyer further agrees that any claim for a breach of the warranty provided by Seller shall be brought within six (6) months of the accrual of such claim or within one (1) year from the date of receipt of the goods, whichever is earlier.
+
+12. BUYER&apos;S SOLE REMEDY AGAINST SELLER FOR ANY CLAIM ARISING OUT OF OR RELATED TO SELLER OR ANY GOODS PROVIDED BY SELLER, INCLUDING, WITHOUT LIMITATION, ANY CLAIMS OF NONCONFORMITY OR BREACH OF WARRANTY , SHALL BE LIMITED TO THE PRICE ACTUALLY PAID BY BUYER FOR THE GOODS PURCHASED FROM SELLER BY BUYER THAT FORM THE BASIS OF THE CLAIM. FURTHER, UNDER NO CIRCUMSTANCES SHALL SELLER BE RESPONSIBLE FOR ANY CONSEQUENTIAL, INCIDENTAL OR SPECIAL DAMAGES. Seller may tender the price paid by Buyer for such goods in full satisfaction of any and all claims and such tender shall fully and completely discharge any liability.
+
+13. Buyer agrees to indemnify, defend, and save and hold Seller harmless from all damages, fees, losses, expenses, claims and liabilities (including, without limitation , reasonable attorneys&apos; fees) , in connection with any claim asserted by any person or entity arising out of or otherwise related to the negligence of Buyer or its customers, agents, employees, or invitees or the use by Buyer or its customers, agents, employees, or invitees of goods provided by Seller. Buyer shall have no right of contribution and/or indemnification against Seller. Seller may demand, in its sole discretion, that Buyer provide a defense for Seller against any such claims or Seller may handle its own defense at the sole expense of Buyer.
+
+14. Seller shall have no responsibility or liability for any delay in performance due substantially in part of any cause beyond its control, including by example and without limitation, strikes, labor disputes, accidents, breakdowns, inability to secure transportation or materials, fires, floods, weather conditions, transportation delays or the inability to obtain utilities, raw materials or operating equipment and machinery at reasonable prices (which shall mean no more than 10% higher than at the time of the placement of an order by Buyer).
+
+15. Orders accepted by Seller are subject to cancellation by Buyer only upon the express written consent of Seller, which may be withheld in Seller&apos;s sole and absolute
+
+
+discretion. Upon such cancellation and consent, Seller shall cease work and hold for Buyer all completed and partially completed articles and work in progress and Buyer shall pay Seller : for all work and materials that have been committed to and/or identified to Buyer&apos;s order plus a cancellation charge as prescribed by Seller, in addition to a reasonable profit to Seller on the entire order.
+
+16. Shipments and deliveries by Seller shall at all times be subject to the approval of and requirements of the credit department of Seller, including the requirement that Buyer pay part or all of the purchase price in advance. Seller retains a purchase money security interest in all goods not paid for in full, notwithstanding that the goods have been delivered to Buyer, and Buyer hereby authorizes Seller to execute and file financing statements describing the goods, and other document which may be requested by Seller to evidence its security interest.
+
+17. Seller expressly reserves the right to modify, alter or change these terms and conditions. However, any transaction prior to any such modification or change shall be governed exclusively by the terms and conditions in effect at the time of the specific transaction. The date of such transaction shall be the date that the goods are actually received by Buyer. Any such modification or change shall be prospective only. Buyer shall be deemed to have consented to such modification or change if, after being sent notice of such modification or change, Buyer enters into another transaction with Seller. Such modifications/changes shall then apply to that and all future transactions. Notice of a modification or change does not require specific notice of a change, but rather includes providing modified terms and conditions in connection with an invoice. Buyer shall have the obligation to review the terms and conditions and shall be deemed to reviewed and accepted such modifications and changes unless written objection to any such modification or change is sent by Seller to Buyer within thirty (30) days of the initial modification or change.
+
+18. If any provision of these Terms and Condition is deemed invalid, illegal or unenforceable, it shall, to the extent possible, be modified in such manner as to be valid, legal and enforceable , but so as to most closely retain the original intent of the parties as embodied in the provision. If such modification is not possible, such provision shall be severed from the Terms and Conditions. In either case, the validity, legality and enforceability of the remaining provisions of the Terms and Conditions shall not in any way be affected or otherwise impaired.
+
+19. Customer agrees that this agreement is made in and performed in the State of New Jersey where Seller maintains its corporate headquarter.
+
+20. This agreement shall be governed by and construed in accordance with the laws of the State of New Jersey without regard to conflicts of law principles.
+
+21. Exclusive jurisdiction for all claims, causes of action and disputes arising from or in connection with any goods provided to Buyer by Seller or arising out of or otherwise to related to any such goods, shall be vested in the state courts located in Middlesex County, New Jersey.
+
+22. Buyer expressly consents to personal jurisdiction in the state courts of New Jersey located in Middlesex County, New Jersey.
+
+23. Buyer and Seller expressly waive any right to trial by jury for any dispute or claim against or between them.</value>
+    </values>
+    <values>
+        <field>Heading__c</field>
+        <value xsi:type="xsd:string">General Terms and Conditions US</value>
+    </values>
+</CustomMetadata>

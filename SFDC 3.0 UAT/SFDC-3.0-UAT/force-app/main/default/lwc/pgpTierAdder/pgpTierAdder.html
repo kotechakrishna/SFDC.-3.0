@@ -1,0 +1,36 @@
+<template>
+    <template lwc:if={isOpen}>
+        <fieldset class="panel" aria-label={label}>
+            <div class="row">
+                <span class="plus">+</span>
+                <input
+                    class="qty"
+                    type="number"
+                    min={minimum}
+                    step={stepSize}
+                    placeholder={placeholder}
+                    aria-label="MOQ quantity"
+                    value={value}
+                    oninput={handleInput}
+                    onkeydown={handleKeydown}
+                />
+                <button type="button" class="btn brand" onclick={handleAdd} disabled={addDisabled}>Add Tier</button>
+                <button type="button" class="btn" onclick={handleCancel}>Cancel</button>
+            </div>
+            <div lwc:if={hasSuggestions} class="chips">
+                <span class="hint">Quick pick:</span>
+                <template for:each={suggestions} for:item="s">
+                    <button key={s.key} type="button" class="chip" data-value={s.value} onclick={handlePick}>{s.label}</button>
+                </template>
+            </div>
+            <div class="meta"><span class="rule">{ruleLabel}</span> {existingLabel}</div>
+            <div lwc:if={error} class="err" role="alert">{error}</div>
+        </fieldset>
+    </template>
+    <template lwc:else>
+        <button type="button" class="trigger" onclick={handleOpen} disabled={triggerDisabled} title={triggerTitle}>
+            <span lwc:if={isFull}>{triggerLabel}</span>
+            <template lwc:else><span class="plus">+</span> {triggerLabel}</template>
+        </button>
+    </template>
+</template>

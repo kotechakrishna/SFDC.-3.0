@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportFolder xmlns="http://soap.sforce.com/2006/04/metadata">
+    <folderShares>
+        <accessLevel>Manage</accessLevel>
+        <sharedTo>ashish.x.k.kumar@pwc.com.pgpprod</sharedTo>
+        <sharedToType>User</sharedToType>
+    </folderShares>
+    <name>PGP Phase 2</name>
+</ReportFolder>

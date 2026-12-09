@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Skip_Credit_Management_Flows__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Used to skip Credit Management Detail object flows.</description>
+    <label>Skip Credit Management Flows</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

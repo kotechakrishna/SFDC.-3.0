@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description>Overrides the matrix approvers for the UAT test users: Approver 1 is the Account Owner, Approver 2 is Abhishek Shukla (Europe) or Rajiv Ranjan (rest of the world), Approver 3 is cleared so step 3 is skipped.</description>
+        <name>ASSIGN_UAT_Test_Approvers</name>
+        <label>ASSIGN UAT Test Approvers</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Approver_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approver_2__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>UATApprover2Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approver_3__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>UAT ONLY - do not move to DEV or Production; deactivate before go-live. For Accounts owned by the UAT business test users (Amruta Gangurde, Rajiv Ranjan, Hashan Fernando, Rajeshkumar Gupta, Sanjay Rane) it replaces the User Matrix approvers set by Before_Account_Save: Approver 1 = Owner, Approver 2 = Abhishek Shukla for European countries or Rajiv Ranjan for all other countries, Approver 3 = blank. Runs after Before_Account_Save (trigger order 1500) and only when Country2 and Line of Business are filled, the same condition the matrix lookup uses.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Approver 2 for the UAT test users: Abhishek Shukla when the Account Country2 is a European country, otherwise Rajiv Ranjan.</description>
+        <name>UATApprover2Id</name>
+        <dataType>String</dataType>
+        <expression>IF(
+CASE(TEXT({!$Record.Country__c}),
+&quot;AD&quot;,1, &quot;AL&quot;,1, &quot;AT&quot;,1, &quot;AX&quot;,1, &quot;BA&quot;,1, &quot;BE&quot;,1, &quot;BG&quot;,1, &quot;BY&quot;,1, &quot;CH&quot;,1, &quot;CS&quot;,1,
+&quot;CY&quot;,1, &quot;CZ&quot;,1, &quot;DE&quot;,1, &quot;DK&quot;,1, &quot;EE&quot;,1, &quot;ES&quot;,1, &quot;EU&quot;,1, &quot;FI&quot;,1, &quot;FO&quot;,1, &quot;FR&quot;,1,
+&quot;GB&quot;,1, &quot;GG&quot;,1, &quot;GI&quot;,1, &quot;GR&quot;,1, &quot;HR&quot;,1, &quot;HU&quot;,1, &quot;IE&quot;,1, &quot;IM&quot;,1, &quot;IS&quot;,1, &quot;IT&quot;,1,
+&quot;JE&quot;,1, &quot;LI&quot;,1, &quot;LT&quot;,1, &quot;LU&quot;,1, &quot;LV&quot;,1, &quot;MC&quot;,1, &quot;MD&quot;,1, &quot;ME&quot;,1, &quot;MK&quot;,1, &quot;MT&quot;,1,
+&quot;NL&quot;,1, &quot;NO&quot;,1, &quot;PL&quot;,1, &quot;PT&quot;,1, &quot;RO&quot;,1, &quot;RS&quot;,1, &quot;RU&quot;,1, &quot;SE&quot;,1, &quot;SI&quot;,1, &quot;SJ&quot;,1,
+&quot;SK&quot;,1, &quot;SM&quot;,1, &quot;TR&quot;,1, &quot;UA&quot;,1, &quot;VA&quot;,1,
+0) = 1,
+&quot;005Ff0000093kh3IAA&quot;,
+&quot;005IS000000eiKqYAI&quot;)</expression>
+    </formulas>
+    <interviewLabel>UAT Test Account Approver Override {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>UAT Test Account Approver Override</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>ASSIGN_UAT_Test_Approvers</targetReference>
+        </connector>
+        <filterFormula>NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Account_Flows__c})
+&amp;&amp; CASE({!$Record.OwnerId},
+&quot;005Ff00000DbqwNIAR&quot;,1,
+&quot;005IS000000eiKqYAI&quot;,1,
+&quot;005IS000000eiKCYAY&quot;,1,
+&quot;005IS000000eiS7YAI&quot;,1,
+&quot;005IS000000eiKlYAI&quot;,1,
+0) = 1
+&amp;&amp; NOT(ISBLANK(TEXT({!$Record.Country__c})))
+&amp;&amp; NOT(ISBLANK(TEXT({!$Record.Line_of_Business__c})))</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>1500</triggerOrder>
+</Flow>

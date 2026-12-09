@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>ScreenAction</actionSubtype>
+    <description>[NEW - Configure Quote] Customer asked for a material change on a presented quote: closes it as Customer Denied - Negotiation and creates the next revision with all lines and prices.</description>
+    <label>Create Revision</label>
+    <lightningWebComponent>pgpCreateRevision</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

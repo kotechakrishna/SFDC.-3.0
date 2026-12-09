@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <assignments>
+        <description>Sets the parent Account to Submitted For Approval and writes the plain-text change summary (Company Code plus the Payment Terms change).</description>
+        <name>ASSIGN_Account_Approval_Fields</name>
+        <label>ASSIGN Account Approval Fields</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Account__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Approval_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Submitted For Approval</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Approval_Change_Summary__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ChangeSummaryText</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>UPDATE_Account_Submit_For_Approval</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <description>Shows the fault message and rolls the Company Code Detail edit back, so a terms change is never saved without the Account going for approval.</description>
+        <name>ERROR_Account_Update_Failed</name>
+        <label>Account Update Failed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <description>UFRS Account-58. After a Company Code Detail update: when Payment Terms (Payment_Terms__c) changes from a non-blank prior value on an SAP-synced customer (parent AccountNumber filled) whose approval is not already pending, and the running user is not the API integration profile, sets the parent Account Approval Status to Submitted For Approval and writes Approval Change Summary. The Account_Approval flow then submits the Account to the Multi Level Account Approval Process. Gated by Skip_Account_Flows__c.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Plain-text summary: Company Code, then the Payment Terms change.</description>
+        <name>ChangeSummaryText</name>
+        <dataType>String</dataType>
+        <expression>&quot;Company Code &quot; &amp; TEXT({!$Record.Company_Code__c}) &amp; &quot;: Payment Terms &quot; &amp; TEXT({!$Record__Prior.Payment_Terms__c}) &amp; &quot; → &quot; &amp; IF(ISBLANK(TEXT({!$Record.Payment_Terms__c})), &quot;(blank)&quot;, TEXT({!$Record.Payment_Terms__c}))</expression>
+    </formulas>
+    <interviewLabel>Company Code Detail After Save Terms Change Approval {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Company Code Detail After Save - Terms Change Approval</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Updates the parent Account by Id (only the three assigned fields). Same-account interviews in one bulk run write the same Approval Status.</description>
+        <name>UPDATE_Account_Submit_For_Approval</name>
+        <label>UPDATE Account Submit For Approval</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>ERROR_Account_Update_Failed</targetReference>
+        </faultConnector>
+        <inputReference>AccountToUpdate</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>ASSIGN_Account_Approval_Fields</targetReference>
+        </connector>
+        <filterFormula>AND(
+    NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Account_Flows__c}),
+    NOT(ISBLANK({!$Record.Account__r.AccountNumber})),
+    TEXT({!$Record.Account__r.Approval_Status__c}) &lt;&gt; &quot;Submitted For Approval&quot;,
+    TEXT({!$Record.Account__r.Approval_Status__c}) &lt;&gt; &quot;Under Secondary Approval&quot;,
+    TEXT({!$Record.Account__r.Approval_Status__c}) &lt;&gt; &quot;Under Final Approval&quot;,
+    {!$Profile.Name} &lt;&gt; &quot;Minimum Access - API Only Integrations&quot;,
+    TEXT({!$Record.Payment_Terms__c}) &lt;&gt; TEXT({!$Record__Prior.Payment_Terms__c}),
+    NOT(ISBLANK(TEXT({!$Record__Prior.Payment_Terms__c})))
+)</filterFormula>
+        <object>Company_Code_Detail__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Account record written by the update: Id, Approval_Status__c and Approval_Change_Summary__c only.</description>
+        <name>AccountToUpdate</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+</Flow>

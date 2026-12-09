@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>AM01</fullName>
+        <default>false</default>
+        <label>NPP -Admin &amp; Office</label>
+    </customValue>
+    <customValue>
+        <fullName>AW01</fullName>
+        <default>false</default>
+        <label>Aeriated water</label>
+    </customValue>
+    <customValue>
+        <fullName>BE01</fullName>
+        <default>false</default>
+        <label>Beer</label>
+    </customValue>
+    <customValue>
+        <fullName>BL01</fullName>
+        <default>false</default>
+        <label>Building Supplies</label>
+    </customValue>
+    <customValue>
+        <fullName>BV01</fullName>
+        <default>false</default>
+        <label>Beverages</label>
+    </customValue>
+    <customValue>
+        <fullName>CH01</fullName>
+        <default>false</default>
+        <label>Chemical</label>
+    </customValue>
+    <customValue>
+        <fullName>CP01</fullName>
+        <default>false</default>
+        <label>Car Perfume</label>
+    </customValue>
+    <customValue>
+        <fullName>CS01</fullName>
+        <default>false</default>
+        <label>Cosmetics</label>
+    </customValue>
+    <customValue>
+        <fullName>CT01</fullName>
+        <default>false</default>
+        <label>Casting</label>
+    </customValue>
+    <customValue>
+        <fullName>CU01</fullName>
+        <default>false</default>
+        <label>Cullet</label>
+    </customValue>
+    <customValue>
+        <fullName>EL01</fullName>
+        <default>false</default>
+        <label>Electrical</label>
+    </customValue>
+    <customValue>
+        <fullName>EN01</fullName>
+        <default>false</default>
+        <label>Fuel &amp; Energy</label>
+    </customValue>
+    <customValue>
+        <fullName>FD01</fullName>
+        <default>false</default>
+        <label>Food</label>
+    </customValue>
+    <customValue>
+        <fullName>FN01</fullName>
+        <default>false</default>
+        <label>Fastners &amp; Hardware</label>
+    </customValue>
+    <customValue>
+        <fullName>FP01</fullName>
+        <default>false</default>
+        <label>Fluid Power</label>
+    </customValue>
+    <customValue>
+        <fullName>FR01</fullName>
+        <default>false</default>
+        <label>Color concentrate</label>
+    </customValue>
+    <customValue>
+        <fullName>FT01</fullName>
+        <default>false</default>
+        <label>Filteration</label>
+    </customValue>
+    <customValue>
+        <fullName>FX01</fullName>
+        <default>false</default>
+        <label>Jigs &amp; Fixtures</label>
+    </customValue>
+    <customValue>
+        <fullName>GE01</fullName>
+        <default>false</default>
+        <label>Gen Set Spares</label>
+    </customValue>
+    <customValue>
+        <fullName>GU01</fullName>
+        <default>false</default>
+        <label>Gauges</label>
+    </customValue>
+    <customValue>
+        <fullName>HS01</fullName>
+        <default>false</default>
+        <label>Health &amp; Safety</label>
+    </customValue>
+    <customValue>
+        <fullName>HV01</fullName>
+        <default>false</default>
+        <label>HVAC</label>
+    </customValue>
+    <customValue>
+        <fullName>ID01</fullName>
+        <default>false</default>
+        <label>Industrial Supplies</label>
+    </customValue>
+    <customValue>
+        <fullName>IN01</fullName>
+        <default>false</default>
+        <label>Electronics &amp; Inst</label>
+    </customValue>
+    <customValue>
+        <fullName>IS01</fullName>
+        <default>false</default>
+        <label>IS Spares</label>
+    </customValue>
+    <customValue>
+        <fullName>IT01</fullName>
+        <default>false</default>
+        <label>IT</label>
+    </customValue>
+    <customValue>
+        <fullName>IV01</fullName>
+        <default>false</default>
+        <label>IS Variables</label>
+    </customValue>
+    <customValue>
+        <fullName>LS01</fullName>
+        <default>false</default>
+        <label>Liquor/ Specialty</label>
+    </customValue>
+    <customValue>
+        <fullName>LU01</fullName>
+        <default>false</default>
+        <label>Oils &amp; Lubricants</label>
+    </customValue>
+    <customValue>
+        <fullName>ME01</fullName>
+        <default>false</default>
+        <label>Mould Equipment</label>
+    </customValue>
+    <customValue>
+        <fullName>MG01</fullName>
+        <default>false</default>
+        <label>Molten Glass</label>
+    </customValue>
+    <customValue>
+        <fullName>MH01</fullName>
+        <default>false</default>
+        <label>Material Handling</label>
+    </customValue>
+    <customValue>
+        <fullName>ML01</fullName>
+        <default>false</default>
+        <label>Mould (Blow &amp; Blank)</label>
+    </customValue>
+    <customValue>
+        <fullName>MSK1</fullName>
+        <default>false</default>
+        <label>Masking Tape</label>
+    </customValue>
+    <customValue>
+        <fullName>MT01</fullName>
+        <default>false</default>
+        <label>Metal</label>
+    </customValue>
+    <customValue>
+        <fullName>P101</fullName>
+        <default>false</default>
+        <label>Pharma Type-1</label>
+    </customValue>
+    <customValue>
+        <fullName>PE01</fullName>
+        <default>false</default>
+        <label>Plant Equipment &amp; MC</label>
+    </customValue>
+    <customValue>
+        <fullName>PF01</fullName>
+        <default>false</default>
+        <label>Perfume</label>
+    </customValue>
+    <customValue>
+        <fullName>PH01</fullName>
+        <default>false</default>
+        <label>Pharma</label>
+    </customValue>
+    <customValue>
+        <fullName>PM01</fullName>
+        <default>false</default>
+        <label>Primary Packaging</label>
+    </customValue>
+    <customValue>
+        <fullName>PM02</fullName>
+        <default>false</default>
+        <label>Secondary Packaging</label>
+    </customValue>
+    <customValue>
+        <fullName>PP01</fullName>
+        <default>false</default>
+        <label>Pipe &amp; fitting</label>
+    </customValue>
+    <customValue>
+        <fullName>PS01</fullName>
+        <default>false</default>
+        <label>Polythene &amp; Sand</label>
+    </customValue>
+    <customValue>
+        <fullName>PW01</fullName>
+        <default>false</default>
+        <label>Power transmmission</label>
+    </customValue>
+    <customValue>
+        <fullName>RF01</fullName>
+        <default>false</default>
+        <label>Refractory</label>
+    </customValue>
+    <customValue>
+        <fullName>RM01</fullName>
+        <default>false</default>
+        <label>RM - Chemicals</label>
+    </customValue>
+    <customValue>
+        <fullName>RM02</fullName>
+        <default>false</default>
+        <label>RM - Minerals</label>
+    </customValue>
+    <customValue>
+        <fullName>RM03</fullName>
+        <default>false</default>
+        <label>RM - Polythene</label>
+    </customValue>
+    <customValue>
+        <fullName>RM04</fullName>
+        <default>false</default>
+        <label>RM - Printing</label>
+    </customValue>
+    <customValue>
+        <fullName>RM05</fullName>
+        <default>false</default>
+        <label>RM-Screen Lab</label>
+    </customValue>
+    <customValue>
+        <fullName>RM06</fullName>
+        <default>false</default>
+        <label>RM-Metalizzing</label>
+    </customValue>
+    <customValue>
+        <fullName>RM07</fullName>
+        <default>false</default>
+        <label>RM-Coating</label>
+    </customValue>
+    <customValue>
+        <fullName>RM08</fullName>
+        <default>false</default>
+        <label>RM-Hot Foil Stamping</label>
+    </customValue>
+    <customValue>
+        <fullName>RM09</fullName>
+        <default>false</default>
+        <label>RM-Frosting</label>
+    </customValue>
+    <customValue>
+        <fullName>RP01</fullName>
+        <default>false</default>
+        <label>RM Processed Interna</label>
+    </customValue>
+    <customValue>
+        <fullName>SC01</fullName>
+        <default>false</default>
+        <label>Operational Scrap</label>
+    </customValue>
+    <customValue>
+        <fullName>SC02</fullName>
+        <default>false</default>
+        <label>Miscellaneous SCRAP</label>
+    </customValue>
+    <customValue>
+        <fullName>SC03</fullName>
+        <default>false</default>
+        <label>Asset Scrap</label>
+    </customValue>
+    <customValue>
+        <fullName>SEAMCC</fullName>
+        <default>false</default>
+        <label>Annual Maintenance</label>
+    </customValue>
+    <customValue>
+        <fullName>SECALB</fullName>
+        <default>false</default>
+        <label>Testing ,Calibration</label>
+    </customValue>
+    <customValue>
+        <fullName>SECIVL</fullName>
+        <default>false</default>
+        <label>Civil Services</label>
+    </customValue>
+    <customValue>
+        <fullName>SECNSL</fullName>
+        <default>false</default>
+        <label>Consultants</label>
+    </customValue>
+    <customValue>
+        <fullName>SEELEC</fullName>
+        <default>false</default>
+        <label>Electrical Services</label>
+    </customValue>
+    <customValue>
+        <fullName>SEEQIC</fullName>
+        <default>false</default>
+        <label>Equipment Installatn</label>
+    </customValue>
+    <customValue>
+        <fullName>SEETEQ</fullName>
+        <default>false</default>
+        <label>Electronics equipmt</label>
+    </customValue>
+    <customValue>
+        <fullName>SEFURN</fullName>
+        <default>false</default>
+        <label>Furnace repairing Sr</label>
+    </customValue>
+    <customValue>
+        <fullName>SEHRAD</fullName>
+        <default>false</default>
+        <label>HR &amp; Admin Services</label>
+    </customValue>
+    <customValue>
+        <fullName>SEITSR</fullName>
+        <default>false</default>
+        <label>IT services</label>
+    </customValue>
+    <customValue>
+        <fullName>SELOGI</fullName>
+        <default>false</default>
+        <label>LOG &amp; TRNP Services</label>
+    </customValue>
+    <customValue>
+        <fullName>SEMARK</fullName>
+        <default>false</default>
+        <label>Marketing services</label>
+    </customValue>
+    <customValue>
+        <fullName>SEMECH</fullName>
+        <default>false</default>
+        <label>Mechanical Services</label>
+    </customValue>
+    <customValue>
+        <fullName>SEMEMB</fullName>
+        <default>false</default>
+        <label>Membership &amp; SUBSCRN</label>
+    </customValue>
+    <customValue>
+        <fullName>SEMNSR</fullName>
+        <default>false</default>
+        <label>Manpower Services</label>
+    </customValue>
+    <customValue>
+        <fullName>SEMOLD</fullName>
+        <default>false</default>
+        <label>Mould Services</label>
+    </customValue>
+    <customValue>
+        <fullName>SEMTHN</fullName>
+        <default>false</default>
+        <label>MAT HNDL RC</label>
+    </customValue>
+    <customValue>
+        <fullName>SEOTHR</fullName>
+        <default>false</default>
+        <label>Service Others</label>
+    </customValue>
+    <customValue>
+        <fullName>SERENT</fullName>
+        <default>false</default>
+        <label>Rental charges</label>
+    </customValue>
+    <customValue>
+        <fullName>SESFTY</fullName>
+        <default>false</default>
+        <label>Safety Services</label>
+    </customValue>
+    <customValue>
+        <fullName>SK01</fullName>
+        <default>false</default>
+        <label>Skin Care</label>
+    </customValue>
+    <customValue>
+        <fullName>TD01</fullName>
+        <default>false</default>
+        <label>Accessories</label>
+    </customValue>
+    <customValue>
+        <fullName>TL01</fullName>
+        <default>false</default>
+        <label>Tooling</label>
+    </customValue>
+    <customValue>
+        <fullName>TM01</fullName>
+        <default>false</default>
+        <label>TM Services</label>
+    </customValue>
+    <description>This global picklist captures the Category of a product under a particular Line of Business associated with applicable records across the system.</description>
+    <masterLabel>Category</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

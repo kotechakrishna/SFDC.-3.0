@@ -1,0 +1,78 @@
+<template>
+    <lightning-modal-header label="SAP Pricing Options">
+        <div class="info">
+            <div class="tile wide">
+                <span class="tl">Product</span>
+                <span class="tv" title={productName}>{productName}</span>
+            </div>
+            <div class="tile">
+                <span class="tl">Customer</span>
+                <span class="tv" title={customerName}>{customerName}</span>
+            </div>
+            <div class="tile">
+                <span class="tl">Quantity</span>
+                <span class="tv">{quantityLabel} <small>pcs</small></span>
+            </div>
+            <div class="tile">
+                <span class="tl">Currency</span>
+                <span class="tv">{currencyCode}</span>
+            </div>
+            <div lwc:if={syncStatus} class="tile">
+                <span class="tl">SAP Status</span>
+                <span class={syncClass}><span class="dot"></span>{syncStatus}</span>
+            </div>
+        </div>
+    </lightning-modal-header>
+    <lightning-modal-body>
+        <p class="cap">Price Breakdown <span class="capnote">(All prices per 1000 pcs)</span></p>
+        <table class="ptbl">
+            <thead>
+                <tr>
+                    <th class="left" rowspan="2">Component</th>
+                    <th rowspan="2">Standard Price <c-pgp-source-badge source="SAP" help="SAP standard / budgeted price per 1000 pcs (base price only). Live from SAP, stored nowhere."></c-pgp-source-badge></th>
+                    <th colspan="2">Customer Reference <c-pgp-source-badge source="SAP" help="Allowed price band per 1000 pcs (SAP ZBPR min/max). Live from SAP, stored nowhere."></c-pgp-source-badge></th>
+                    <th rowspan="2">Your Price (Editable) <c-pgp-source-badge source="USER" help="Your quoted price per 1000 pcs; Apply saves it to the line."></c-pgp-source-badge></th>
+                </tr>
+                <tr>
+                    <th class="subcol">Min</th>
+                    <th class="subcol">Max</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={viewRows} for:item="r">
+                    <tr key={r.key}>
+                        <td>{r.label}<c-pgp-source-badge source={r.source} help={r.help}></c-pgp-source-badge></td>
+                        <td>{r.stdLabel}</td>
+                        <td>{r.minLabel}</td>
+                        <td>{r.maxLabel}</td>
+                        <td>
+                            <input
+                                class={r.inputClass}
+                                type="number"
+                                step="any"
+                                data-key={r.key}
+                                value={r.inputValue}
+                                title={r.inputTitle}
+                                aria-label={r.label}
+                                disabled={r.disabled}
+                                onchange={handleInput}
+                            />
+                        </td>
+                    </tr>
+                </template>
+                <tr class="total">
+                    <td>Total <c-pgp-source-badge source="FORMULA" help="Sum of the rows above"></c-pgp-source-badge></td>
+                    <td>{stdTotal}</td>
+                    <td>{minTotal}</td>
+                    <td>{maxTotal}</td>
+                    <td class="grand">{yourTotal}</td>
+                </tr>
+            </tbody>
+        </table>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+        
+        <lightning-button class="slds-m-left_x-small" variant="brand" label="Apply Selected Price" disabled={applyDisabled} onclick={handleApply}></lightning-button>
+    </lightning-modal-footer>
+</template>

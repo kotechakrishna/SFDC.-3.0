@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Filter_Scope__c</fullName>
+    <description>Optional record-visibility scope applied on top of normal sharing, recognized by GenericOwnerManagerController.getRecords(). Blank means no extra scope (all records the running user can see via sharing). &quot;CreatedByCurrentUser&quot; restricts the list to records created by the running user (by CreatedById). &quot;OwnedByCurrentUser&quot; restricts the list to records the running user currently owns (by OwnerId) - reassigning a record away removes it from the owner&apos;s own list on refresh. &quot;SelectedOwner&quot; is the legacy BKR &quot;pick a current owner&quot; flow: shows nothing until the LWC supplies an explicit filterOwnerId, then restricts to that user&apos;s OwnerId. Any other/blank value is treated as no extra scope. Ignored whenever Relationship_Field__c + a record-page recordId apply instead (see getRecords doc).</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Filter Scope</label>
+    <length>40</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

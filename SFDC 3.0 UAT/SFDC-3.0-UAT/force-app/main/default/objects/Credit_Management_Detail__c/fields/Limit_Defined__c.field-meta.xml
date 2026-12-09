@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Limit_Defined__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>SAP credit limit amount for this credit segment (SAP CreditInfos Limit_Defined). Replaces Account.Credit_Limit__c, which SAP no longer sends. API name kept for the SAP mapping.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Credit limit set in SAP for this credit segment.</inlineHelpText>
+    <label>Credit Limit</label>
+    <precision>15</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

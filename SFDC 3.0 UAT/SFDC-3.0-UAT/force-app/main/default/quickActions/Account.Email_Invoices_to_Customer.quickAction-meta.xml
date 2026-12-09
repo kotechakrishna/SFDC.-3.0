@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Opens the Invoice Email To Customer screen flow from a Branch Account.</description>
+    <flowDefinition>Invoice_Email_To_Customer</flowDefinition>
+    <label>Email Invoices to Customer</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

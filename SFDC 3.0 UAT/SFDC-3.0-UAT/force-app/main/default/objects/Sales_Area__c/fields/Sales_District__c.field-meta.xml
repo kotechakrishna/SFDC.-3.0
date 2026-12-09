@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_District__c</fullName>
+    <description>SAP sales district of the customer.</description>
+    <inlineHelpText>Select the sales district the customer belongs to.</inlineHelpText>
+    <label>Sales District</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Sales_District</valueSetName>
+    </valueSet>
+</CustomField>

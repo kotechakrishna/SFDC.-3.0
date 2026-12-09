@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Drives the Website Inquiry to Lead LWC (Outlook email application pane) via WebsiteInquiryLeadController. Defines which email subjects identify a website inquiry, which email labels map to which Lead fields, and how website &quot;Interested In&quot; values map to Lead Line of Business values, so website form label changes need no code change.</description>
+    <label>Website Inquiry Mapping</label>
+    <pluralLabel>Website Inquiry Mappings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

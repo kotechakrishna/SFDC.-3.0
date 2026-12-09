@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Combination__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates whether multiple orders can be combined into one delivery.</description>
+    <inlineHelpText>Check if orders for this customer can be combined in a single delivery.</inlineHelpText>
+    <label>Order Combination</label>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

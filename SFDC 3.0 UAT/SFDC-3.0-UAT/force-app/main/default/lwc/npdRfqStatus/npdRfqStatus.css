@@ -1,0 +1,283 @@
+.npd-body {
+  min-height: 2rem;
+}
+
+/* Notices: light box, coloured left edge */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--slds-g-color-accent-2, #0176d3);
+  border-radius: var(--slds-g-radius-border-2, 0.25rem);
+  background: var(--slds-g-color-surface-container-2, #eef4ff);
+  color: var(--slds-g-color-on-surface-2, #181818);
+  line-height: 1.5;
+}
+.notice-icon {
+  flex: none;
+  margin-top: 0.125rem;
+}
+.notice_warning {
+  border-left-color: var(--slds-g-color-warning-1, #dd7a01);
+}
+.notice_error {
+  border-left-color: var(--slds-g-color-error-1, #ba0517);
+}
+.notice_neutral {
+  border-left-color: var(--slds-g-color-border-2, #939393);
+  margin-bottom: 0;
+}
+
+/* One RFQ */
+.rfq {
+  border: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+  border-radius: var(--slds-g-radius-border-2, 0.25rem);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.block {
+  border-top: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+.block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.375rem;
+}
+
+/* ---------------------------------------------------------------- feasibility details (collapsible) */
+.feas-summary {
+  cursor: pointer;
+}
+.feas-summary > span + span {
+  margin-left: 0.5rem;
+}
+.feas {
+  border-top: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+  margin-top: 0.625rem;
+  padding-top: 0.625rem;
+}
+.feas-head {
+  margin-bottom: 0.5rem;
+}
+.feas-title {
+  font-weight: 700;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 7), minmax(0, 1fr));
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.track::before {
+  content: "";
+  position: absolute;
+  left: calc(50% / var(--steps, 7));
+  right: calc(50% / var(--steps, 7));
+  top: 0.5rem;
+  height: 1px;
+  background: var(--slds-g-color-border-2, #d8d8d8);
+}
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.marker {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 1.0625rem;
+  height: 1.0625rem;
+  margin-bottom: 0.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--slds-g-color-border-2, #c9c9c9);
+  background: var(--slds-g-color-surface-1, #ffffff);
+  color: var(--slds-g-color-neutral-base-100, #ffffff);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 0.9375rem;
+  text-align: center;
+}
+.step-label {
+  font-weight: 600;
+}
+.step-date {
+  color: var(--slds-g-color-on-surface-1, #5c5c5c);
+  font-size: 0.6875rem;
+}
+.step_done .marker {
+  background: var(--slds-g-color-success-1, #2e844a);
+  border-color: var(--slds-g-color-success-1, #2e844a);
+}
+.step_done .marker::after {
+  content: "\2713";
+}
+.step_progress .marker {
+  border: 2px solid var(--slds-g-color-warning-1, #dd7a01);
+}
+.step_rejected .marker {
+  background: var(--slds-g-color-error-1, #ba0517);
+  border-color: var(--slds-g-color-error-1, #ba0517);
+}
+.step_rejected .marker::after {
+  content: "\2715";
+}
+.step_notneeded .marker::after {
+  content: "\2013";
+  color: var(--slds-g-color-on-surface-1, #939393);
+}
+.step_notstarted .step-status,
+.step_notneeded .step-status {
+  color: var(--slds-g-color-on-surface-1, #8a8a8a);
+}
+
+/* ---------------------------------------------------------------- SAP stage hover / focus card */
+.track_stages .step {
+  cursor: default;
+  border-radius: var(--slds-g-radius-border-2, 0.25rem);
+}
+.track_stages .step:hover .step-label,
+.track_stages .step:focus-visible .step-label {
+  color: var(--slds-g-color-accent-2, #0176d3);
+}
+.step-card {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 10;
+  width: 15rem;
+  margin-top: 0.25rem;
+  padding: 0.75rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+  border-radius: var(--slds-g-radius-border-2, 0.25rem);
+  background: var(--slds-g-color-surface-1, #ffffff);
+  box-shadow: var(--slds-g-shadow-2, 0 2px 8px rgba(0, 0, 0, 0.16));
+  color: var(--slds-g-color-on-surface-2, #181818);
+  text-align: left;
+}
+.track_stages .step:hover .step-card,
+.track_stages .step:focus-within .step-card {
+  display: block;
+}
+/* Keep the card inside the component at both ends */
+.track_stages .step:nth-child(-n + 2) .step-card {
+  left: 0;
+  transform: none;
+}
+.track_stages .step:nth-last-child(-n + 2) .step-card {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.card-title {
+  font-weight: 700;
+}
+.card-status {
+  margin-bottom: 0.5rem;
+  color: var(--slds-g-color-on-surface-1, #5c5c5c);
+}
+.card-status_done {
+  color: var(--slds-g-color-success-1, #2e844a);
+}
+.card-status_progress {
+  color: var(--slds-g-color-warning-1, #a96404);
+}
+.card-facts {
+  display: grid;
+  row-gap: 0.25rem;
+}
+.card-fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.card-fact dt {
+  color: var(--slds-g-color-on-surface-1, #5c5c5c);
+}
+.card-fact dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.card-note {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+  color: var(--slds-g-color-on-surface-1, #5c5c5c);
+}
+
+/* ---------------------------------------------------------------- Refresh: replay the stage fill, left to right */
+.track_replay .step_done .marker {
+  animation: stage-fill 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.12s);
+}
+.track_replay .step_progress .marker {
+  animation: stage-pulse 0.6s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.12s);
+}
+@keyframes stage-fill {
+  from {
+    transform: scale(0.6);
+    border-color: var(--slds-g-color-border-2, #c9c9c9);
+    background: var(--slds-g-color-surface-1, #ffffff);
+    color: transparent;
+  }
+}
+@keyframes stage-pulse {
+  from {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track_replay .marker {
+    animation: none;
+  }
+}
+
+/* Narrow screens (phone, narrow column): steps listed vertically */
+@media (max-width: 30em) {
+  .track {
+    grid-template-columns: 1fr;
+    row-gap: 0.375rem;
+  }
+  .track::before {
+    display: none;
+  }
+  .step {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    text-align: left;
+    gap: 0 0.5rem;
+  }
+  .marker {
+    align-self: center;
+    margin-bottom: 0;
+  }
+  .step-card {
+    position: static;
+    flex-basis: 100%;
+    width: auto;
+    margin-left: 1.5rem;
+    transform: none;
+  }
+}

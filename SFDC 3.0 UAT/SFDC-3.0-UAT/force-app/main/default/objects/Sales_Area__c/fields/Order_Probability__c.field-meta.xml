@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Probability__c</fullName>
+    <description>Probability (percent) that a quotation becomes a sales order.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the order probability in percent (0-100).</inlineHelpText>
+    <label>Order Probability</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

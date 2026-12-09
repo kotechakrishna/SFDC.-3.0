@@ -1,0 +1,219 @@
+<template>
+    <div class="rom-container">
+        <template if:true={isLoading}>
+            <div class="slds-spinner_container">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- ============ SECTION 1: HEADER + REASSIGN CONTROLS ============ -->
+        <section class="rom-top-section">
+            <header class="rom-header slds-p-around_medium">
+                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-wrap">
+                    <div class="slds-media slds-media_center slds-no-space">
+                        <div class="slds-media__figure">
+                            <span class="slds-icon_container rom-header-icon">
+                                <lightning-icon icon-name="standard:groups" size="medium" variant="inverse"></lightning-icon>
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <h1 class="slds-text-heading_large rom-title">{pageTitle}</h1>
+                            <p class="slds-text-body_small rom-subtitle">Reassign record ownership quickly and safely</p>
+                        </div>
+                    </div>
+                    <div class="rom-record-count">
+                        <span class="slds-badge slds-badge_lightest">{recordCount} record(s)</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="slds-grid slds-gutters slds-wrap slds-p-horizontal_medium slds-p-top_small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-bottom_small">
+                    <div class="rom-card slds-box">
+                        <p class="slds-text-title_caps slds-text-color_weak">Current Owner</p>
+                        <p class="slds-text-heading_medium rom-card-value">{currentOwnerSummary}</p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-bottom_small">
+                    <div class="rom-card slds-box">
+                        <p class="slds-text-title_caps slds-text-color_weak">New Owner</p>
+                        <p class="slds-text-heading_medium rom-card-value">{newOwnerSummary}</p>
+                    </div>
+                </div>
+            </div>
+
+            <template if:true={hasBulkPermission}>
+                <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                    <div class="rom-card slds-box slds-grid slds-gutters slds-grid_vertical-align-center slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                            <lightning-input
+                                type="checkbox"
+                                label="Reassign Owner to All Selected Records"
+                                checked={globalReassignChecked}
+                                onchange={handleGlobalReassignChange}
+                            ></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                            <label class="slds-form-element__label">New Owner</label>
+                            <div class={globalComboboxClass}>
+                                <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                                    <template if:true={globalIsSearching}>
+                                        <lightning-icon icon-name="utility:spinner" size="x-small" class="rom-lookup-icon"></lightning-icon>
+                                    </template>
+                                    <input
+                                        type="text"
+                                        class="slds-input slds-combobox__input"
+                                        placeholder="Search for a user..."
+                                        value={globalSearchTerm}
+                                        onfocus={handleGlobalFocus}
+                                        onblur={handleGlobalBlur}
+                                        oninput={handleGlobalSearchInput}
+                                        autocomplete="off"
+                                    />
+                                    <template if:true={globalHasSelection}>
+                                        <button class="slds-button slds-button_icon rom-lookup-clear" title="Clear" onclick={handleGlobalClear}>
+                                            <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                                        </button>
+                                    </template>
+                                </div>
+                                <template if:true={globalShowDropdown}>
+                                    <div class="slds-dropdown slds-dropdown_fluid slds-dropdown_length-5" role="listbox">
+                                        <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                            <template if:true={globalHasSuggestions}>
+                                                <template for:each={globalSuggestions} for:item="user">
+                                                    <li key={user.userId} class="slds-listbox__item" role="presentation">
+                                                        <div
+                                                            class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small rom-lookup-option"
+                                                            data-id={user.userId}
+                                                            data-name={user.name}
+                                                            onmousedown={handleGlobalSelect}
+                                                        >
+                                                            <span class="slds-media__figure slds-listbox__option-icon">
+                                                                <lightning-icon icon-name="standard:user" size="x-small"></lightning-icon>
+                                                            </span>
+                                                            <span class="slds-media__body">
+                                                                <span class="slds-truncate">{user.name}</span>
+                                                            </span>
+                                                        </div>
+                                                    </li>
+                                                </template>
+                                            </template>
+                                            <template if:false={globalHasSuggestions}>
+                                                <li class="slds-listbox__item" role="presentation">
+                                                    <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small">
+                                                        <span class="slds-text-color_weak slds-p-around_x-small">No users found</span>
+                                                    </div>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </section>
+
+        <!-- ============ SECTION 2: DATATABLE ============ -->
+        <section class="rom-table-section slds-p-horizontal_medium">
+            <template if:true={hasRecords}>
+                <div class="rom-table-wrapper slds-box slds-p-around_none">
+                    <table class="slds-table slds-table_bordered slds-table_fixed-layout rom-table">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="rom-checkbox-col" scope="col">
+                                    <input type="checkbox" checked={allSelected} onchange={handleSelectAllChange} />
+                                </th>
+                                <template for:each={columnDefs} for:item="col">
+                                    <th key={col.fieldName} scope="col">
+                                        <span class="slds-truncate" title={col.label}>{col.label}</span>
+                                    </th>
+                                </template>
+                                <th scope="col" class="rom-new-owner-col">
+                                    <span class="slds-truncate">New Owner</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={tableRows} for:item="row">
+                                <tr key={row.Id} class="slds-hint-parent">
+                                    <td class="rom-checkbox-col">
+                                        <input type="checkbox" data-id={row.Id} checked={row.isSelected} onchange={handleRowCheckboxChange} />
+                                    </td>
+                                    <template for:each={row.cells} for:item="cell">
+                                        <td key={cell.key}>
+                                            <template if:true={cell.isStatus}>
+                                                <span class={cell.badgeClass}>{cell.value}</span>
+                                            </template>
+                                            <template if:false={cell.isStatus}>
+                                                <span class="slds-truncate" title={cell.value}>{cell.value}</span>
+                                            </template>
+                                        </td>
+                                    </template>
+                                    <td class="rom-new-owner-col">
+                                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click rom-row-lookup">
+                                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                                                <input
+                                                    type="text"
+                                                    class="slds-input slds-combobox__input rom-row-input"
+                                                    placeholder="Search owner..."
+                                                    value={row.rowSearchTerm}
+                                                    data-id={row.Id}
+                                                    disabled={globalReassignChecked}
+                                                    onfocus={handleRowFocus}
+                                                    onblur={handleRowBlur}
+                                                    oninput={handleRowSearchInput}
+                                                    autocomplete="off"
+                                                />
+                                                <template if:true={row.rowOwnerId}>
+                                                    <button class="slds-button slds-button_icon rom-lookup-clear" data-id={row.Id} title="Clear" onclick={handleRowClear}>
+                                                        <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                                                    </button>
+                                                </template>
+                                            </div>
+                                            <template if:true={row.rowShowDropdown}>
+                                                <div class="slds-dropdown slds-dropdown_fluid slds-dropdown_length-5 rom-row-dropdown" role="listbox">
+                                                    <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                                        <template for:each={row.rowSuggestions} for:item="user">
+                                                            <li key={user.userId} class="slds-listbox__item" role="presentation">
+                                                                <div
+                                                                    class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small rom-lookup-option"
+                                                                    data-row-id={row.Id}
+                                                                    data-id={user.userId}
+                                                                    data-name={user.name}
+                                                                    onmousedown={handleRowSelect}
+                                                                >
+                                                                    <span class="slds-media__body">
+                                                                        <span class="slds-truncate">{user.name}</span>
+                                                                    </span>
+                                                                </div>
+                                                            </li>
+                                                        </template>
+                                                    </ul>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+            <template if:false={hasRecords}>
+                <div class="rom-empty-state slds-illustration slds-illustration_small slds-p-around_large slds-text-align_center slds-box">
+                    <lightning-icon icon-name="utility:records" size="large" class="slds-m-bottom_small rom-empty-icon"></lightning-icon>
+                    <h3 class="slds-text-heading_medium">No records found</h3>
+                    <p class="slds-text-body_regular slds-text-color_weak">There are no {objectLabel} records available for you to manage.</p>
+                </div>
+            </template>
+        </section>
+
+        <!-- ============ SECTION 3: SAVE / CANCEL ============ -->
+        <footer class="rom-footer slds-p-around_medium slds-grid slds-grid_align-end">
+            <lightning-button label="Cancel" onclick={handleCancel} class="slds-m-right_small"></lightning-button>
+            <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+        </footer>
+    </div>
+</template>

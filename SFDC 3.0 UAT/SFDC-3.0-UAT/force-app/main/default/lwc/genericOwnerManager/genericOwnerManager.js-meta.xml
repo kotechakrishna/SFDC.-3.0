@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata" fqn="genericOwnerManager">
+    <apiVersion>60.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Generic Owner Manager</masterLabel>
+    <description>Configurable dashboard for bulk-reassigning record ownership on any SObject with an active Owner_Manager_Config__mdt record. On a Record Page, objectApiName/recordId come from page context and narrow results per that object's configuration.</description>
+    <targets>
+        <target>lightning__Tab</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__RecordAction</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__RecordPage">
+            <property
+                name="objectApiName"
+                type="String"
+                default="Lead"
+                label="Object API Name"
+                datasource="Lead,Account"
+                description="API name of the object to manage owners for. Must match an active Owner_Manager_Config__mdt record's Object_Api_Name__c value. On a Record Page, set this to match the page's own object so recordId-based filtering (Filter_Scope__c/Relationship_Field__c) applies correctly."
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

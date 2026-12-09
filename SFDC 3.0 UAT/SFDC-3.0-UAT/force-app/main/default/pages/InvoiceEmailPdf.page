@@ -1,0 +1,99 @@
+<apex:page controller="InvoiceEmailPdfController" renderAs="pdf" applyBodyTag="false" showHeader="false" standardStylesheets="false">
+<!-- Invoice Statement PDF. Look follows the Price Quotation PDF (PgpQuotationHtml): same letterhead,
+     palette and table style. Table-based layout on purpose (PDF renderer supports only basic CSS). -->
+<html>
+<head>
+<style type="text/css">
+    @page {
+        margin: 14mm 12mm 16mm 12mm;
+        @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: Helvetica, Arial, sans-serif; font-size: 8pt; color: #5b6b7d; }
+    }
+    body { font-family: Helvetica, Arial, sans-serif; color: #1f2a37; font-size: 11px; }
+    table { border-collapse: collapse; }
+    .cell { border: 1px solid #d3dce8; padding: 5px 8px; vertical-align: top; }
+    .grid td { border: 1px solid #9db5d3; padding: 5px 8px; vertical-align: top; width: 33.33%; }
+    .lbl { font-size: 9px; color: #5b6b7d; margin-bottom: 2px; }
+    .val { font-weight: bold; color: #1f2a37; }
+    .bar { background: #2c5282; color: #ffffff; padding: 6px 10px; font-size: 11.5px; font-weight: bold; letter-spacing: 0.3px; margin-top: 14px; }
+    .head td { background: #eef3f9; color: #0b3a6e; font-weight: bold; border: 1px solid #d3dce8; padding: 5px 8px; }
+    .num { text-align: right; }
+    .over { color: #c0392b; font-weight: bold; }
+    .tot td { border: 1px solid #9db5d3; padding: 6px 8px; background: #dde9f8; color: #0b3a6e; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<!-- Letterhead (same as Price Quotation) -->
+<table style="width:100%;border-bottom:2px solid #0176d3"><tr>
+    <td style="vertical-align:top;font-size:11.5px;line-height:1.55;padding-bottom:10px">
+        PGP Glass Private Limited,<br/>1102 11th Floor,<br/>Tower 2B,<br/>One World Center,<br/>Senapati Bapat Marg,<br/>Prabhadevi (West),<br/>Mumbai - 400013,<br/>Maharashtra (India)
+    </td>
+    <td style="vertical-align:top;text-align:right;width:190px;padding-bottom:10px">
+        <img src="{!URLFOR($Resource.PGP_logo)}" alt="PGP Glass" width="170" style="width:170px"/>
+    </td>
+</tr></table>
+
+<h1 style="text-align:center;font-size:22px;font-weight:bold;color:#0b3a6e;margin:14px 0 3px">Invoice Statement</h1>
+<p style="text-align:center;font-size:11px;color:#5b6b7d;margin:0 0 12px">Statement of outstanding invoices</p>
+
+<table class="grid" style="width:100%;table-layout:fixed;font-size:11px">
+    <tr>
+        <td><div class="lbl">Customer</div><div class="val"><apex:outputText value="{!IF(ISBLANK(accountName), '-', accountName)}"/></div></td>
+        <td><div class="lbl">Opportunity</div><div class="val"><apex:outputText value="{!IF(ISBLANK(opportunityName), '-', opportunityName)}"/></div></td>
+        <td><div class="lbl">Statement Date</div><div class="val"><apex:outputText value="{0,date,dd-MMM-yyyy}"><apex:param value="{!generatedOn}"/></apex:outputText></div></td>
+    </tr>
+    <tr>
+        <td><div class="lbl">Currency</div><div class="val"><apex:outputText value="{!IF(ISBLANK(currencyCode), '-', currencyCode)}"/></div></td>
+        <td><div class="lbl">Number of Invoices</div><div class="val">{!invoiceCount}</div></td>
+        <td><div class="lbl">Prepared By</div><div class="val"><apex:outputText value="{!IF(ISBLANK(preparedBy), '-', preparedBy)}"/></div></td>
+    </tr>
+</table>
+
+<div class="bar">Outstanding Invoices</div>
+<table style="width:100%;font-size:10.5px">
+    <tr class="head">
+        <td style="width:5%">#</td>
+        <td style="width:19%">Invoice No</td>
+        <td style="width:12%">Invoice Date</td>
+        <td style="width:12%">Due Date</td>
+        <td class="num" style="width:14%">Amount</td>
+        <td class="num" style="width:13%">Received</td>
+        <td class="num" style="width:14%">Pending</td>
+        <td class="num" style="width:11%">Days Overdue</td>
+    </tr>
+    <apex:variable var="n" value="{!0}"/>
+    <apex:repeat value="{!invoices}" var="i">
+        <apex:variable var="n" value="{!n + 1}"/>
+        <tr>
+            <td class="cell">{!n}</td>
+            <td class="cell"><apex:outputText value="{!IF(ISBLANK(i.Invoice_No__c), i.Name, i.Invoice_No__c)}"/></td>
+            <td class="cell"><apex:outputText value="{0,date,dd-MMM-yyyy}"><apex:param value="{!i.Invoice_Date__c}"/></apex:outputText></td>
+            <td class="cell"><apex:outputText value="{0,date,dd-MMM-yyyy}"><apex:param value="{!i.INVOICE_DUE_DATE__c}"/></apex:outputText></td>
+            <td class="cell num"><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!i.INVOICE_AMOUNT__c}"/></apex:outputText></td>
+            <td class="cell num"><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!i.Collected_Amount__c}"/></apex:outputText></td>
+            <td class="cell num"><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!i.Pending_Amount__c}"/></apex:outputText></td>
+            <td class="cell num"><apex:outputText styleClass="{!IF(i.Is_Overdue__c, 'over', '')}" value="{!IF(i.Is_Overdue__c, TEXT(i.Days_Overdue__c), '-')}"/></td>
+        </tr>
+    </apex:repeat>
+    <tr class="tot">
+        <td colspan="4">Total</td>
+        <td class="num"><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!totalAmount}"/></apex:outputText></td>
+        <td class="num"><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!totalCollected}"/></apex:outputText></td>
+        <td class="num"><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!totalPending}"/></apex:outputText></td>
+        <td></td>
+    </tr>
+</table>
+
+<p style="margin-top:16px;font-size:11px;line-height:1.6">
+    We request you to kindly arrange the payment of the outstanding amount at the earliest. If the payment has
+    already been made, please share the remittance details so that we may update our records.
+</p>
+
+<table style="width:100%;margin-top:14px;font-size:9.5px;color:#5b6b7d;border-top:1px solid #d3dce8"><tr>
+    <td style="padding-top:4px">Invoice Statement &middot; system generated</td>
+    <td style="padding-top:4px;text-align:right">PGP Glass Private Limited &middot; Commercially confidential</td>
+</tr></table>
+
+</body>
+</html>
+</apex:page>

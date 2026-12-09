@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PGP_Item_No__c</fullName>
+    <description>Competitor&apos;s PGP item number for this deal. Prefilled from Competitor master when available.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the unique PGP item number for the competitor&apos;s product.</inlineHelpText>
+    <label>PGP Item No.</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reconciliation_Account__c</fullName>
+    <description>SAP general ledger reconciliation account for the customer in this company code.</description>
+    <inlineHelpText>Select the reconciliation account.</inlineHelpText>
+    <label>Reconciliation Account</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>0002810910</fullName>
+                <default>false</default>
+                <label>0002810910 - Advance Received from Customer</label>
+            </value>
+            <value>
+                <fullName>0004200010</fullName>
+                <default>false</default>
+                <label>0004200010 - Trade Debtors- Local</label>
+            </value>
+            <value>
+                <fullName>0004200020</fullName>
+                <default>false</default>
+                <label>0004200020 - Trade Debtors- Exports</label>
+            </value>
+            <value>
+                <fullName>0004200030</fullName>
+                <default>false</default>
+                <label>0004200030 - Trade Debtors- Scrap &amp; Others</label>
+            </value>
+            <value>
+                <fullName>0004200040</fullName>
+                <default>false</default>
+                <label>0004200040 - Trade Debtors- Group Company</label>
+            </value>
+            <value>
+                <fullName>0004200043</fullName>
+                <default>false</default>
+                <label>0004200043 - PROVISION FOR CUSTOMER RE</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

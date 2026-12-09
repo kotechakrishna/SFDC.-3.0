@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Org__c</fullName>
+    <description>SAP sales organization responsible for this sales area.</description>
+    <inlineHelpText>Select the SAP sales organization.</inlineHelpText>
+    <label>Sales Organization</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1100</fullName>
+                <default>false</default>
+                <label>1100 - PGPGPL IN</label>
+            </value>
+            <value>
+                <fullName>2100</fullName>
+                <default>false</default>
+                <label>2100 - PGP SL</label>
+            </value>
+            <value>
+                <fullName>4100</fullName>
+                <default>false</default>
+                <label>4100 - PGP US</label>
+            </value>
+            <value>
+                <fullName>5100</fullName>
+                <default>false</default>
+                <label>5100 - PGP FR</label>
+            </value>
+            <value>
+                <fullName>9100</fullName>
+                <default>false</default>
+                <label>9100 - Ansa Decoglass Pvt L</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

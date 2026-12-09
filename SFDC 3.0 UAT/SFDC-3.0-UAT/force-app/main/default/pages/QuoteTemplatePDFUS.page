@@ -1,0 +1,343 @@
+<apex:page standardController="Quote" extensions="QuoteTemplateControllerUS" renderAs="pdf"  standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false" showHeader="false">
+    <html>
+        <head>
+            <style>
+                body { font-family: Arial, sans-serif; font-size: 10px; margin: 0; padding: 0; }
+                table { border-collapse: collapse; }
+                th, td { border: 1px solid black; padding: 5px; }
+                .no-border td { border: none; }
+            </style>
+        </head>
+        <body>
+            <!-- Header Section -->
+            <table style="width:100%; border:0; margin-top:10px;" class="no-border">
+                <tr>
+                    <!-- Left: PGP Company Address Info -->
+                    <td style="width:50%; text-align:left; vertical-align:top; font-size:10pt;" class="no-border">
+                        <p style="margin:0; line-height:1.4;">
+                            <apex:outputText value="{!SUBSTITUTE(quoteData.PGPAddress, ',', ',<br/>')}" escape="false"/>
+                            <br/>
+                        </p>
+                    </td>
+                    
+                    <!-- Right: PGP Company Logo -->
+                    <td style="width:50%; text-align:right; vertical-align:top; padding-right:20px;" class="no-border">
+                        <apex:image url="{!URLFOR($Resource.PGP_LOGO)}"
+                                    width="120" height="80"
+                                    alt="PGP Glass Logo"/>
+                    </td>
+                </tr>
+            </table>
+
+            <div style="clear: both;"></div>
+            <div style="text-align: center; font-size: 20px; font-weight: bold; margin-top: 20px; padding: 5px;">
+                 Price Quotation
+            </div>
+
+            <!-- Quote Details Table -->
+            <!-- Quote Details Table -->
+            <table style="width: 100%; margin-top: 10px;">
+                <tr>
+                    <td style="width:25%; vertical-align: top;"><b>Customer Number</b><br/><apex:outputText value="{!quoteData.customerNumber}" /></td>
+                    <td style="width:25%; vertical-align: top;"><b>Delivery Company Name</b><br/><apex:outputText value="{!quoteData.DeliveryCompanyName}" escape="false"/></td>
+                    <td style="vertical-align: top;"><b>Part Description[PGP]</b><br/><apex:outputText value="{!quoteData.partDescription}" /></td>
+                    <td style="width:25%; vertical-align: top;"><b>Quotation Number</b><br/><apex:outputText value="{!quoteData.quotationNumber}" /></td>
+                </tr>
+                <tr>
+                    <td style="width:25%; vertical-align: top;"><b>Customer Name</b><br/><apex:outputText value="{!quoteData.customerName}" /></td>
+                    <td style="width:25%; vertical-align: top;"><b>Delivery Company Address</b><br/><apex:outputText value="{!quoteData.DeliveryCompanyAddress}" escape="false"/></td>
+                    <td style="vertical-align: top;"><b>Customer Product Desc/Project Number</b><br/><apex:outputText value="{!quoteData.projectNumber}" /></td>
+                    <td style="width:25%; vertical-align: top;"><b>Quotation Date</b><br/><apex:outputText value="{!quoteData.quotationDate}" /></td>
+                </tr>
+                <tr>
+                    <td style="width:25%; vertical-align: top;"><b>Customer Address</b><br/><apex:outputText value="{!quoteData.customerAddress}" escape="false" /></td>
+                    <td style="vertical-align: top;"><b>External Treat</b><br/><apex:outputText value="{!quoteData.externalTreat}" /></td>
+                    <td style="vertical-align: top;"><b>PGP Drawing/MRN/Mat. Number</b><br/><apex:outputText value="{!quoteData.drawingNumber}" /></td>
+                    <td style="vertical-align: top;"><b>Prior Quotation #</b><br/><apex:outputText value="{!quoteData.priorQuotation}" /></td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;"><b>Customer Contact Name</b><br/><apex:outputText value="{!quoteData.customerContact}" /></td>
+                    <td style="vertical-align: top;"><b>Internal Treat.</b><br/><apex:outputText value="{!quoteData.internalTreat}" /></td>
+                    <td style="vertical-align: top;"><b>Glass Type</b><br/><apex:outputText value="{!quoteData.glassType}" /></td>
+                    <td style="vertical-align: top;"><b>Material Category</b><br/><apex:outputText value="{!quoteData.material}" /></td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;"><b>Customer Service fax/Phone No.</b><br/><apex:outputText value="{!quoteData.customerServiceFax}" /></td>
+                    <td style="vertical-align: top;"><b>Fire Polish</b><br/><apex:outputText value="{!quoteData.firePolish}" /></td>
+                    <td style="width:25%; vertical-align: top;"><b>Glass Colour</b><br/><apex:outputText value="{!quoteData.GlassColour}" /></td>
+                    <td style="vertical-align: top;"><b>Plant of Manufacturing</b><br/><apex:outputText value="{!quoteData.plantOfManufacturing}" /></td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;"><b>Sales Representative</b><br/><apex:outputText value="{!quoteData.salesRepresentative}" /></td>
+                    <td style="vertical-align: top;"><b>PDI</b><br/><apex:outputText value="{!quoteData.pds}" /></td>
+                    <td style="vertical-align: top;"><b>Neck Finish</b><br/><apex:outputText value="{!quoteData.neckFinish}" /></td>
+                    <td style="vertical-align: top;"><b>Market Segment</b><br/><apex:outputText value="{!quoteData.marketSegment}" /></td>
+                </tr><tr>
+                    <td style="vertical-align: top;"><b>Deco Process</b><br/><apex:outputText value="{!quoteData.decoProcess}" /></td>
+                    <td style="vertical-align: top;"><b>wt/ozs</b><br/><apex:outputText value="{!quoteData.wtozs}" /></td>
+                    <td style="vertical-align: top;"><b>wt/grams</b><br/><apex:outputText value="{!quoteData.wtgms}" /></td>
+                    <td style="vertical-align: top;"><b>Sort</b><br/><apex:outputText value="{!quoteData.sort1}" /></td>
+                </tr>
+            </table>
+            
+            <!-- Pricing Section -->
+            <p style="margin-top: 15px;"><b>ConditionType: &nbsp;</b><apex:outputText value="{!quoteData.ConditionType}"/></p>
+            <p style="margin-top: 15px;"><b>CURRENCY: &nbsp;</b><apex:outputText value="{!quoteData.currencyType}"/></p>
+            <p style="margin-top: 15px;"><b>PRICING SECTION: &nbsp;</b><apex:outputText value=" "/></p>
+            <table style="width: 100%; margin-top: 5px;">
+                <thead>
+                    <tr>
+                        <th style="width: 30%; text-align: left;">PRODUCTION RUN (PER M)</th>
+                        <apex:repeat value="{!quoteData.productionRunPrices}" var="prodRun">
+                            <th style="text-align: center;">
+                                <apex:outputText value="{!prodRun.runSize}" />
+                            </th>
+                        </apex:repeat>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:outputText rendered="{!quoteData.showGlassPrice}">
+                        <tr rendered="{!quoteData.showGlassPrice}">
+                            <td style="padding: 5px;">GLASS PRICE/M:</td>
+                            <apex:repeat value="{!quoteData.productionRunPrices}" var="prodRun">
+                                <td style="padding: 5px; text-align: center;">
+                                    <apex:outputText value="{!prodRun.glassPrice}" rendered="{!NOT(ISNULL(prodRun.glassPrice))}" />
+                                </td>
+                            </apex:repeat>
+                        </tr>
+                    </apex:outputText>
+                    <apex:outputText rendered="{!quoteData.showFlexoPackaging}">
+                        <tr>
+                            <td rendered="{!quoteData.showFlexoPackaging}" style="padding: 5px;">FLEXO PACKAGING /M:</td>
+                            <apex:repeat value="{!quoteData.productionRunPrices}" var="prodRun" rendered="{!quoteData.showFlexoPackaging}">
+                                <td style="padding: 5px; text-align: center;">
+                                    <apex:outputText value="{!prodRun.flexoPackaging}" rendered="{!NOT(ISNULL(prodRun.flexoPackaging))}" />
+                                </td>
+                            </apex:repeat>
+                        </tr>
+                    </apex:outputText>
+                    
+                    <apex:outputText rendered="{!quoteData.showScreendPrice}">
+                        <tr rendered="{!quoteData.showScreendPrice}">
+                            <td style="padding: 5px;">SCREENED PRICE /M :</td>
+                            <apex:repeat value="{!quoteData.productionRunPrices}" var="prodRun">
+                                <td style="padding: 5px; text-align: center;">
+                                    <apex:outputText value="{!prodRun.screendPrice}" rendered="{!NOT(ISNULL(prodRun.screendPrice))}" />
+                                </td>
+                            </apex:repeat>
+                        </tr>
+                    </apex:outputText>
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 10px;">
+                <table style="width: 100%;">
+                    <tr>
+                        <apex:outputText rendered="{!quoteData.showDecoMoq}">
+                        <th style="width: 30%;">DECO MOQ (PER M):</th>
+                        <apex:repeat value="{!quoteData.decoMoqPrices}" var="decoMoq">
+                            <th style="text-align: center;"><apex:outputText value="{!decoMoq.runSize}" /></th>
+                        </apex:repeat>
+                        </apex:outputText>
+                    </tr>
+                    <tr>
+                        <apex:outputText rendered="{!quoteData.showAcidFrostedPrice}">
+                            <td style="width: 30%;">ACID FROSTED PRICE/M:</td>
+                            <apex:repeat value="{!quoteData.decoMoqPrices}" var="decoMoq">
+                                <td style="text-align: center;"><apex:outputText value="{!decoMoq.acidFrostedPrice}" /></td>
+                            </apex:repeat>
+                        </apex:outputText>
+                    </tr>
+                    <tr>
+                        <apex:outputText rendered="{!quoteData.showSprayedPrice}">
+                            <td style="width: 30%;">SPRAYED PRICE/M:</td>
+                            <apex:repeat value="{!quoteData.decoMoqPrices}" var="decoMoq">
+                                <td style="text-align: center;"><apex:outputText value="{!decoMoq.sprayedPrice}" /></td>
+                            </apex:repeat>
+                        </apex:outputText>
+                    </tr>
+                    <tr>
+                        <apex:outputText rendered="{!quoteData.showHotFoilPrice}">
+                            <td style="width: 30%;">HOT FOIL PRICE/M</td>
+                            <apex:repeat value="{!quoteData.decoMoqPrices}" var="decoMoq">
+                                <td style="text-align: center;"><apex:outputText value="{!decoMoq.hotFoilPrice}" /></td>
+                            </apex:repeat>
+                        </apex:outputText>
+                    </tr>
+                    <tr>
+                        <apex:outputText rendered="{!quoteData.showTwoPassScreenedPrice}">
+                            <td style="width: 30%;">TWO PASS SCREENED PRICE /M:</td>
+                            <apex:repeat value="{!quoteData.decoMoqPrices}" var="decoMoq">
+                                <td style="text-align: center;"><apex:outputText value="{!decoMoq.twoPassScreenedPrice}" /></td>
+                            </apex:repeat>
+                        </apex:outputText>
+                    </tr>
+                    <tr>
+                        <apex:outputText rendered="{!quoteData.showMatalization}">
+                            <td style="width: 30%;">METALIZATION /M:</td>
+                            <apex:repeat value="{!quoteData.decoMoqPrices}" var="decoMoq">
+                                <td style="text-align: center;"><apex:outputText value="{!decoMoq.matalization}" /></td>
+                            </apex:repeat>
+                        </apex:outputText>
+                    </tr>
+                    <tr>
+                        <apex:outputText rendered="{!quoteData.showLableFixing}">
+                            <td style="width: 30%;">LABLE FIXING /M:</td>
+                            <apex:repeat value="{!quoteData.decoMoqPrices}" var="decoMoq">
+                                <td style="text-align: center;"><apex:outputText value="{!decoMoq.lablefixing}" /></td>
+                            </apex:repeat>
+                        </apex:outputText>
+                    </tr>
+                    <tr>
+                        <apex:outputText rendered="{!quoteData.showTotal}">
+                            <th style="width: 30%;">Total:</th>
+                            <apex:repeat value="{!quoteData.productionRunPrices}" var="prodRun">
+                                <th style="text-align: center;"><apex:outputText value="{!prodRun.total}" /></th>
+                            </apex:repeat>
+                        </apex:outputText>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- Other Details Section -->
+            <table style="width: 100%; margin-top: 15px;">
+                <tr>
+                    <apex:outputText rendered="{!quoteData.showFreight}">
+                        <td style="padding: 10px; width: 30%;"><b>FREIGHT CHARGES:</b></td>
+                        <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.freight}" /></td>
+                    </apex:outputText>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; width: 30%;"><b>PALLETS TYPE:</b></td>
+                    <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.pallets}" /></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; width: 30%;"><b>PALLET CHARGES:</b></td>
+                    <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.palletCharges}" /></td>
+                </tr>
+            </table>
+            <table style="width: 100%; margin-top: 15px;">
+                <tr>
+                    <td style="padding: 10px; width: 30%;"><b>PACKAGING:</b></td>
+                    <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.packaging}" /></td>
+                </tr>
+            </table>
+            
+            <!-- <p style="page-break-before:always; margin-top: 15px;"><b>MOLD PARTICIPATION</b></p> -->
+            <apex:outputText rendered="{!quoteData.showMoldParticipation}">
+                <p><b>MOLD PARTICIPATION</b></p>
+                <table style="width: 100%; margin-top: 5px;">
+                    <tr>
+                        <td style="padding: 10px; width: 30%;">UNIT TOOL PRICING INCL SAMPLING:</td>
+                        <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.unitToolPricingIncSampling}" /></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; width: 30%;">PRODUCTION MOLD PRICING:</td>
+                        <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.productionMoldPricing}" /></td>
+                    </tr>
+                    <tr>
+                        <th style="padding: 10px; width: 30%;">TOTAL MOLD COST:</th>
+                        <th style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.totalMoldCost}" /></th>
+                    </tr>
+                </table>
+            </apex:outputText>
+
+            
+            <table style="width: 100%; margin-top: 15px;">
+                <tr>
+                    <td style="padding: 10px; width: 30%;"><b>ANNUAL QUANTITY:</b></td>
+                    <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.annualQuantity}" /></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; width: 30%;"><b>PAYMENT TERMS:</b></td>
+                    <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.paymentTerms}" /></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; width: 30%;"><b>INCOTERM:</b></td>
+                    <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.incoterm}" /></td>
+                </tr>
+            </table>
+            
+            <apex:outputText rendered="{!quoteData.showRemarks}">
+            <table style="width: 100%; margin-top: 15px;">
+                <tr>
+                    <td style="padding: 10px; width: 30%;">
+                        <b>REMARKS:</b>
+                    </td>
+                    <td style="padding: 10px; width: 70%;">
+                        <p><apex:outputText value="{!quoteData.remarks}" escape="false" /></p>
+                    </td>
+                </tr>
+            </table>
+            </apex:outputText>
+
+            <table style="width: 100%; margin-top: 15px;">
+                <tr>
+                    <td style="padding: 10px; width: 30%;"><b>STORAGE CHARGES:</b></td>
+                    <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.storage}" /></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; width: 30%;"><b>Lead Time - Sampling</b></td>
+                    <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.leadSampling}" /></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; width: 30%;"><b>Lead Time - Commercial Tooling</b></td>
+                    <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.leadtooling}" /></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; width: 30%;"><b>Lead Time - Production</b></td>
+                    <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.leadProduction}" /></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; width: 30%;"><b>STD LEAD TIME:</b></td>
+                    <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.stdLeadTime}" /></td>
+                </tr>
+                <apex:outputText rendered="{!quoteData.showTermsAndConditions}">
+                    <tr>
+                        <td style="padding: 10px; width: 30%;"><b>TERMS AND CONDITIONS:</b></td>
+                        <td style="padding: 10px; width: 70%;"><apex:outputText value="{!quoteData.termsAndConditions}" escape="false"/></td>
+                        
+                    </tr>
+                </apex:outputText>
+            </table>  
+
+            <!-- Signature Section -->
+            <table style="width: 100%; margin-top: 40px;">
+                <tr>
+                    <td style="padding: 10px; border: 1px solid black; width: 50%; text-align: center;">
+                        <b>CUSTOMER ACCEPTANCE</b>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid black; width: 50%; text-align: center">
+                        <b>PGP Glass USA, INC.</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid black; border-top: none; width: 50%;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 40%; vertical-align: top; border: 1px solid black; text-align: right"><p>Authorized signature:</p><p>Printed Name &amp; Title:</p></td>
+                                <td style="width: 60%; vertical-align: top; border: 1px solid black; text-align: right"><p>&nbsp;</p><p>&nbsp;</p></td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top; border: 1px solid black;">Date</td>
+                                <td style="vertical-align: top; border: 1px solid black;"><p>&nbsp;</p></td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid black; border-top: none; width: 50%; text-align: left;">
+                        <p>By:</p>
+                        <p>&nbsp;</p>
+                        <p>Senior Vice President:</p>
+                    </td>
+                </tr>
+            </table>
+            
+            <!-- Terms & Conditions Section -->
+            <div style="page-break-before:always; margin-top:20px; font-size:12px;">
+    		<b><apex:outputText value="{!terms.heading}"/></b><br/><br/>
+    		<apex:outputText value="{!terms.body}" escape="false"/>
+			</div>
+
+        </body>
+    </html>
+</apex:page>

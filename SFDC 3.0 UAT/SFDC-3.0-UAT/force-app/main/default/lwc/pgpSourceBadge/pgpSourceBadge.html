@@ -1,0 +1,6 @@
+<template>
+    <!-- Source tags (Product / Customer / SAP / ...) are no longer shown; only the help icon. -->
+    <span lwc:if={help} class="wrap">
+        <lightning-helptext class="help" content={help}></lightning-helptext>
+    </span>
+</template>

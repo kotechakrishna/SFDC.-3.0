@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lock_Customer_Master_Fields_In_SAP</fullName>
+    <active>true</active>
+    <description>UFRS Account-53: once the Account has an SAP code, block changing an existing Sales Org, Distribution Channel, Division or Sales Group. Admin and API integration profiles bypass.</description>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    NOT(ISBLANK(Account__r.AccountNumber)),
+    OR(
+        AND(ISCHANGED(Sales_Org__c), NOT(ISBLANK(TEXT(PRIORVALUE(Sales_Org__c))))),
+        AND(ISCHANGED(Distribution_Channel__c), NOT(ISBLANK(TEXT(PRIORVALUE(Distribution_Channel__c))))),
+        AND(ISCHANGED(Division__c), NOT(ISBLANK(TEXT(PRIORVALUE(Division__c))))),
+        AND(ISCHANGED(Sales_Group__c), NOT(ISBLANK(TEXT(PRIORVALUE(Sales_Group__c)))))
+    ),
+    $Profile.Name &lt;&gt; &quot;System Administrator&quot;,
+    $Profile.Name &lt;&gt; &quot;Minimum Access - API Only Integrations&quot;
+)</errorConditionFormula>
+    <errorMessage>This account is already in SAP: Sales Organization, Distribution Channel, Division and Sales Group cannot be changed on this Sales Area. Ask the SAP team to change the customer master in SAP.</errorMessage>
+</ValidationRule>

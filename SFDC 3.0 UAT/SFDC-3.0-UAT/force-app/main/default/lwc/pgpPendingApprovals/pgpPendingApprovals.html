@@ -1,0 +1,72 @@
+<template>
+    <lightning-card icon-name="standard:approval">
+        <div slot="title" class="ttl">
+            Quotes Pending My Approval
+            <span class="count">{count}</span>
+        </div>
+        <lightning-button-icon slot="actions" icon-name="utility:refresh" variant="border-filled" size="small"
+            alternative-text="Refresh" title="Refresh" onclick={handleRefresh}></lightning-button-icon>
+
+        <div class="wrap">
+            <lightning-spinner lwc:if={busy} alternative-text="Processing" size="small"></lightning-spinner>
+
+            <p lwc:if={error} class="err">{error}</p>
+
+            <!-- empty state -->
+            <div lwc:if={isEmpty} class="empty">
+                <lightning-icon icon-name="utility:success" size="small" class="empty-ic"></lightning-icon>
+                <div>
+                    <div class="empty-h">All caught up</div>
+                    <div class="empty-p">No quotes are waiting for your approval.</div>
+                </div>
+            </div>
+
+            <template lwc:if={hasRows}>
+                <!-- select all -->
+                <div class="listhead">
+                    <label class="chk">
+                        <input type="checkbox" checked={allSelected} onchange={handleSelectAll} aria-label="Select all"/>
+                        <span>Select all</span>
+                    </label>
+                    <span class="hint" lwc:if={hasSelection}>{selectionText}</span>
+                </div>
+
+                <ul class="list">
+                    <template for:each={rows} for:item="r">
+                        <li key={r.workItemId} class={r.rowClass}>
+                            <input class="rowchk" type="checkbox" data-id={r.workItemId} checked={r.isSelected}
+                                onchange={handleSelect} aria-label="Select quote"/>
+                            <div class="main">
+                                <div class="line1">
+                                    <a href={r.url} class="qname" title={r.quoteName}>{r.quoteName}</a>
+                                    <span lwc:if={r.revLabel} class="tag">{r.revLabel}</span>
+                                </div>
+                                <div class="line2">#{r.quoteNumber} &middot; {r.meta}</div>
+                                <div lwc:if={r.customerRequest} class="line3" title={r.customerRequest}>Customer request: {r.customerRequest}</div>
+                                <div class="line3"><span class={r.waitingClass}>{r.waitingLabel}</span> {r.submittedLabel}</div>
+                            </div>
+                            <div class="side">
+                                <div class="total">{r.total}</div>
+                                <div class="btns">
+                                    <button type="button" class="b ok" data-id={r.workItemId} onclick={handleRowApprove} title="Approve">Approve</button>
+                                    <button type="button" class="b no" data-id={r.workItemId} onclick={handleRowReject} title="Reject">Reject</button>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+
+                <!-- bulk action bar: only when something is selected -->
+                <div lwc:if={hasSelection} class="bulk">
+                    <div class="bulk-h">{selectionText}</div>
+                    <lightning-textarea variant="label-hidden" class="cmt" placeholder="Comment (required to reject)"
+                        value={comments} onchange={handleComments}></lightning-textarea>
+                    <div class="bulk-btns">
+                        <button type="button" class="b ok big" onclick={handleBulkApprove}>Approve selected</button>
+                        <button type="button" class="b no big" onclick={handleBulkReject}>Reject selected</button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

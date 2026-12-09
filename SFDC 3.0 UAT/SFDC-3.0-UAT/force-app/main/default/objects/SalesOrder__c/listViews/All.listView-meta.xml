@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>SAP_AccountNumber__c</columns>
+    <columns>Distribution_Channel__c</columns>
+    <columns>Division__c</columns>
+    <columns>Sales_Document__c</columns>
+    <columns>Sales_Document_Item__c</columns>
+    <columns>Sales_Document_Type__c</columns>
+    <columns>Sales_Group__c</columns>
+    <columns>Sales_office__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

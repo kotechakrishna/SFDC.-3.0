@@ -1,0 +1,50 @@
+<template>
+    <lightning-modal-header label="Submit quote for approval"></lightning-modal-header>
+    <lightning-modal-body>
+        <p class="slds-m-bottom_small">
+            <b>{quoteName}</b> will be saved, moved to <i>Approval required</i> and sent for approval.
+            After that it can no longer be edited here.
+        </p>
+        <template lwc:if={found}>
+            <div class="slds-box slds-box_x-small slds-m-bottom_small" style="background:#fbfcfd">
+                <div class="slds-text-title slds-m-bottom_xx-small">Approval chain (sequential)</div>
+                <template for:each={approverList} for:item="a">
+                    <div key={a.key} class="slds-grid slds-grid_vertical-align-center slds-m-vertical_xxx-small">
+                        <span class="stepnum">{a.step}</span>
+                        <lightning-icon icon-name="standard:user" size="x-small" class="slds-m-horizontal_x-small"></lightning-icon>
+                        <span>{a.name}</span>
+                    </div>
+                </template>
+                <div class="slds-text-color_weak slds-m-top_xx-small" style="font-size:12px">
+                    Each approver is emailed only after the previous one approves; a blank slot is skipped.
+                </div>
+                <div class="slds-text-color_weak slds-m-top_xxx-small" style="font-size:12px">{basis}</div>
+            </div>
+
+            <template lwc:if={hasPreview}>
+                <lightning-button variant="base" label={previewLabel} icon-name="utility:email"
+                                  onclick={togglePreview} class="slds-m-bottom_x-small"></lightning-button>
+                <template lwc:if={showPreview}>
+                    <div data-id="approval-preview"
+                         style="max-height:360px;overflow:auto;border:1px solid #dde3ea;border-radius:6px;padding:10px;background:#fff"></div>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_xxx-small">
+                        This is the approval request email the first approver will receive (with the Price Quotation attached).
+                    </p>
+                </template>
+            </template>
+            <template lwc:if={previewError}>
+                <div class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small">Preview unavailable ({previewError}).</div>
+            </template>
+        </template>
+        <template lwc:else>
+            <div class="slds-text-color_error slds-m-bottom_small">{message}</div>
+        </template>
+        <p class="slds-text-color_weak">Not ready yet? Use <b>Save - submit later</b>: the quote stays Draft and you can submit it any time from Configure Quote.</p>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+        <lightning-button class="slds-m-left_x-small" label="Save - submit later" onclick={handleLater}></lightning-button>
+        <lightning-button class="slds-m-left_x-small" variant="brand" label="Submit for Approval"
+            disabled={submitDisabled} onclick={handleSubmit}></lightning-button>
+    </lightning-modal-footer>
+</template>

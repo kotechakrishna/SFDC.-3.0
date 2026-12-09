@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_of_Furnance__c</fullName>
+    <description>Number of furnaces at the competitor plant for this deal.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the number of furnaces.</inlineHelpText>
+    <label>No. of Furnance</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

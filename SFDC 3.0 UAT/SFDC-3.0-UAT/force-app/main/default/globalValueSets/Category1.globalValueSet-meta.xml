@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Pickles &amp; olives</fullName>
+        <default>false</default>
+        <label>Pickles &amp; olives</label>
+    </customValue>
+    <customValue>
+        <fullName>Cooking oils &amp; vinegars</fullName>
+        <default>false</default>
+        <label>Cooking oils &amp; vinegars</label>
+    </customValue>
+    <customValue>
+        <fullName>Dairy &amp; ghee</fullName>
+        <default>false</default>
+        <label>Dairy &amp; ghee</label>
+    </customValue>
+    <customValue>
+        <fullName>Baby food</fullName>
+        <default>false</default>
+        <label>Baby food</label>
+    </customValue>
+    <customValue>
+        <fullName>Coffee &amp; tea</fullName>
+        <default>false</default>
+        <label>Coffee &amp; tea</label>
+    </customValue>
+    <customValue>
+        <fullName>Juices &amp; beverages</fullName>
+        <default>false</default>
+        <label>Juices &amp; beverages</label>
+    </customValue>
+    <customValue>
+        <fullName>Syrups &amp; concentrates</fullName>
+        <default>false</default>
+        <label>Syrups &amp; concentrates</label>
+    </customValue>
+    <customValue>
+        <fullName>Ready-to-eat / meal solutions</fullName>
+        <default>false</default>
+        <label>Ready-to-eat / meal solutions</label>
+    </customValue>
+    <customValue>
+        <fullName>Specialty &amp; gourmet foods</fullName>
+        <default>false</default>
+        <label>Specialty &amp; gourmet foods</label>
+    </customValue>
+    <customValue>
+        <fullName>Nutraceutical / functional foods</fullName>
+        <default>false</default>
+        <label>Nutraceutical / functional foods</label>
+    </customValue>
+    <customValue>
+        <fullName>Water Bottles</fullName>
+        <default>false</default>
+        <label>Water Bottles</label>
+    </customValue>
+    <customValue>
+        <fullName>Prescription pharmaceuticals</fullName>
+        <default>false</default>
+        <label>Prescription pharmaceuticals</label>
+    </customValue>
+    <customValue>
+        <fullName>OTC medicines</fullName>
+        <default>false</default>
+        <label>OTC medicines</label>
+    </customValue>
+    <customValue>
+        <fullName>Syrups &amp; liquid formulations</fullName>
+        <default>false</default>
+        <label>Syrups &amp; liquid formulations</label>
+    </customValue>
+    <customValue>
+        <fullName>Vitamins &amp; supplements</fullName>
+        <default>false</default>
+        <label>Vitamins &amp; supplements</label>
+    </customValue>
+    <customValue>
+        <fullName>Nutraceuticals</fullName>
+        <default>false</default>
+        <label>Nutraceuticals</label>
+    </customValue>
+    <customValue>
+        <fullName>Herbal / Ayurvedic products</fullName>
+        <default>false</default>
+        <label>Herbal / Ayurvedic products</label>
+    </customValue>
+    <customValue>
+        <fullName>Homeopathy</fullName>
+        <default>false</default>
+        <label>Homeopathy</label>
+    </customValue>
+    <customValue>
+        <fullName>Diagnostic &amp; laboratory products</fullName>
+        <default>false</default>
+        <label>Diagnostic &amp; laboratory products</label>
+    </customValue>
+    <customValue>
+        <fullName>Medical / healthcare liquids</fullName>
+        <default>false</default>
+        <label>Medical / healthcare liquids</label>
+    </customValue>
+    <customValue>
+        <fullName>Veterinary pharmaceuticals</fullName>
+        <default>false</default>
+        <label>Veterinary pharmaceuticals</label>
+    </customValue>
+    <customValue>
+        <fullName>Whiskey &amp; bourbon</fullName>
+        <default>false</default>
+        <label>Whiskey &amp; bourbon</label>
+    </customValue>
+    <customValue>
+        <fullName>Vodka</fullName>
+        <default>false</default>
+        <label>Vodka</label>
+    </customValue>
+    <customValue>
+        <fullName>Rum</fullName>
+        <default>false</default>
+        <label>Rum</label>
+    </customValue>
+    <customValue>
+        <fullName>Tequila &amp; mezcal</fullName>
+        <default>false</default>
+        <label>Tequila &amp; mezcal</label>
+    </customValue>
+    <customValue>
+        <fullName>Gin</fullName>
+        <default>false</default>
+        <label>Gin</label>
+    </customValue>
+    <customValue>
+        <fullName>Brandy &amp; cognac</fullName>
+        <default>false</default>
+        <label>Brandy &amp; cognac</label>
+    </customValue>
+    <customValue>
+        <fullName>Liqueurs &amp; cordials</fullName>
+        <default>false</default>
+        <label>Liqueurs &amp; cordials</label>
+    </customValue>
+    <customValue>
+        <fullName>Ready-to-drink (RTD) cocktails</fullName>
+        <default>false</default>
+        <label>Ready-to-drink (RTD) cocktails</label>
+    </customValue>
+    <customValue>
+        <fullName>Premium / luxury spirits</fullName>
+        <default>false</default>
+        <label>Premium / luxury spirits</label>
+    </customValue>
+    <customValue>
+        <fullName>Craft &amp; emerging brands</fullName>
+        <default>false</default>
+        <label>Craft &amp; emerging brands</label>
+    </customValue>
+    <customValue>
+        <fullName>Cider</fullName>
+        <default>false</default>
+        <label>Cider</label>
+    </customValue>
+    <customValue>
+        <fullName>Skincare</fullName>
+        <default>false</default>
+        <label>Skincare</label>
+    </customValue>
+    <customValue>
+        <fullName>Haircare</fullName>
+        <default>false</default>
+        <label>Haircare</label>
+    </customValue>
+    <customValue>
+        <fullName>Fragrances</fullName>
+        <default>false</default>
+        <label>Fragrances</label>
+    </customValue>
+    <customValue>
+        <fullName>Color cosmetics / makeup</fullName>
+        <default>false</default>
+        <label>Color cosmetics / makeup</label>
+    </customValue>
+    <customValue>
+        <fullName>Men&apos;s grooming</fullName>
+        <default>false</default>
+        <label>Men&apos;s grooming</label>
+    </customValue>
+    <customValue>
+        <fullName>Body care</fullName>
+        <default>false</default>
+        <label>Body care</label>
+    </customValue>
+    <customValue>
+        <fullName>Bath &amp; shower</fullName>
+        <default>false</default>
+        <label>Bath &amp; shower</label>
+    </customValue>
+    <customValue>
+        <fullName>Baby care</fullName>
+        <default>false</default>
+        <label>Baby care</label>
+    </customValue>
+    <customValue>
+        <fullName>Natural / clean beauty</fullName>
+        <default>false</default>
+        <label>Natural / clean beauty</label>
+    </customValue>
+    <customValue>
+        <fullName>Professional salon &amp; spa</fullName>
+        <default>false</default>
+        <label>Professional salon &amp; spa</label>
+    </customValue>
+    <customValue>
+        <fullName>Premium / luxury beauty</fullName>
+        <default>false</default>
+        <label>Premium / luxury beauty</label>
+    </customValue>
+    <customValue>
+        <fullName>Home fragrance / candles</fullName>
+        <default>false</default>
+        <label>Home fragrance / candles</label>
+    </customValue>
+    <description>Do not use</description>
+    <masterLabel>Category1 (dont use)</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

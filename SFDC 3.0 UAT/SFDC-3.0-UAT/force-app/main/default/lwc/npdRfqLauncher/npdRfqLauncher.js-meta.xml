@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>NPD RFQ Launcher</masterLabel>
+    <description>Opens SAP Fiori RFQ tiles (Create, Update, Display) for NPD Opportunities</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>Opportunity</object>
+            </objects>
+            <property name="fioriBaseUrl"
+                      type="String"
+                      label="Fiori Base URL"
+                      description="SAP Fiori Launchpad base URL (without hash fragment)"
+                      default="https://qawdfiori.pgpfirst.com/sap/bc/ui2/flp?saml2=disabled&amp;sap-client=500&amp;sap-language=EN" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

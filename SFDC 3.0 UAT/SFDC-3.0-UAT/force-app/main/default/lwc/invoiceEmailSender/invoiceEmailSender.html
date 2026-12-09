@@ -1,0 +1,93 @@
+<template>
+    <lightning-quick-action-panel header="Email Invoices to Customer">
+        <template lwc:if={loading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+        <template lwc:if={error}>
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">{error}</div>
+        </template>
+        <template lwc:if={isEmpty}>
+            <p class="slds-p-around_medium slds-text-color_weak">This account has no outstanding invoices.</p>
+        </template>
+
+        <template for:each={groups} for:item="g">
+            <article key={g.key} class="slds-box slds-m-bottom_medium">
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-m-bottom_x-small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <h2 class="slds-text-heading_small slds-truncate" title={g.opportunityName}>
+                            <lightning-icon icon-name={g.icon} size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                            {g.opportunityName}
+                        </h2>
+                        <p class="slds-text-body_small slds-text-color_weak">{g.invoices.length} invoice(s) &middot; Pending {g.totalLabel}</p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-text-align_right slds-text-body_small">
+                        <template lwc:if={g.primary}>
+                            <span class="slds-text-color_weak">Primary contact: </span><strong>{g.primary.name}</strong>
+                            <lightning-badge label="Primary" class="slds-m-left_x-small"></lightning-badge>
+                        </template>
+                        <template lwc:if={g.othersLabel}>
+                            <p class="slds-text-color_weak">Other contacts: {g.othersLabel}</p>
+                        </template>
+                    </div>
+                </div>
+
+                <lightning-datatable
+                    key-field="id"
+                    data-key={g.key}
+                    data={g.rows}
+                    columns={columns}
+                    selected-rows={g.selected}
+                    onrowselection={handleSelect}
+                    resize-column-disabled>
+                </lightning-datatable>
+
+                <div class="slds-m-top_small">
+                    <template lwc:if={g.isNone}>
+                        <lightning-combobox class="slds-m-bottom_x-small" label="Add a contact to To" placeholder="Choose a contact"
+                            data-key={g.key} options={g.contactOptions} value={g.pick} onchange={handlePick}>
+                        </lightning-combobox>
+                    </template>
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <p class="slds-text-title_caps slds-m-bottom_xx-small">To</p>
+                            <template for:each={g.toBoxes} for:item="s">
+                                <lightning-input key={s.key} type="text" label={s.label} value={s.value}
+                                    data-key={g.key} data-idx={s.idx} onchange={handleBox}
+                                    placeholder={s.placeholder} field-level-help={s.note}>
+                                </lightning-input>
+                            </template>
+                            <lightning-input type="text" label="Other To" value={g.otherTo} data-key={g.key} data-field="otherTo"
+                                placeholder="Enter emails, separated by commas" onchange={handleField}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <p class="slds-text-title_caps slds-m-bottom_xx-small">CC (optional)</p>
+                            <template for:each={g.ccBoxes} for:item="s">
+                                <lightning-input key={s.key} type="text" label={s.label} value={s.value}
+                                    data-key={g.key} data-idx={s.idx} onchange={handleBox}
+                                    placeholder={s.placeholder} field-level-help={s.note}>
+                                </lightning-input>
+                            </template>
+                            <lightning-input type="text" label="Other CC" value={g.otherCc} data-key={g.key} data-field="otherCc"
+                                placeholder="Enter emails, separated by commas" onchange={handleField}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                        Every box can be edited or cleared. Separate several emails with a comma. The same email is sent only once.
+                    </p>
+
+                    <div class="slds-text-align_right slds-m-top_x-small">
+                        <lightning-button variant="brand" label="Send" icon-name="utility:email" data-key={g.key}
+                            disabled={g.sendDisabled} onclick={handleSend}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </article>
+        </template>
+
+        <div slot="footer">
+            <lightning-button label="Close" onclick={close}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

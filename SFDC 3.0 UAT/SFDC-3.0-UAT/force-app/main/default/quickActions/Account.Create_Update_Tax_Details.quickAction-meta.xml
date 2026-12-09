@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>This action is used to Enter Tax Details or Update Tax Details</description>
+    <flowDefinition>Tax_ID_Details</flowDefinition>
+    <label>Create/Update Tax Details</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

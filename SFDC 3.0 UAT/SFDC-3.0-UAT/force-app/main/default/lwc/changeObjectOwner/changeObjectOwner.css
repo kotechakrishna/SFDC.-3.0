@@ -1,0 +1,49 @@
+.slds-dropdown{
+    position: relative !important;
+}
+
+.custom-quick-action-pane{
+    height: 100px !important;
+    max-height: 100px;
+    overflow-y: auto;
+}
+
+.slds-combobox_container{
+    margin-left: 50px !important;
+    margin-right: 50px !important;
+}
+
+.custom-list {
+    margin-left: 20px;
+}
+
+.custom-list-ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.custom-list-item {
+    position: relative;
+    padding-left: 1.5em;
+    margin-bottom: 1em; /* Adjust this value for more or less space between items */
+}
+
+.custom-list-bullet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 1.2em;
+}
+
+.fixed-size-modal {
+    width: 600px !important; /* Fixed width for the modal */
+    height: 400px !important; /* Fixed height for the modal */
+    overflow: auto; /* Adds scroll bars if the content overflows */
+    position: relative; /* Ensure it's properly positioned */
+    max-width: 100%; /* Ensure it doesn't exceed container width */
+    max-height: 100vh; /* Ensure it doesn't exceed viewport height */
+}
+
+.fixed-size-modal .slds-quick-action__content {
+    overflow: auto; /* Ensure content inside modal does not overflow */
+}

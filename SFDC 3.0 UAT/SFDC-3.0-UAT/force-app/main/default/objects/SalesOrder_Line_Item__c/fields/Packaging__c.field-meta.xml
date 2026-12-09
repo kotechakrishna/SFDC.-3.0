@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Packaging__c</fullName>
+    <description>Packing type for the sales order line item (SO UFRS-10). Same values as Packaging on Opportunity and Quote.</description>
+    <inlineHelpText>Packing type for this line item.</inlineHelpText>
+    <label>Packaging</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Tray in Kraft Carton w/Chip Board Ptns</fullName>
+                <default>false</default>
+                <label>Tray in Kraft Carton w/Chip Board Ptns</label>
+            </value>
+            <value>
+                <fullName>Tray in Kraft Carton GL-GL</fullName>
+                <default>false</default>
+                <label>Tray in Kraft Carton GL-GL</label>
+            </value>
+            <value>
+                <fullName>Shrink Wrapped Module w/Ptns</fullName>
+                <default>false</default>
+                <label>Shrink Wrapped Module w/Ptns</label>
+            </value>
+            <value>
+                <fullName>Shrink Wrapped Module GL-GL in/Carton</fullName>
+                <default>false</default>
+                <label>Shrink Wrapped Module GL-GL in/Carton</label>
+            </value>
+            <value>
+                <fullName>Shrink Wrapped Module GL-GL</fullName>
+                <default>false</default>
+                <label>Shrink Wrapped Module GL-GL</label>
+            </value>
+            <value>
+                <fullName>PG Specified</fullName>
+                <default>false</default>
+                <label>PG Specified</label>
+            </value>
+            <value>
+                <fullName>Mill Board Ptns in Kraft Tray</fullName>
+                <default>false</default>
+                <label>Mill Board Ptns in Kraft Tray</label>
+            </value>
+            <value>
+                <fullName>Mill Board Ptns in Kraft Carton</fullName>
+                <default>false</default>
+                <label>Mill Board Ptns in Kraft Carton</label>
+            </value>
+            <value>
+                <fullName>LDPE Coated SBS Ptns &amp; Pads in Kraft Tray</fullName>
+                <default>false</default>
+                <label>LDPE Coated SBS Ptns &amp; Pads in Kraft Tray</label>
+            </value>
+            <value>
+                <fullName>LDPE Coated SBS Ptns &amp; Pads in Kraft Carton</fullName>
+                <default>false</default>
+                <label>LDPE Coated SBS Ptns &amp; Pads in Kraft Carton</label>
+            </value>
+            <value>
+                <fullName>Kraft Cartons w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>Kraft Cartons w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>Kraft Cartons w/Chip Board Ptns</fullName>
+                <default>false</default>
+                <label>Kraft Cartons w/Chip Board Ptns</label>
+            </value>
+            <value>
+                <fullName>Half Slotted Cartons w/Corrugated Ptns (Mich. Coated)</fullName>
+                <default>false</default>
+                <label>Half Slotted Cartons w/Corrugated Ptns (Mich. Coated)</label>
+            </value>
+            <value>
+                <fullName>Half Slotted Cartons w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>Half Slotted Cartons w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>GL-GL Kraft Tray</fullName>
+                <default>false</default>
+                <label>GL-GL Kraft Tray</label>
+            </value>
+            <value>
+                <fullName>GL-GL in Kraft Carton</fullName>
+                <default>false</default>
+                <label>GL-GL in Kraft Carton</label>
+            </value>
+            <value>
+                <fullName>Chip Board Ptns in Kraft Tray</fullName>
+                <default>false</default>
+                <label>Chip Board Ptns in Kraft Tray</label>
+            </value>
+            <value>
+                <fullName>Bulk Palletized w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>Bulk Palletized w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>Bulk Palletized w/ChipBoard Ptns</fullName>
+                <default>false</default>
+                <label>Bulk Palletized w/ChipBoard Ptns</label>
+            </value>
+            <value>
+                <fullName>Bulk Palletized GL-GL</fullName>
+                <default>false</default>
+                <label>Bulk Palletized GL-GL</label>
+            </value>
+            <value>
+                <fullName>6 pc White Re-shipper w/Corrugated Ptns (Mich.Coated)</fullName>
+                <default>false</default>
+                <label>6 pc White Re-shipper w/Corrugated Ptns (Mich.Coated)</label>
+            </value>
+            <value>
+                <fullName>6 pc White Re-shipper w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>6 pc White Re-shipper w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>6 pc Kraft Re-shipper w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>6 pc Kraft Re-shipper w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>6 pc Kraft Re-shipper w/Chipboard Ptns</fullName>
+                <default>false</default>
+                <label>6 pc Kraft Re-shipper w/Chipboard Ptns</label>
+            </value>
+            <value>
+                <fullName>6 pc Custom White Re-shipper w/Corrugated Ptns(Mich.Coated)</fullName>
+                <default>false</default>
+                <label>6 pc Custom White Re-shipper w/Corrugated Ptns(Mich.Coated)</label>
+            </value>
+            <value>
+                <fullName>6 pc Custom White Re-shipper w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>6 pc Custom White Re-shipper w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>6 pc Custom Kraft Re-shipper w/Corrugated Ptns(Mich.Coated)</fullName>
+                <default>false</default>
+                <label>6 pc Custom Kraft Re-shipper w/Corrugated Ptns(Mich.Coated)</label>
+            </value>
+            <value>
+                <fullName>6 pc Custom Kraft Re-shipper w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>6 pc Custom Kraft Re-shipper w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>24 pc White Re-shipper w/Corrugated Ptns (Mich.Coated)</fullName>
+                <default>false</default>
+                <label>24 pc White Re-shipper w/Corrugated Ptns (Mich.Coated)</label>
+            </value>
+            <value>
+                <fullName>24 pc White Re-shipper w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>24 pc White Re-shipper w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>24 pc Kraft Re-shipper w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>24 pc Kraft Re-shipper w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>24 pc Kraft Re-shipper w/Chipboard Ptns</fullName>
+                <default>false</default>
+                <label>24 pc Kraft Re-shipper w/Chipboard Ptns</label>
+            </value>
+            <value>
+                <fullName>12 pc White Re-shipper w/Corrugated Ptns (Mich.Coated)</fullName>
+                <default>false</default>
+                <label>12 pc White Re-shipper w/Corrugated Ptns (Mich.Coated)</label>
+            </value>
+            <value>
+                <fullName>12 pc White Re-shipper w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>12 pc White Re-shipper w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>12 pc Kraft Re-shipper w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>12 pc Kraft Re-shipper w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>12 pc Kraft Re-shipper w/Chipboard Ptns</fullName>
+                <default>false</default>
+                <label>12 pc Kraft Re-shipper w/Chipboard Ptns</label>
+            </value>
+            <value>
+                <fullName>12 pc Custom White Re-shipper w/Corrugated Ptns(Mich.Coated)</fullName>
+                <default>false</default>
+                <label>12 pc Custom White Re-shipper w/Corrugated Ptns(Mich.Coated)</label>
+            </value>
+            <value>
+                <fullName>12 pc Custom White Re-shipper w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>12 pc Custom White Re-shipper w/Corrugated Ptns</label>
+            </value>
+            <value>
+                <fullName>12 pc Custom Kraft Re-shipper w/Corrugated Ptns(Mich.Coated)</fullName>
+                <default>false</default>
+                <label>12 pc Custom Kraft Re-shipper w/Corrugated Ptns(Mich.Coated)</label>
+            </value>
+            <value>
+                <fullName>12 pc Custom Kraft Re-shipper w/Corrugated Ptns</fullName>
+                <default>false</default>
+                <label>12 pc Custom Kraft Re-shipper w/Corrugated Ptns</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

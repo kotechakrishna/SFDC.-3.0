@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Customer_Selected__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>[NEW - Configure Quote] The MOQ tier the customer chose, recorded when the quote is Customer Accepted (MOQ-Based). Distinct from Is_Selected__c (the system/pricing tier). (17-Nov-2026)</description>
+    <label>Customer Selected MOQ</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

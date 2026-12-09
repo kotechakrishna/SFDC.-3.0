@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <description>Set Branch_Account__c on the Invoice from the Order&apos;s Account.</description>
+        <name>ASSIGN_Branch_Account</name>
+        <label>ASSIGN Branch Account</label>
+        <locationX>176</locationX>
+        <locationY>420</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Branch_Account__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GET_Order.Account__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <description>Proceed only if the Order Line Item was found and has an Order.</description>
+        <name>CHECK_OLI_Found</name>
+        <label>CHECK OLI Found</label>
+        <locationX>176</locationX>
+        <locationY>132</locationY>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>OLI_Has_Order</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_OLI.Order__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Order</targetReference>
+            </connector>
+            <label>OLI Has Order</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Proceed only if the Order was found and has an Account.</description>
+        <name>CHECK_Order_Found</name>
+        <label>CHECK Order Found</label>
+        <locationX>176</locationX>
+        <locationY>324</locationY>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Order_Has_Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Order.Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Branch_Account</targetReference>
+            </connector>
+            <label>Order Has Account</label>
+        </rules>
+    </decisions>
+    <description>Before-save (Create and Update) on Invoice__c. Stamps Branch_Account__c by walking Order_Line_Item__c -&gt; Order__c -&gt; Account__c. Entry condition: fires only when Order_Line_Item__c is populated AND Branch_Account__c is blank, so SAP integration inserts stamp once and manual edits don&apos;t re-run unnecessarily.</description>
+    <environments>Default</environments>
+    <interviewLabel>Invoice Stamp Branch Account {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Invoice Stamp Branch Account</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Load the triggering Invoice&apos;s Order Line Item to get its Order__c.</description>
+        <name>GET_OLI</name>
+        <label>GET Order Line Item</label>
+        <locationX>176</locationX>
+        <locationY>36</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_OLI_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Order_Line_Item__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Order_Line_Item__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Load the Order to get its Account__c.</description>
+        <name>GET_Order</name>
+        <label>GET Order</label>
+        <locationX>176</locationX>
+        <locationY>228</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_Order_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GET_OLI.Order__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Order__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>GET_OLI</targetReference>
+        </connector>
+        <filterFormula>AND( NOT(ISBLANK({!$Record.Order_Line_Item__c})), ISBLANK({!$Record.Branch_Account__c}) )</filterFormula>
+        <object>Invoice__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

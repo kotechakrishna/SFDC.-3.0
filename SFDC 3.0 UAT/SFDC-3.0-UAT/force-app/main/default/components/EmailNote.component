@@ -1,0 +1,18 @@
+<apex:component access="global">
+  <apex:attribute name="label" type="String" description="Small heading of the box" />
+  <apex:attribute name="text" type="String" description="Box text (escaped, line breaks kept), e.g. comment, reason, address" />
+  <apex:attribute name="skipIfBlank" type="Boolean" default="false" description="true = render nothing when the text is blank; false = show blankText" />
+  <apex:attribute name="blankText" type="String" default="N/A" description="Shown when the text is blank and skipIfBlank is false" />
+  <apex:outputPanel layout="none" rendered="{!NOT(AND(skipIfBlank, ISBLANK(text)))}">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 14px 0 4px;">
+      <tr>
+        <td bgcolor="#f4f6f9" style="background: #f4f6f9; border: 1px solid #dde3ea; border-left: 3px solid #0176d3; padding: 10px 14px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 21px; color: #1f2a37;">
+          <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(label))}">
+            <div style="font-size: 12px; line-height: 18px; font-weight: bold; color: #5b6b7d; margin: 0 0 4px;"><apex:outputText value="{!label}" /></div>
+          </apex:outputPanel>
+          <div style="white-space: pre-wrap;"><apex:outputText value="{!IF(ISBLANK(text), blankText, text)}" /></div>
+        </td>
+      </tr>
+    </table>
+  </apex:outputPanel>
+</apex:component>

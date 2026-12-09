@@ -1,0 +1,41 @@
+/*
+ * Typography for the Account Owner Change confirmation dialog. Presentation only - no change
+ * to Apex, JS, Save logic, or email logic.
+ *
+ * The modal's width comes from the :host styling hooks below. genericOwnerManager's
+ * GenericOwnerManagerModalStyles resource only widens the modal that contains
+ * c-generic-owner-manager, so it never applies to this dialog.
+ */
+:host {
+  --slds-c-modal-sizing-width: 500px;
+  --slds-c-modal-sizing-max-width: 500px;
+  --slds-c-modal-content-spacing-block-start: 1rem;
+  --slds-c-modal-content-spacing-block-end: 1rem;
+}
+
+/* Header title - centered, readable (~18px) */
+.confirm-title {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Confirmation message - 16px, normal weight, comfortable padding */
+.confirm-message {
+  margin: 0;
+  padding: 0.25rem 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Recipient note under the question - smaller, muted */
+.confirm-note {
+  margin: 0.5rem 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--slds-g-color-neutral-base-30, #444444);
+}

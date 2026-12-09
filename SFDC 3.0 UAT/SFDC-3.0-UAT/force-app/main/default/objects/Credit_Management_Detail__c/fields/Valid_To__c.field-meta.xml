@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_To__c</fullName>
+    <description>Date until which the credit limit is valid in SAP credit management.</description>
+    <inlineHelpText>Enter the date until which the credit limit is valid.</inlineHelpText>
+    <label>Valid To</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

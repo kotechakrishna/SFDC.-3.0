@@ -1,0 +1,321 @@
+.scroll {
+    overflow-x: auto;
+}
+.mtbl {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    table-layout: fixed;
+}
+.mtbl th,
+.mtbl td {
+    border-right: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 6px 8px;
+    vertical-align: middle;
+    background: #ffffff;
+}
+.mtbl thead th {
+    background: #032d60;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: top;
+    padding: 8px;
+    border-right-color: #0b4a86;
+}
+.mtbl thead th.moqcol.sel {
+    background: #0176d3;
+}
+.mtbl th.pcol,
+.mtbl td.plabel {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 260px;
+    text-align: left;
+    box-shadow: 2px 0 3px rgba(0, 0, 0, 0.06);
+}
+.mtbl thead th.pcol {
+    z-index: 2;
+    vertical-align: middle;
+    background: #021d3f;
+}
+.mtbl th.fix {
+    width: 170px;
+    vertical-align: middle;
+}
+.mtbl th.addcol {
+    width: 90px;
+    vertical-align: middle;
+}
+.mh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+.xbtn {
+    width: 18px;
+    height: 18px;
+    line-height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+}
+.xbtn:hover {
+    background: #ba0517;
+    border-color: #ba0517;
+}
+.qty {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid #c9c9c9;
+    border-radius: 0.25rem;
+    font-size: 13px;
+    text-align: left;
+    color: #080707;
+}
+.qty.bad {
+    border-color: #ba0517;
+    box-shadow: 0 0 0 1px #ba0517;
+    background: #fef1ee;
+}
+.selbtn {
+    margin-top: 6px;
+    width: 100%;
+    padding: 2px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.selbtn.on {
+    background: #2e844a;
+    border-color: #2e844a;
+}
+.selbtn:hover:not(:disabled):not(.on) {
+    background: rgba(255, 255, 255, 0.18);
+}
+.addbtn {
+    padding: 6px 10px;
+    border-radius: 0.25rem;
+    border: 1px dashed rgba(255, 255, 255, 0.7);
+    background: transparent;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+.addbtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.plabel {
+    color: #080707;
+}
+.hint {
+    margin-left: 4px;
+    font-size: 10px;
+    color: #706e6b;
+}
+.inp,
+.ro {
+    width: 100%;
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 0.25rem;
+    color: #080707;
+}
+.inp {
+    border: 1px solid #c9c9c9;
+    background: #ffffff;
+}
+.inp:focus,
+.qty:focus {
+    border-color: #1b96ff;
+    outline: none;
+    box-shadow: 0 0 3px #0176d3;
+}
+.ro {
+    background: #f3f3f3;
+    border: 1px solid #e5e5e5;
+}
+.ta-r { text-align: right; }
+.ta-c { text-align: center; }
+.prow:hover td {
+    background: #fbfdff;
+}
+.inc td {
+    background: #fbfbfb;
+}
+.total td {
+    background: #eef4ff;
+    font-weight: 700;
+    color: #032d60;
+}
+.total td.tstd {
+    color: #0176d3;
+}
+.err {
+    margin: 8px 12px;
+    padding: 6px 10px;
+    border-left: 3px solid #ba0517;
+    background: #fef1ee;
+    color: #8e030f;
+    font-size: 12px;
+}
+.note {
+    margin: 8px 12px 10px;
+    font-size: 11px;
+    font-style: italic;
+    color: #54698d;
+}
+
+/* ===== Light Salesforce theme (05-Oct-2026): standard SLDS greys, no dark or bright fills ===== */
+.mtbl thead th,
+.mtbl thead th.pcol {
+    background: #f3f3f3;
+    color: #181818;
+    border-right-color: #e5e5e5;
+    border-bottom-color: #d8d8d8;
+}
+.mtbl thead th.moqcol.sel { background: #eef4ff; }
+.selbtn { border: 1px solid #c9c9c9; background: #ffffff; color: #0176d3; }
+.selbtn.on { background: #ebf7e6; border-color: #b6dfb0; color: #2e844a; }
+.selbtn:hover:not(:disabled):not(.on) { background: #f3f3f3; }
+.selbtn:disabled { color: #aeaeae; cursor: not-allowed; }
+.addbtn { border: 1px dashed #c9c9c9; color: #0176d3; }
+.xbtn { border-color: #c9c9c9; color: #747474; }
+.qty.bad { box-shadow: none; }
+.total td { background: #f3f9ff; color: #181818; }
+.total td.tstd { color: #181818; }
+.err { border-left-color: #ea001e; background: #fef1ee; }
+
+/* ===== Soft tint (05-Oct-2026 b): light SLDS blue on headers / totals - not white, no navy or bright fills ===== */
+.mtbl thead th,
+.mtbl thead th.pcol { background: #e3edfb; color: #032d60; border-right-color: #c9dcf5; border-bottom-color: #b8cfee; }
+.mtbl thead th.moqcol.sel { background: #d6e6fb; }
+.total td { background: #e6f0fb; color: #032d60; }
+.total td.tstd { color: #032d60; }
+
+/* ===== One header blue everywhere (06-Oct-2026 d) ===== */
+.mtbl thead th,
+.mtbl thead th.pcol { background: #dce8f8; border-right-color: #b8cfee; border-bottom-color: #b8cfee; }
+.mtbl thead th.moqcol.sel { background: #c9dcf5; }
+
+/* ===== Key field row (06-Oct-2026): light blue - choosing a value reveals more fields (Decoration Type) ===== */
+.hl td { background: transparent; } /* blue highlight removed 16-Oct-2026 */
+.hl td.plabel { box-shadow: none; }
+
+/* ===== Compact grid (14-Oct-2026, checkpoint: checkpoints/2026-10-14_before-compact-inputs) ===== */
+.mtbl td {
+    padding: 4px 8px;
+}
+.mtbl td.plabel {
+    font-size: 12.5px;
+    line-height: 1.3;
+}
+.qty,
+.ro,
+.mtbl td input {
+    min-height: 28px;
+    padding: 3px 8px;
+    font-size: 12.5px;
+}
+.mtbl thead th {
+    padding: 6px 8px;
+}
+
+/* ===== Dense redesign (14-Oct-2026, checkpoint: checkpoints/2026-10-14_before-dense-redesign) ===== */
+.mtbl td {
+    padding: 2px 6px;
+    height: 30px;
+    border-color: #edf1f6;
+}
+.mtbl td.plabel {
+    padding: 3px 10px;
+    font-size: 12.5px;
+    color: #2f3b4b;
+}
+.mtbl thead th {
+    padding: 4px 6px;
+}
+.qty,
+.inp {
+    min-height: 26px;
+    padding: 2px 6px;
+    font-size: 12.5px;
+    border: 1px solid #dde5ef;
+    border-radius: 3px;
+}
+.ro {
+    min-height: 26px;
+    padding: 2px 6px;
+    font-size: 12.5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #2f3b4b;
+}
+.qty.bad {
+    border-color: #ba0517;
+}
+.selbtn {
+    margin-top: 3px;
+    padding: 0 6px;
+}
+.hint {
+    display: none;
+}
+tr:hover td {
+    background: #f7faff;
+}
+
+/* ===== No number spinners (15-Oct-2026) ===== */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* ===== Read-only cells look different from editable boxes (21-Oct-2026) ===== */
+td .ro {
+    background: #f3f5f8;
+    border: 1px solid #e6eaf0;
+    border-radius: 3px;
+    color: #4a5666;
+    padding: 2px 6px;
+    cursor: not-allowed;
+}
+
+/* ===== Currency prefix in MOQ price boxes (21-Oct-2026) ===== */
+.curwrap {
+    position: relative;
+    display: block;
+}
+.curwrap .cur {
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #6b7785;
+    pointer-events: none;
+}
+.curwrap input {
+    padding-left: 20px;
+}

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Send_Account_Activation_Notification_to_Account_Owner</fullName>
+        <description>Send Account Activation Notification to Account Owner</description>
+        <protected>false</protected>
+        <recipients>
+            <type>accountOwner</type>
+        </recipients>
+        <senderType>DefaultWorkflowUser</senderType>
+        <template>unfiled$public/Account_Activation_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Account_Approval_Rejected_Notification</fullName>
+        <description>Notifies the Account Owner that the Account Approval Process has been rejected</description>
+        <protected>false</protected>
+        <recipients>
+            <type>accountOwner</type>
+        </recipients>
+        <senderType>DefaultWorkflowUser</senderType>
+        <template>unfiled$public/Account_Owner_Notice_Rejected</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Account_Fully_Approved_Notification</fullName>
+        <description>Notifies the Account Owner that the Account has been fully approved by Approver 3</description>
+        <protected>false</protected>
+        <recipients>
+            <type>accountOwner</type>
+        </recipients>
+        <senderType>DefaultWorkflowUser</senderType>
+        <template>unfiled$public/Account_Owner_Notice_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Account_Under_Approval_Process_Notification</fullName>
+        <description>Notifies the Account Owner that the Account has been submitted to the Account Approval Process</description>
+        <protected>false</protected>
+        <recipients>
+            <type>accountOwner</type>
+        </recipients>
+        <senderType>DefaultWorkflowUser</senderType>
+        <template>unfiled$public/Account_Owner_Notice_Submitted</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Approval_Notification_to_the_Submitter</fullName>
+        <description>Send Approval Notification to the Submitter</description>
+        <protected>false</protected>
+        <recipients>
+            <type>accountOwner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Send_Approval_Notification_to_the_Submitter</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Approval_Notification_to_the_Submitter1</fullName>
+        <description>Send Approval Notification to the Submitter</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>poonam141194@gmail.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Send_Approval_Notification_to_the_Submitter</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Approver_1_Approved_Notification</fullName>
+        <description>Notifies the Account Owner that Approver 1 has approved the Account and it is pending Approval Level 2</description>
+        <protected>false</protected>
+        <recipients>
+            <type>accountOwner</type>
+        </recipients>
+        <senderType>DefaultWorkflowUser</senderType>
+        <template>unfiled$public/Account_Owner_Notice_Step_1_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Approver_2_Approved_Notification</fullName>
+        <description>Notifies the Account Owner that Approver 2 has approved the Account and it is pending Approval Level 3</description>
+        <protected>false</protected>
+        <recipients>
+            <type>accountOwner</type>
+        </recipients>
+        <senderType>DefaultWorkflowUser</senderType>
+        <template>unfiled$public/Account_Owner_Notice_Step_2_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Rejection_Notification_to_the_Submitter</fullName>
+        <description>Send Rejection Notification to the Submitter</description>
+        <protected>false</protected>
+        <recipients>
+            <type>accountOwner</type>
+        </recipients>
+        <senderType>DefaultWorkflowUser</senderType>
+        <template>unfiled$public/Send_Rejection_Notification_to_the_Submitter</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Rejection_Notification_to_the_Submitter1</fullName>
+        <description>Send Rejection Notification to the Submitter</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>poonam141194@gmail.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Send_Rejection_Notification_to_the_Submitter</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Update_Account_Status_to_Activation_Pend</fullName>
+        <field>Accout_Status__c</field>
+        <literalValue>Activation Pending</literalValue>
+        <name>Update Account Status to Activation Pend</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Account_Status_to_Under_Approval</fullName>
+        <field>Accout_Status__c</field>
+        <literalValue>Under Approval</literalValue>
+        <name>Update Account Status to Under Approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Approval_Status_to_Approved</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Update Approval Status to Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Approval_Status_to_Rejected</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Update Approval Status to Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Approval_Status_to_Under_Final_Approval</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Under Final Approval</literalValue>
+        <name>Set Status: Under Final Approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Approval_Status_to_Under_Secondary_Approval</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Under Secondary Approval</literalValue>
+        <name>Set Status: Under Secondary Approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Field</fullName>
+        <field>Accout_Status__c</field>
+        <literalValue>Activation Pending</literalValue>
+        <name>Update Field</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_Activation</fullName>
+        <field>Accout_Status__c</field>
+        <literalValue>Activation Pending</literalValue>
+        <name>Update Status to Activation</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_Activation2</fullName>
+        <field>Accout_Status__c</field>
+        <literalValue>Activation Pending</literalValue>
+        <name>Update Status to Activation</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_Activation_Pending</fullName>
+        <field>Accout_Status__c</field>
+        <literalValue>Activation Pending</literalValue>
+        <name>Update Status to Activation Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_DataVerification</fullName>
+        <field>Accout_Status__c</field>
+        <literalValue>Data Verification and Sales Recommendation</literalValue>
+        <name>Update Status to Data Verification</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_Data_Verification</fullName>
+        <field>Accout_Status__c</field>
+        <literalValue>Data Verification and Sales Recommendation</literalValue>
+        <name>Update Status to Data Verification</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_Data_Verification1</fullName>
+        <field>Accout_Status__c</field>
+        <literalValue>Data Verification and Sales Recommendation</literalValue>
+        <name>Update Status to Data Verification</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

@@ -1,0 +1,48 @@
+<template>
+    <lightning-card icon-name="standard:product">
+        <h2 slot="title" class="slds-card__header-title">
+            <span class="slds-text-heading_small">Products Across Sibling Branches</span>
+        </h2>
+
+        <template if:true={hasBranches}>
+            <lightning-accordion allow-multiple-sections-open active-section-name={openSections}>
+                <template for:each={branchSections} for:item="b">
+                    <lightning-accordion-section
+                        key={b.branchId}
+                        name={b.branchId}
+                        label={b.sectionLabel}>
+                        <div class="pab-grid">
+                            <div class="pab-head pab-col-name">Product</div>
+                            <div class="pab-head pab-col-mat">Material #</div>
+                            <template for:each={b.rows} for:item="r">
+                                <div key={r.key} class="pab-row-wrap">
+                                    <div class="pab-cell pab-col-name" title={r.name}>{r.name}</div>
+                                    <div class="pab-cell pab-col-mat" title={r.materialNumber}>{r.materialNumber}</div>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-accordion-section>
+                </template>
+            </lightning-accordion>
+        </template>
+
+        <template if:true={isEmpty}>
+            <div class="slds-illustration slds-illustration_small slds-p-around_medium slds-text-align_center">
+                <lightning-icon icon-name="utility:info_alt" size="small" variant="inverse" class="slds-m-bottom_x-small"></lightning-icon>
+                <p class="slds-text-body_regular slds-text-color_weak">
+                    No sibling branches with products yet.
+                </p>
+                <p class="slds-text-body_small slds-text-color_weak">
+                    Products added to other branches of this entity will appear here.
+                </p>
+            </div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-around_small" role="alert">
+                <lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+    </lightning-card>
+</template>

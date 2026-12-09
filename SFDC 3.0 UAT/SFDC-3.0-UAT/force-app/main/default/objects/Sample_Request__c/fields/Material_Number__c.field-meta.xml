@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Material_Number__c</fullName>
+    <description>Auto-populated from Product2.ProductCode when product is selected. Read-only on UI. Used in email notification to Sample Manager.</description>
+    <externalId>false</externalId>
+    <label>Material Number</label>
+    <length>50</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

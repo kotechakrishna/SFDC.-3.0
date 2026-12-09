@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_Order__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Contract Order</label>
+    <referenceTo>Order__c</referenceTo>
+    <relationshipLabel>SalesOrder (Contract Order)</relationshipLabel>
+    <relationshipName>SalesOrder1</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

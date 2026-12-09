@@ -1,0 +1,716 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <name>Assign_Default_Status</name>
+        <label>Assign Default Status</label>
+        <locationX>1216</locationX>
+        <locationY>803</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Closed-Not Converted</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>IsStatusMovingdBackward</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign default on lead before save the record - PGP-46</description>
+        <name>Assign_Default_Values</name>
+        <label>Assign Default Values</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>New-Not Contacted</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Country_Is_Blank</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Copies Country (Country__c) to the standard Country Code so assignment rules route by the selected country. Clears State Code and State, since the previous country&apos;s state is invalid for the new one.</description>
+        <name>SET_Country_Code_From_Lead_Country</name>
+        <label>SET Country Code From Lead Country</label>
+        <locationX>507</locationX>
+        <locationY>516</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.CountryCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Country__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.StateCode</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.State</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Record_Created_Or_Updated</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>This element is used to set default country value when the country field of triggering lead record is blank.</description>
+        <name>SET_Default_Country_Value</name>
+        <label>SET Default Country Value</label>
+        <locationX>50</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.CountryCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.CountryCode</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>This element is used to set the Country (Country__c) of a new lead from the Country Code supplied on the record (e.g. by API, web or Data Loader) when Country is blank or only holds the running user&apos;s country from the field default.</description>
+        <name>SET_Lead_Country_From_Country_Code</name>
+        <label>SET Lead Country From Country Code</label>
+        <locationX>375</locationX>
+        <locationY>216</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Country__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.CountryCode</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Country_Code_Sync</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>This element is used to default the Country (Country__c) of a new lead still created without it (e.g. field default not applied or no match) from the running user&apos;s country.</description>
+        <name>SET_Lead_Country_From_User</name>
+        <label>SET Lead Country From User</label>
+        <locationX>639</locationX>
+        <locationY>216</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Country__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.CountryCode</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Country_Code_Sync</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>If the stage is moving backward then update the Lost Reason and Other Lost Reason as blank</description>
+        <name>Update_Default_Value</name>
+        <label>Update Default Value</label>
+        <locationX>1216</locationX>
+        <locationY>1103</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Lost_Reason__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Other_Lost_Reason__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Lead_Status_Changed</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <description>This element is used to display error.</description>
+        <name>Display_Error</name>
+        <label>Display Error</label>
+        <locationX>1458</locationX>
+        <locationY>1511</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Show_Error</name>
+        <label>Show Error</label>
+        <locationX>1216</locationX>
+        <locationY>503</locationY>
+        <connector>
+            <targetReference>Is_Lost_Reason_Changed</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Users cannot modify Lead after Closed -Not Converted</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Task_In_Complete_error</name>
+        <label>Task In-Complete error</label>
+        <locationX>754</locationX>
+        <locationY>1919</locationY>
+        <customErrorMessages>
+            <errorMessage>Please complete the &apos;First Connect&apos; task before Updating the lead stage.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>Syncs Country Code from Country (Country__c) when Country is filled, is a standard country (IsLeadCountryStandard) and differs from Country Code. Runs on create, and on update only when Country is changed.</description>
+        <name>CHECK_Country_Code_Sync</name>
+        <label>CHECK Country Code Sync</label>
+        <locationX>639</locationX>
+        <locationY>408</locationY>
+        <defaultConnector>
+            <targetReference>Check_Record_Created_Or_Updated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Country_Code_Sync_Yes</name>
+            <conditionLogic>1 AND 2 AND 3 AND (4 OR 5)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Country__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsLeadCountryStandard</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CountryCode</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Country__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Country__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SET_Country_Code_From_Lead_Country</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>This decision element is used to check if the country code field is still blank (Country not filled or not a standard country) so it falls back to the running user&apos;s country.</description>
+        <name>CHECK_Country_Is_Blank</name>
+        <label>CHECK Country Is Blank</label>
+        <locationX>182</locationX>
+        <locationY>503</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Country_Is_Blank_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CountryCode</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SET_Default_Country_Value</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>User Story Number PGP-43,44</description>
+        <name>Check_Current_User_Profile</name>
+        <label>Check Current User Profile</label>
+        <locationX>1348</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Is_Lost_Reason_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Sales_And_Marketing_User</name>
+            <conditionLogic>1 AND (2 OR 3) AND 4 AND 5</conditionLogic>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>SalesAndMarkingUser</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed-Not Converted</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Converted</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.OwnerId</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Show_Error</targetReference>
+            </connector>
+            <label>Sales And Marketing User</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>To check status of task and lead</description>
+        <name>Check_Lead_And_Task_Status</name>
+        <label>Check Lead And Task Status</label>
+        <locationX>754</locationX>
+        <locationY>1619</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Working_Contacted</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New-Not Contacted</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Working-Contacted</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Related_Task.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Task_In_Complete_error</targetReference>
+            </connector>
+            <label>Working Contacted</label>
+        </rules>
+        <rules>
+            <name>ClosedNotConverted</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed-Not Converted</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New-Not Contacted</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Related_Task.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Task_In_Complete_error</targetReference>
+            </connector>
+            <label>Closed Not Converted</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>On create, decides the source of Country (Country__c). If a Country Code is supplied and Country is blank, or equals the user&apos;s country (field default) but differs, Country takes the Country Code. If still blank, uses the user&apos;s country.</description>
+        <name>CHECK_Lead_Country_Is_Blank</name>
+        <label>CHECK Lead Country Is Blank</label>
+        <locationX>639</locationX>
+        <locationY>108</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Country_Code_Sync</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Lead_Country_Is_Blank_Country_Code_Set</name>
+            <conditionLogic>1 AND 3 AND (2 OR (4 AND 5))</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Country__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CountryCode</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Country__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>$User.CountryCode</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CountryCode</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Country__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SET_Lead_Country_From_Country_Code</targetReference>
+            </connector>
+            <label>Use Country Code</label>
+        </rules>
+        <rules>
+            <name>CHECK_Lead_Country_Is_Blank_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Country__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.CountryCode</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SET_Lead_Country_From_User</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Record_Created_Or_Updated</name>
+        <label>Check Record Created Or Updated</label>
+        <locationX>765</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Check_Current_User_Profile</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Updated</defaultConnectorLabel>
+        <rules>
+            <name>Created</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Default_Values</targetReference>
+            </connector>
+            <label>Created</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Check owner is changed or not</description>
+        <name>Is_Lead_Status_Changed</name>
+        <label>Is Lead Status Changed</label>
+        <locationX>1348</locationX>
+        <locationY>1295</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Related_Task</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Check lost reason changed or not</description>
+        <name>Is_Lost_Reason_Changed</name>
+        <label>Is Lost Reason Changed</label>
+        <locationX>1348</locationX>
+        <locationY>695</locationY>
+        <defaultConnector>
+            <targetReference>IsStatusMovingdBackward</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>YesLostReasonChanged</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Lost_Reason__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Lost_Reason__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Working-Contacted</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Default_Status</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Task_Found</name>
+        <label>Is Task Found</label>
+        <locationX>974</locationX>
+        <locationY>1511</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>YesTaskFound</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_Task</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Lead_And_Task_Status</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>PGP-58</description>
+        <name>IsStatusMovingdBackward</name>
+        <label>Is Status Moving Backward</label>
+        <locationX>1348</locationX>
+        <locationY>995</locationY>
+        <defaultConnector>
+            <targetReference>Is_Lead_Status_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>YesStatusMovedBack</name>
+            <conditionLogic>1 AND 2 AND (3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>SystemAdmin</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed-Not Converted</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Working-Contacted</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New-Not Contacted</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Default_Value</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>PGP-50 to PGP -54</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>True when Country__c is a 2-letter code not listed in label Country_Codes_Not_In_Country_Picklist, i.e. a standard country safe to write to Country Code. Update the label when KAM_Country or State/Country picklists change.</description>
+        <name>IsLeadCountryStandard</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(LEN(TEXT({!$Record.Country__c})) = 2, NOT(CONTAINS({!$Label.Country_Codes_Not_In_Country_Picklist}, &quot;|&quot; &amp; TEXT({!$Record.Country__c}) &amp; &quot;|&quot;)))</expression>
+    </formulas>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>IsNew()</expression>
+    </formulas>
+    <interviewLabel>Lead Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead Before Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Related_Task</name>
+        <label>Get Related Task</label>
+        <locationX>974</locationX>
+        <locationY>1403</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Task_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WhoId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Subject</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>FirstConnectTask</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>639</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>CHECK_Lead_Country_Is_Blank</targetReference>
+        </connector>
+        <filterFormula>NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Lead_Flows__c})</filterFormula>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>FirstConnectTask</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <stringValue>First Connect</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>SalesAndMarkingUser</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <stringValue>PGP Minimum Access Profile</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>SystemAdmin</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <stringValue>System Administrator</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>SystemAdminProfile</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <stringValue>System Administrator</stringValue>
+        </value>
+    </variables>
+</Flow>

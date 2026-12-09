@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Country_wise</fullName>
+    <columns>MasterLabel</columns>
+    <columns>DeveloperName</columns>
+    <columns>NamespacePrefix</columns>
+    <columns>IsProtected</columns>
+    <columns>Mapped_Country__c</columns>
+    <columns>Sap_Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Mapped_Country__c</field>
+        <operation>equals</operation>
+        <value>France</value>
+    </filters>
+    <label>Country wise</label>
+</ListView>

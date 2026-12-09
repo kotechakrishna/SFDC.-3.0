@@ -1,0 +1,12 @@
+<template>
+    <div class="leg">
+        <strong class="title">Data Source:</strong>
+        <template for:each={items} for:item="item">
+            <span key={item.key} class="li">
+                <c-pgp-source-badge source={item.key}></c-pgp-source-badge>
+                <span>{item.description}</span>
+            </span>
+        </template>
+        <slot></slot>
+    </div>
+</template>

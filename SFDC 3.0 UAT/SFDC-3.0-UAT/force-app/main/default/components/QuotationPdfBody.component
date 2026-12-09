@@ -1,0 +1,6 @@
+<apex:component controller="QuoteApprovalEmailController" access="global">
+    <apex:attribute name="recordId" type="Id" assignTo="{!quoteId}" description="Quote to render"/>
+    <div style="font-family:Helvetica,Arial,sans-serif;color:#1f2a37;font-size:11px">
+        <apex:outputText value="{!pdfHtml}" escape="false"/>
+    </div>
+</apex:component>

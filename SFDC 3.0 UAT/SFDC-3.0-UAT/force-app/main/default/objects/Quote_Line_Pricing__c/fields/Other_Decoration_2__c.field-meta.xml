@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Other_Decoration_2__c</fullName>
+    <description>[NEW - Configure Quote] Source: sales rep (SAP decoration process list). Use: a second extra decoration process.</description>
+    <inlineHelpText>Source: sales rep (SAP decoration process list). Use: a second extra decoration process.</inlineHelpText>
+    <label>Other Decoration 2</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ACCESSORY GLUEING</fullName>
+                <default>false</default>
+                <label>ACCESSORY GLUEING</label>
+            </value>
+            <value>
+                <fullName>BAND PASTING</fullName>
+                <default>false</default>
+                <label>BAND PASTING</label>
+            </value>
+            <value>
+                <fullName>BAND PASTING ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>BAND PASTING ON FLINT BOTTLE</label>
+            </value>
+            <value>
+                <fullName>BOTTLE GRINDING</fullName>
+                <default>false</default>
+                <label>BOTTLE GRINDING</label>
+            </value>
+            <value>
+                <fullName>CANE WORK</fullName>
+                <default>false</default>
+                <label>CANE WORK</label>
+            </value>
+            <value>
+                <fullName>CANE WORK ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>CANE WORK ON FLINT BOTTLE</label>
+            </value>
+            <value>
+                <fullName>CLEANING</fullName>
+                <default>false</default>
+                <label>CLEANING</label>
+            </value>
+            <value>
+                <fullName>COATING</fullName>
+                <default>false</default>
+                <label>COATING</label>
+            </value>
+            <value>
+                <fullName>DECAL</fullName>
+                <default>false</default>
+                <label>DECAL</label>
+            </value>
+            <value>
+                <fullName>DECORATION</fullName>
+                <default>false</default>
+                <label>DECORATION</label>
+            </value>
+            <value>
+                <fullName>DIAMOND STUDDING</fullName>
+                <default>false</default>
+                <label>DIAMOND STUDDING</label>
+            </value>
+            <value>
+                <fullName>DIGITAL PRINTING</fullName>
+                <default>false</default>
+                <label>DIGITAL PRINTING</label>
+            </value>
+            <value>
+                <fullName>DIGITAL PRINTING ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>DIGITAL PRINTING ON FLINT BOTTLE</label>
+            </value>
+            <value>
+                <fullName>EXTERNAL METALLIZING</fullName>
+                <default>false</default>
+                <label>EXTERNAL METALLIZING</label>
+            </value>
+            <value>
+                <fullName>EXTERNAL METALLIZING ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>EXTERNAL METALLIZING ON FLINT BOTTLE</label>
+            </value>
+            <value>
+                <fullName>FABRIC SLEEVE</fullName>
+                <default>false</default>
+                <label>FABRIC SLEEVE</label>
+            </value>
+            <value>
+                <fullName>FABRIC SLEEVE ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>FABRIC SLEEVE ON FLINT BOTTLE</label>
+            </value>
+            <value>
+                <fullName>FROSTING</fullName>
+                <default>false</default>
+                <label>FROSTING</label>
+            </value>
+            <value>
+                <fullName>GLUEING</fullName>
+                <default>false</default>
+                <label>GLUEING</label>
+            </value>
+            <value>
+                <fullName>GRINDING &amp; POLISHING</fullName>
+                <default>false</default>
+                <label>GRINDING &amp; POLISHING</label>
+            </value>
+            <value>
+                <fullName>HFS</fullName>
+                <default>false</default>
+                <label>HFS</label>
+            </value>
+            <value>
+                <fullName>INK TRANSFER LABEL</fullName>
+                <default>false</default>
+                <label>INK TRANSFER LABEL</label>
+            </value>
+            <value>
+                <fullName>INTERNAL COATING</fullName>
+                <default>false</default>
+                <label>INTERNAL COATING</label>
+            </value>
+            <value>
+                <fullName>INTERNAL METALLIZING</fullName>
+                <default>false</default>
+                <label>INTERNAL METALLIZING</label>
+            </value>
+            <value>
+                <fullName>INTERNAL METALLIZING ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>INTERNAL METALLIZING ON FLINT BOTTLE</label>
+            </value>
+            <value>
+                <fullName>LASER CUTTING</fullName>
+                <default>false</default>
+                <label>LASER CUTTING</label>
+            </value>
+            <value>
+                <fullName>LASER ENGRAVING</fullName>
+                <default>false</default>
+                <label>LASER ENGRAVING</label>
+            </value>
+            <value>
+                <fullName>LESSER CUTTING</fullName>
+                <default>false</default>
+                <label>LESSER CUTTING</label>
+            </value>
+            <value>
+                <fullName>LIGHT FROSTING</fullName>
+                <default>false</default>
+                <label>LIGHT FROSTING</label>
+            </value>
+            <value>
+                <fullName>LIP LACQUERING</fullName>
+                <default>false</default>
+                <label>LIP LACQUERING</label>
+            </value>
+            <value>
+                <fullName>MANUAL PAINTING</fullName>
+                <default>false</default>
+                <label>MANUAL PAINTING</label>
+            </value>
+            <value>
+                <fullName>MASKING</fullName>
+                <default>false</default>
+                <label>MASKING</label>
+            </value>
+            <value>
+                <fullName>METALLIC JACKET</fullName>
+                <default>false</default>
+                <label>METALLIC JACKET</label>
+            </value>
+            <value>
+                <fullName>METALLIC JACKET ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>METALLIC JACKET ON FLINT BOTTLE</label>
+            </value>
+            <value>
+                <fullName>METALLIC LABEL</fullName>
+                <default>false</default>
+                <label>METALLIC LABEL</label>
+            </value>
+            <value>
+                <fullName>METALLIC LABEL ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>METALLIC LABEL ON FLINT BOTTLE</label>
+            </value>
+            <value>
+                <fullName>METALLIZING</fullName>
+                <default>false</default>
+                <label>METALLIZING</label>
+            </value>
+            <value>
+                <fullName>ONLY PVC COATING</fullName>
+                <default>false</default>
+                <label>ONLY PVC COATING</label>
+            </value>
+            <value>
+                <fullName>PAD PRINTING</fullName>
+                <default>false</default>
+                <label>PAD PRINTING</label>
+            </value>
+            <value>
+                <fullName>PARTIAL METALLIZATION</fullName>
+                <default>false</default>
+                <label>PARTIAL METALLIZATION</label>
+            </value>
+            <value>
+                <fullName>PLAIN</fullName>
+                <default>false</default>
+                <label>PLAIN</label>
+            </value>
+            <value>
+                <fullName>POWDER COATING</fullName>
+                <default>false</default>
+                <label>POWDER COATING</label>
+            </value>
+            <value>
+                <fullName>PRINTING</fullName>
+                <default>false</default>
+                <label>PRINTING</label>
+            </value>
+            <value>
+                <fullName>PS LABEL</fullName>
+                <default>false</default>
+                <label>PS LABEL</label>
+            </value>
+            <value>
+                <fullName>PVC COATING</fullName>
+                <default>false</default>
+                <label>PVC COATING</label>
+            </value>
+            <value>
+                <fullName>PVC LABEL</fullName>
+                <default>false</default>
+                <label>PVC LABEL</label>
+            </value>
+            <value>
+                <fullName>PVC LABEL ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>PVC LABEL ON FLINT BOTTLE</label>
+            </value>
+            <value>
+                <fullName>PYROSIL</fullName>
+                <default>false</default>
+                <label>PYROSIL</label>
+            </value>
+            <value>
+                <fullName>RINSING</fullName>
+                <default>false</default>
+                <label>RINSING</label>
+            </value>
+            <value>
+                <fullName>RUBBER LABEL</fullName>
+                <default>false</default>
+                <label>RUBBER LABEL</label>
+            </value>
+            <value>
+                <fullName>RUBBER LABEL ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>RUBBER LABEL ON FLINT BOTTLE</label>
+            </value>
+            <value>
+                <fullName>SAND BLASTING</fullName>
+                <default>false</default>
+                <label>SAND BLASTING</label>
+            </value>
+            <value>
+                <fullName>SLEEVING</fullName>
+                <default>false</default>
+                <label>SLEEVING</label>
+            </value>
+            <value>
+                <fullName>SUBLIMATION</fullName>
+                <default>false</default>
+                <label>SUBLIMATION</label>
+            </value>
+            <value>
+                <fullName>SUBLIMATION ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>SUBLIMATION ON FLINT BOTTLE</label>
+            </value>
+            <value>
+                <fullName>UV COATING</fullName>
+                <default>false</default>
+                <label>UV COATING</label>
+            </value>
+            <value>
+                <fullName>WASHING</fullName>
+                <default>false</default>
+                <label>WASHING</label>
+            </value>
+            <value>
+                <fullName>WATER TRANSFER</fullName>
+                <default>false</default>
+                <label>WATER TRANSFER</label>
+            </value>
+            <value>
+                <fullName>WOODEN JACKET</fullName>
+                <default>false</default>
+                <label>WOODEN JACKET</label>
+            </value>
+            <value>
+                <fullName>WOODEN JACKET ON FLINT BOTTLE</fullName>
+                <default>false</default>
+                <label>WOODEN JACKET ON FLINT BOTTLE</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

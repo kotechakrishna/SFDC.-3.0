@@ -1,0 +1,1381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <description>Clears Bill to Party (it belonged to the previous Account).</description>
+        <name>Clear_Bill_To_Party</name>
+        <label>Clear Bill To Party</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Bill_to_Party__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Should_Clear_Ship_To_Party</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Clears Ship to Party (it belonged to the previous Account) before Ship to Country and Nearest Port are recalculated.</description>
+        <name>Clear_Ship_To_Party</name>
+        <label>Clear Ship To Party</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Ship_to_Party__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Should_Refresh_Nearest_Port</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Clears Sold to Party (it belonged to the previous Account).</description>
+        <name>Clear_Sold_To_Party</name>
+        <label>Clear Sold To Party</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sold_to_Party__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Should_Clear_Bill_To_Party</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Mark_Opp_Stage_as_New</name>
+        <label>Mark Opp Stage as Feasibility Study</label>
+        <locationX>50</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.StageName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Feasibility Study</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>NA</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Mark_Opp_Stage_as_Prospect</name>
+        <label>Mark Opp Stage as Prospect</label>
+        <locationX>578</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.StageName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Prospect</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Gathering Inputs</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Sets Business Awarded Status to Awarded once the Opportunity reaches Business Awarded or a later stage.</description>
+        <name>Set_Business_Awarded_Status_Awarded</name>
+        <label>Set Business Awarded Status Awarded</label>
+        <locationX>308</locationX>
+        <locationY>1100</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Business_Awarded_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Awarded</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Sets Sales Area to the Account&apos;s active Sales Area for the Sales Org (else its oldest active Sales Area); blank when the Account has none, so a Sales Area of a previous Account is cleared.</description>
+        <name>Set_Default_Sales_Area</name>
+        <label>Set Default Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Area__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>DefaultSalesAreaId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Has_Sales_Area</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Distributor_Channel_SAP_As_Domestic</name>
+        <label>Set Distributor Channel SAP As Domestic</label>
+        <locationX>900</locationX>
+        <locationY>180</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Distributor_Channel_SAP__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>01</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Sales_Area_Default_Needed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Distributor_Channel_SAP_As_Export</name>
+        <label>Set Distributor Channel SAP As Export</label>
+        <locationX>1100</locationX>
+        <locationY>180</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Distributor_Channel_SAP__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>02</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Sales_Area_Default_Needed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Copies Sales Org, Distribution Channel and Division from the selected Sales Area (a blank Sales Area value keeps the Opportunity value).</description>
+        <name>Set_Fields_From_Sales_Area</name>
+        <label>Set Fields From Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Org__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SyncSalesOrg</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Distributor_Channel_SAP__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SyncChannel</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Division__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SyncDivision</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Order_Type_From_Sales_Area_Needed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Defaults blank Incoterms from the Sales Area (blank when the Opportunity has no Sales Area). The Account is not read.</description>
+        <name>Set_Incoterms_From_Account</name>
+        <label>Set Incoterms From Sales Area</label>
+        <locationX>310</locationX>
+        <locationY>380</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Inco_Terms__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SalesAreaIncoTerms</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_New_Record</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_LOB_From_Account</name>
+        <label>Set LOB From Account</label>
+        <locationX>310</locationX>
+        <locationY>320</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.LoB__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Account.Line_of_Business__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Incoterms_Blank</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Copies Country and Transportation Zone from the Ship to Party account (Parent Account when Ship to Party is blank) into Ship to Country and Nearest Port. Both values come from the same account so the port always belongs to the country.</description>
+        <name>Set_Nearest_Port_And_Country</name>
+        <label>Set Nearest Port And Country</label>
+        <locationX>700</locationX>
+        <locationY>120</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Ship_to_Country__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PortSourceCountry</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Nearest_Port__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PortSourceZone</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_User_Country_Domestic</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Order_Type_As_Domestic</name>
+        <label>Set Order Type As Domestic</label>
+        <locationX>900</locationX>
+        <locationY>60</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Purchase_Order_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Standard Order</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Order_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>ZDOM</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OrderTypeSetByCountryRule</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Order_Type_For_Channel</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Order Type follows the Sales Area Distribution Channel (01 ZDOM, 02 ZEXO); Purchase Order Type becomes Standard Order (its controlling value, as in Set_Order_Type_As_Domestic).</description>
+        <name>Set_Order_Type_From_Sales_Area</name>
+        <label>Set Order Type From Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Purchase_Order_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Standard Order</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Order_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OrderTypeFromChannel</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Payment_Terms_Blank</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Defaults Payment Terms from the Sales Area; if the Sales Area has none and the Opportunity is Sales Org 4100 (PGP US), defaults Z035 (Cash In Advance). The Account is not read.</description>
+        <name>Set_Payment_Terms_From_Account</name>
+        <label>Set Payment Terms From Sales Area</label>
+        <locationX>310</locationX>
+        <locationY>140</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Payment_Terms__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>DefaultPaymentTerms</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_LOB_Blank</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Storage_Terms_From_Account</name>
+        <label>Set Storage Terms From Account</label>
+        <locationX>710</locationX>
+        <locationY>617</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Storage_Terms_SAP__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Account.Storage_Terms_SAP__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Mark_Opp_Stage_as_Prospect</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Update path: Storage Terms follow the new Account (Existing Product or Accessories).</description>
+        <name>Set_Storage_Terms_On_Account_Change</name>
+        <label>Set Storage Terms On Account Change</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Storage_Terms_SAP__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Account.Storage_Terms_SAP__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Stage_Business_Awarded_Or_Later</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Keeps Distributor Channel (SAP) in line with Order Type: ZDOM sets 01, ZEXO sets 02, but only when Order Type changed or the channel is still blank.</description>
+        <name>Check_Order_Type_For_Channel</name>
+        <label>Check Order Type For Channel</label>
+        <locationX>900</locationX>
+        <locationY>120</locationY>
+        <defaultConnector>
+            <targetReference>Is_Sales_Area_Default_Needed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Change Needed</defaultConnectorLabel>
+        <rules>
+            <name>Domestic_Order_Type</name>
+            <conditionLogic>1 AND (2 OR 3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Order_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZDOM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Order_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Order_Type__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Distributor_Channel_SAP__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Distributor_Channel_SAP__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Distributor_Channel_SAP_As_Domestic</targetReference>
+            </connector>
+            <label>Domestic</label>
+        </rules>
+        <rules>
+            <name>Export_Order_Type</name>
+            <conditionLogic>1 AND (2 OR 3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Order_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZEXO</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Order_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Order_Type__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Distributor_Channel_SAP__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Distributor_Channel_SAP__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Distributor_Channel_SAP_As_Export</targetReference>
+            </connector>
+            <label>Export</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Requirement_Type</name>
+        <label>Check Requirement Type</label>
+        <locationX>644</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>New_Product_Development</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New_Product_Development</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Mark_Opp_Stage_as_New</targetReference>
+            </connector>
+            <label>New Product Development</label>
+        </rules>
+        <rules>
+            <name>Existing_Product_or_Accessories</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Existing_Product_Accessories</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_Storage_Terms_Blank</targetReference>
+            </connector>
+            <label>Existing Product or Accessories</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>When Sales Area is set, reads it and copies its Sales Org, Distribution Channel and Division onto the Opportunity (runs after the Order Type channel default, so the Sales Area wins).</description>
+        <name>Has_Sales_Area</name>
+        <label>Has Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Is_Payment_Terms_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Sales_Area_Set</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Sales_Area__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Selected_Sales_Area</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Picks the Sales Area lookup: with a Sales Org hint, the Account&apos;s oldest active Sales Area for that Sales Org (falling back to any active one); without a hint, any active Sales Area directly (avoids filtering on a blank Sales Org).</description>
+        <name>Has_Sales_Org_Hint</name>
+        <label>Has Sales Org Hint</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_Any_Active_Sales_Area</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Hint</defaultConnectorLabel>
+        <rules>
+            <name>Sales_Org_Hint_Present</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SalesOrgHintPresent</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Sales_Area_For_Sales_Org</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Sets Inco Terms from the Sales Area when blank, or when the Account changed on an open pre-award Opportunity and the user did not pick an Inco Term in the same save.</description>
+        <name>Is_Incoterms_Blank</name>
+        <label>Is Incoterms Blank</label>
+        <locationX>440</locationX>
+        <locationY>380</locationY>
+        <defaultConnector>
+            <targetReference>Is_New_Record</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No, Already Entered</defaultConnectorLabel>
+        <rules>
+            <name>Incoterms_Blank</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Inco_Terms__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Inco_Terms__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>RefreshIncoTerms</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Incoterms_From_Account</targetReference>
+            </connector>
+            <label>Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_LOB_Blank</name>
+        <label>Is LOB Blank</label>
+        <locationX>440</locationX>
+        <locationY>320</locationY>
+        <defaultConnector>
+            <targetReference>Is_Incoterms_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No, Already Entered</defaultConnectorLabel>
+        <rules>
+            <name>LOB_Blank</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.LoB__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.LoB__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_LOB_From_Account</targetReference>
+            </connector>
+            <label>Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>On create only: routes to the Stage/Status defaults by record type (New Product Development sets New/NA; Existing Product or Accessories defaults Storage Terms from the Account and sets Prospect/Gathering Inputs).</description>
+        <name>Is_New_Record</name>
+        <label>Is New Record</label>
+        <locationX>440</locationX>
+        <locationY>320</locationY>
+        <defaultConnector>
+            <targetReference>Is_Storage_Terms_Refresh_Needed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No, Existing Record</defaultConnectorLabel>
+        <rules>
+            <name>Yes_New</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Requirement_Type</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Sales Area wins over the Sri Lanka/France user default: sets Order Type from the Sales Area channel when Order Type is blank, was just defaulted by the country rule, or the Account / Sales Area changed and the user did not touch Order Type.</description>
+        <name>Is_Order_Type_From_Sales_Area_Needed</name>
+        <label>Is Order Type From Sales Area Needed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Is_Payment_Terms_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Order_Type_From_Sales_Area</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OrderTypeFromSalesAreaNeeded</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Order_Type_From_Sales_Area</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Sets Payment Terms from the Sales Area when blank, or when the Account changed on an open pre-award Opportunity and the user did not pick Payment Terms in the same save.</description>
+        <name>Is_Payment_Terms_Blank</name>
+        <label>Is Payment Terms Blank</label>
+        <locationX>440</locationX>
+        <locationY>140</locationY>
+        <defaultConnector>
+            <targetReference>Is_LOB_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No, Already Entered</defaultConnectorLabel>
+        <rules>
+            <name>Payment_Terms_Blank</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Payment_Terms__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Payment_Terms__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>RefreshPaymentTerms</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Payment_Terms_From_Account</targetReference>
+            </connector>
+            <label>Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Defaults Sales Area when it is blank, or when the Account changed and the user did not pick a new Sales Area in the same save. Skipped for Parent Entity accounts (lead conversion re-points those Opportunities to the Branch Account in Opportunity_Entity_To_Branch_Account).</description>
+        <name>Is_Sales_Area_Default_Needed</name>
+        <label>Is Sales Area Default Needed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Has_Sales_Area</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Sales_Area_Default_Needed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SalesAreaDefaultNeeded</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Has_Sales_Org_Hint</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>On update: when the Stage is Business Awarded or later (New Product Development: Business Awarded, Drawing under approval, Sampling, Re-sampling, Samples under approval, Under Commercial Molds, Commercial in Pipeline, Commercialized; Existing Product or Accessories: Closed Won) and Business Awarded Status is not yet Awarded, sets it to Awarded. One-way: never reset to Not Awarded.</description>
+        <name>Is_Stage_Business_Awarded_Or_Later</name>
+        <label>Is Stage Business Awarded Or Later</label>
+        <locationX>440</locationX>
+        <locationY>980</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Stage_Awarded_Or_Later</name>
+            <conditionLogic>(1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7 OR 8 OR 9) AND 10</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Business Awarded</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Drawing under approval</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sampling</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Re-sampling</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Samples under approval</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Under Commercial Molds</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Commercial in Pipeline</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Commercialized</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed Won</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Business_Awarded_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Awarded</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Business_Awarded_Status_Awarded</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Storage_Terms_Blank</name>
+        <label>Is Storage Terms Blank</label>
+        <locationX>710</locationX>
+        <locationY>560</locationY>
+        <defaultConnector>
+            <targetReference>Mark_Opp_Stage_as_Prospect</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No, Already Entered</defaultConnectorLabel>
+        <rules>
+            <name>Blank</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Storage_Terms_SAP__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Storage_Terms_SAP__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Storage_Terms_From_Account</targetReference>
+            </connector>
+            <label>Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Update path only: Existing Product or Accessories Opportunity whose Account changed (open, pre-award) and the user did not change Storage Terms.</description>
+        <name>Is_Storage_Terms_Refresh_Needed</name>
+        <label>Is Storage Terms Refresh Needed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Is_Stage_Business_Awarded_Or_Later</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Storage_Terms_Refresh</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>RefreshStorageTerms</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Storage_Terms_On_Account_Change</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Domestic default: when the running user is based in Sri Lanka or France and Order Type is blank, sets Order Type to ZDOM with Purchase Order Type Standard Order. Only applies while Purchase Order Type is blank or already Standard Order, so a user&apos;s own choice is never overwritten.</description>
+        <name>Is_User_Country_Domestic</name>
+        <label>Is User Country Domestic</label>
+        <locationX>900</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_Order_Type_For_Channel</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Country_Is_Domestic_And_Order_Type_Blank</name>
+            <conditionLogic>(1 OR 2 OR 3 OR 4) AND (5 OR 6) AND (7 OR 8 OR 9)</conditionLogic>
+            <conditions>
+                <leftValueReference>$User.Country</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sri Lanka</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.Country</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>France</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.CountryCode</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LK</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.CountryCode</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>FR</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Order_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Order_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Purchase_Order_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Purchase_Order_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Purchase_Order_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Standard Order</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Order_Type_As_Domestic</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Account changed on an existing Opportunity and Bill to Party not changed in the same save.</description>
+        <name>Should_Clear_Bill_To_Party</name>
+        <label>Should Clear Bill To Party</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Should_Clear_Ship_To_Party</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Clear_Bill_To</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ClearBillToParty</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_Bill_To_Party</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Account changed on an existing Opportunity and Ship to Party not changed in the same save. Runs before the Nearest Port refresh so the port is not taken from the old Ship to Party.</description>
+        <name>Should_Clear_Ship_To_Party</name>
+        <label>Should Clear Ship To Party</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Should_Refresh_Nearest_Port</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Clear_Ship_To</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ClearShipToParty</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_Ship_To_Party</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Account changed on an existing, open, pre-award Opportunity and Sold to Party not changed in the same save.</description>
+        <name>Should_Clear_Sold_To_Party</name>
+        <label>Should Clear Sold To Party</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Should_Clear_Bill_To_Party</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Clear_Sold_To</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ClearSoldToParty</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_Sold_To_Party</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Refreshes Ship to Country and Nearest Port on create, or when Ship to Party, Parent Account or Account changes. Otherwise continues to the existing defaults.</description>
+        <name>Should_Refresh_Nearest_Port</name>
+        <label>Should Refresh Nearest Port</label>
+        <locationX>518</locationX>
+        <locationY>120</locationY>
+        <defaultConnector>
+            <targetReference>Is_User_Country_Domestic</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Port_Refresh_Needed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>PortRefreshNeeded</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Nearest_Port_And_Country</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Before-save defaults for Opportunity. (1) Domestic Order Type: for Sri Lanka/France users, blank Order Type defaults to ZDOM with Purchase Order Type Standard Order, respecting the Purchase Order Type dependency and never overriding the user&apos;s choice. (2) Distributor Channel (SAP) follows Order Type (ZDOM to 01, ZEXO to 02) when Order Type changes or the channel is blank. (2a) Sales Area defaults from the Account&apos;s active Sales Areas (matching the Opportunity Sales Org first, else the oldest active) when blank or when the Account changes; while set, it fills Sales Org, Distributor Channel and Division (overriding the Order Type channel). (3) Payment Terms and Incoterms default from the Sales Area when blank (Payment Terms falls back to Z035 for Sales Org 4100); LOB defaults from the Account. The Account Sales Org, Payment Terms and Inco Terms are no longer read (retired). (4) On create, Stage/Status are set by record type (NPD: Feasibility Study/NA; Existing Product or Accessories: Storage Terms from Account when blank, then Prospect/Gathering Inputs). (5) On update, Business Awarded Status is set to Awarded once Stage reaches Business Awarded or later (NPD) or Closed Won (Existing Product or Accessories); it is never reset. (6) Ship to Country and Nearest Port follow the Ship to Party account (else Parent Account, else the Account&apos;s parent, else the Account), set on create and whenever Ship to Party, Parent Account or Account changes; left blank when the account holds an inactive Country or Transportation Zone value. Account-side changes are pushed by After_Account_Save. (7) When the Account of an existing, open, pre-award Opportunity changes: Payment Terms, Inco Terms and (Existing Product or Accessories) Storage Terms are refreshed from the Sales Area / Account unless the user changed that field in the same save; Sold to, Bill to and Ship to Party are cleared unless changed in the same save. Pallet Height is no longer set on the Opportunity (opp-25: it is entered per Opportunity Product). (8) Order Type follows the Sales Area channel (01 ZDOM, 02 ZEXO, with Purchase Order Type Standard Order; only when Purchase Order Type is blank or Standard Order) when blank, defaulted by the Sri Lanka/France rule, or after an Account / Sales Area change; the Sri Lanka/France rule is only the fallback when there is no Sales Area.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>True when the Account of an existing Opportunity is changed in this save.</description>
+        <name>AccountChangedOnUpdate</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(NOT(ISNEW()), ISCHANGED({!$Record.AccountId}))</expression>
+    </formulas>
+    <formulas>
+        <description>Account changed on an existing, open Opportunity that has not reached Business Awarded or a later stage (same stages as Is_Stage_Business_Awarded_Or_Later). Used to refresh the Account-driven defaults (terms, storage terms). False when the Account was cleared.</description>
+        <name>AccountRefreshAllowed</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!AccountChangedOnUpdate}, NOT(ISBLANK({!$Record.AccountId})), NOT({!$Record.IsClosed}), NOT(OR(TEXT({!$Record.StageName}) = &quot;Business Awarded&quot;, TEXT({!$Record.StageName}) = &quot;Drawing under approval&quot;, TEXT({!$Record.StageName}) = &quot;Sampling&quot;, TEXT({!$Record.StageName}) = &quot;Re-sampling&quot;, TEXT({!$Record.StageName}) = &quot;Samples under approval&quot;, TEXT({!$Record.StageName}) = &quot;Under Commercial Molds&quot;, TEXT({!$Record.StageName}) = &quot;Commercial in Pipeline&quot;, TEXT({!$Record.StageName}) = &quot;Commercialized&quot;, TEXT({!$Record.StageName}) = &quot;Closed Won&quot;)))</expression>
+    </formulas>
+    <formulas>
+        <description>Bill to Party belongs to the previous Account: clear it on an Account change of an open, pre-award Opportunity (AccountRefreshAllowed) unless the user changed it in the same save.</description>
+        <name>ClearBillToParty</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!AccountRefreshAllowed}, NOT(ISCHANGED({!$Record.Bill_to_Party__c})))</expression>
+    </formulas>
+    <formulas>
+        <description>Ship to Party belongs to the previous Account: clear it on an Account change of an open, pre-award Opportunity (AccountRefreshAllowed) unless the user changed it in the same save.</description>
+        <name>ClearShipToParty</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!AccountRefreshAllowed}, NOT(ISCHANGED({!$Record.Ship_to_Party__c})))</expression>
+    </formulas>
+    <formulas>
+        <description>Sold to Party belongs to the previous Account: clear it on an Account change of an open, pre-award Opportunity (AccountRefreshAllowed) unless the user changed it in the same save.</description>
+        <name>ClearSoldToParty</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!AccountRefreshAllowed}, NOT(ISCHANGED({!$Record.Sold_to_Party__c})))</expression>
+    </formulas>
+    <formulas>
+        <description>Payment Terms of the selected Sales Area if set; otherwise Z035 when the Opportunity Sales Org (copied from the Sales Area earlier in the same run) is 4100 (PGP US); otherwise blank.</description>
+        <name>DefaultPaymentTerms</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(ISBLANK({!SalesAreaPaymentTerms})), {!SalesAreaPaymentTerms}, IF(TEXT({!$Record.Sales_Org__c}) = &quot;4100&quot;, &quot;Z035&quot;, &quot;&quot;))</expression>
+    </formulas>
+    <formulas>
+        <description>Account Sales Area matching the Sales Org if found, otherwise the Account&apos;s oldest active Sales Area, otherwise blank.</description>
+        <name>DefaultSalesAreaId</name>
+        <dataType>String</dataType>
+        <expression>BLANKVALUE({!SalesOrgSalesAreaId}, {!AnySalesAreaId})</expression>
+    </formulas>
+    <formulas>
+        <description>Sales Org hint used to pick the default Sales Area: the Opportunity&apos;s own Sales Org, except blank when the Account changed on an existing Opportunity (the old Sales Org belongs to the previous Account). The Account&apos;s Sales Org is no longer read.</description>
+        <name>DefaultSalesAreaSalesOrg</name>
+        <dataType>String</dataType>
+        <expression>IF(AND(NOT(ISNEW()), ISCHANGED({!$Record.AccountId})), &quot;&quot;, TEXT({!$Record.Sales_Org__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>Order Type for the Distribution Channel of the selected Sales Area: 01 gives ZDOM, 02 gives ZEXO, otherwise blank.</description>
+        <name>OrderTypeFromChannel</name>
+        <dataType>String</dataType>
+        <expression>CASE({!SalesAreaChannel}, &quot;01&quot;, &quot;ZDOM&quot;, &quot;02&quot;, &quot;ZEXO&quot;, &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>True when the Sales Area channel maps to an Order Type, Purchase Order Type is blank or Standard Order (ZDOM / ZEXO only exist for Standard Order), and Order Type is blank, was just defaulted by the Sri Lanka/France rule, or the Account / Sales Area changed on an existing Opportunity without the user changing Order Type.</description>
+        <name>OrderTypeFromSalesAreaNeeded</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!OrderTypeFromChannel} &lt;&gt; &quot;&quot;, OR(ISBLANK(TEXT({!$Record.Purchase_Order_Type__c})), TEXT({!$Record.Purchase_Order_Type__c}) = &quot;Standard Order&quot;), OR(ISBLANK(TEXT({!$Record.Order_Type__c})), {!OrderTypeSetByCountryRule} = TRUE, AND(NOT(ISNEW()), OR(ISCHANGED({!$Record.AccountId}), ISCHANGED({!$Record.Sales_Area__c})), NOT(ISCHANGED({!$Record.Order_Type__c})))))</expression>
+    </formulas>
+    <formulas>
+        <description>True on create, or when Ship to Party, Parent Account or Account changes.</description>
+        <name>PortRefreshNeeded</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(ISNEW(), ISCHANGED({!$Record.Ship_to_Party__c}), ISCHANGED({!$Record.Account__c}), ISCHANGED({!$Record.AccountId}))</expression>
+    </formulas>
+    <formulas>
+        <description>PortSourceCountryRaw when it is an active KAM_Country value (2-letter ISO code), otherwise blank. Legacy inactive full-name values (e.g. Sri Lanka, India, UK) would fail the restricted Ship to Country picklist and block the save.</description>
+        <name>PortSourceCountry</name>
+        <dataType>String</dataType>
+        <expression>IF(AND(LEN({!PortSourceCountryRaw}) = 2, {!PortSourceCountryRaw} &lt;&gt; &quot;UK&quot;), {!PortSourceCountryRaw}, &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Country of the source account: Ship to Party; else Parent Account; else the Account&apos;s parent (Parent Account is only filled by the PopulateParentAccount trigger action, which runs after this flow on create); else the Account itself.</description>
+        <name>PortSourceCountryRaw</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(ISBLANK({!$Record.Ship_to_Party__c})), TEXT({!$Record.Ship_to_Party__r.Country__c}),
+IF(NOT(ISBLANK({!$Record.Account__c})), TEXT({!$Record.Account__r.Country__c}),
+IF(NOT(ISBLANK({!$Record.Account.ParentId})), TEXT({!$Record.Account.Parent.Country__c}),
+TEXT({!$Record.Account.Country__c}))))</expression>
+    </formulas>
+    <formulas>
+        <description>PortSourceZoneRaw, or blank when PortSourceCountry is blank (Nearest Port depends on Ship to Country) or the zone is listed in the Inactive_Transportation_Zones label (it would fail the restricted Nearest Port picklist and block the save).</description>
+        <name>PortSourceZone</name>
+        <dataType>String</dataType>
+        <expression>IF(OR(ISBLANK({!PortSourceCountry}), CONTAINS({!$Label.Inactive_Transportation_Zones}, &quot;|&quot; &amp; {!PortSourceZoneRaw} &amp; &quot;|&quot;)), &quot;&quot;, {!PortSourceZoneRaw})</expression>
+    </formulas>
+    <formulas>
+        <description>Transportation Zone of the same source account as PortSourceCountryRaw.</description>
+        <name>PortSourceZoneRaw</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(ISBLANK({!$Record.Ship_to_Party__c})), TEXT({!$Record.Ship_to_Party__r.Transportation_Zone__c}),
+IF(NOT(ISBLANK({!$Record.Account__c})), TEXT({!$Record.Account__r.Transportation_Zone__c}),
+IF(NOT(ISBLANK({!$Record.Account.ParentId})), TEXT({!$Record.Account.Parent.Transportation_Zone__c}),
+TEXT({!$Record.Account.Transportation_Zone__c}))))</expression>
+    </formulas>
+    <formulas>
+        <description>Inco Terms are overwritten from the Sales Area on an Account change (AccountRefreshAllowed) unless the user changed them in the same save.</description>
+        <name>RefreshIncoTerms</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!AccountRefreshAllowed}, NOT(ISCHANGED({!$Record.Inco_Terms__c})))</expression>
+    </formulas>
+    <formulas>
+        <description>Payment Terms are overwritten from the Sales Area on an Account change (AccountRefreshAllowed) unless the user changed them in the same save.</description>
+        <name>RefreshPaymentTerms</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!AccountRefreshAllowed}, NOT(ISCHANGED({!$Record.Payment_Terms__c})))</expression>
+    </formulas>
+    <formulas>
+        <description>Existing Product or Accessories Opportunity with AccountRefreshAllowed where the user did not change Storage Terms in the same save.</description>
+        <name>RefreshStorageTerms</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!AccountRefreshAllowed}, NOT(ISCHANGED({!$Record.Storage_Terms_SAP__c})), {!$Record.RecordType.DeveloperName} = &quot;Existing_Product_Accessories&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>True when the Account is set and is not a Parent Entity, and Sales Area is blank, or the Account changed without a new Sales Area being picked, or (on create) the Sales Area belongs to another Account (prefilled popup whose Account was changed).</description>
+        <name>SalesAreaDefaultNeeded</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(NOT(ISBLANK({!$Record.AccountId})), {!$Record.Account.RecordType.DeveloperName} &lt;&gt; &quot;Parent_Entity&quot;, OR(ISBLANK({!$Record.Sales_Area__c}), AND(ISCHANGED({!$Record.AccountId}), NOT(ISCHANGED({!$Record.Sales_Area__c}))), AND(ISNEW(), {!$Record.Sales_Area__r.Account__c} &lt;&gt; {!$Record.AccountId})))</expression>
+    </formulas>
+    <formulas>
+        <description>True when DefaultSalesAreaSalesOrg is not blank (avoids a Get Records filter on a blank Sales Org).</description>
+        <name>SalesOrgHintPresent</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISBLANK({!DefaultSalesAreaSalesOrg}))</expression>
+    </formulas>
+    <formulas>
+        <description>Distribution Channel of the selected Sales Area, or the current Distributor Channel when the Sales Area has none.</description>
+        <name>SyncChannel</name>
+        <dataType>String</dataType>
+        <expression>BLANKVALUE({!SalesAreaChannel}, TEXT({!$Record.Distributor_Channel_SAP__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>Division of the selected Sales Area, or the current Division when the Sales Area has none.</description>
+        <name>SyncDivision</name>
+        <dataType>String</dataType>
+        <expression>BLANKVALUE({!SalesAreaDivision}, TEXT({!$Record.Division__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>Sales Org of the selected Sales Area, or the current Sales Org when the Sales Area has none.</description>
+        <name>SyncSalesOrg</name>
+        <dataType>String</dataType>
+        <expression>BLANKVALUE({!SalesAreaSalesOrg}, TEXT({!$Record.Sales_Org__c}))</expression>
+    </formulas>
+    <interviewLabel>Opportunity Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity Before Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Oldest active Sales Area of the Account (fallback when none matches the Sales Org).</description>
+        <name>Get_Any_Active_Sales_Area</name>
+        <label>Get Any Active Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_Default_Sales_Area</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Deactive__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Sales_Area__c</object>
+        <outputAssignments>
+            <assignToReference>AnySalesAreaId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Asc</sortOrder>
+    </recordLookups>
+    <recordLookups>
+        <description>Oldest active Sales Area of the Account with the Sales Org in DefaultSalesAreaSalesOrg.</description>
+        <name>Get_Sales_Area_For_Sales_Org</name>
+        <label>Get Sales Area For Sales Org</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Any_Active_Sales_Area</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Deactive__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Sales_Org__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>DefaultSalesAreaSalesOrg</elementReference>
+            </value>
+        </filters>
+        <object>Sales_Area__c</object>
+        <outputAssignments>
+            <assignToReference>SalesOrgSalesAreaId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Asc</sortOrder>
+    </recordLookups>
+    <recordLookups>
+        <description>Reads Sales Org, Distribution Channel, Division, Payment Terms and Inco Terms of the Opportunity&apos;s Sales Area.</description>
+        <name>Get_Selected_Sales_Area</name>
+        <label>Get Selected Sales Area</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_Fields_From_Sales_Area</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Sales_Area__c</elementReference>
+            </value>
+        </filters>
+        <object>Sales_Area__c</object>
+        <outputAssignments>
+            <assignToReference>SalesAreaChannel</assignToReference>
+            <field>Distribution_Channel__c</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>SalesAreaDivision</assignToReference>
+            <field>Division__c</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>SalesAreaIncoTerms</assignToReference>
+            <field>Inco_Terms__c</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>SalesAreaPaymentTerms</assignToReference>
+            <field>Payment_Terms__c</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>SalesAreaSalesOrg</assignToReference>
+            <field>Sales_Org__c</field>
+        </outputAssignments>
+    </recordLookups>
+    <start>
+        <locationX>518</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Should_Clear_Sold_To_Party</targetReference>
+        </connector>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>AnySalesAreaId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>True when Set_Order_Type_As_Domestic (Sri Lanka/France rule) set Order Type in this run; lets the Sales Area channel replace that fallback value.</description>
+        <name>OrderTypeSetByCountryRule</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SalesAreaChannel</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SalesAreaDivision</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SalesAreaIncoTerms</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SalesAreaPaymentTerms</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SalesAreaSalesOrg</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SalesOrgSalesAreaId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

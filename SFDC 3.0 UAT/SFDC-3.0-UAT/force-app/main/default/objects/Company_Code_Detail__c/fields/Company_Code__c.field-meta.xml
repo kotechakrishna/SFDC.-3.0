@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Company_Code__c</fullName>
+    <description>SAP company code in which the customer is created.</description>
+    <inlineHelpText>Select the SAP company code.</inlineHelpText>
+    <label>Company Code</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1100</fullName>
+                <default>false</default>
+                <label>1100 - PGP Glass Limited</label>
+            </value>
+            <value>
+                <fullName>2100</fullName>
+                <default>false</default>
+                <label>2100 - PGP Glass Ceylon PLC</label>
+            </value>
+            <value>
+                <fullName>4100</fullName>
+                <default>false</default>
+                <label>4100 - PGP Glass USA, Inc.</label>
+            </value>
+            <value>
+                <fullName>5100</fullName>
+                <default>false</default>
+                <label>5100 - PGP Glass Europe SRL</label>
+            </value>
+            <value>
+                <fullName>9100</fullName>
+                <default>false</default>
+                <label>9100 - Ansa Decoglass Pvt. Ltd.</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

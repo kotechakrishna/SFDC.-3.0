@@ -1,0 +1,249 @@
+<template>
+    <div class="cq-root">
+        <div lwc:if={isBusy} class="busy">
+            <lightning-spinner alternative-text={busyText} size="medium"></lightning-spinner>
+        </div>
+
+        <div class="cq-body">
+        <div lwc:if={errorMessage} class="msg error">{errorMessage}</div>
+
+        <template lwc:if={isLoaded}>
+            <div lwc:if={isLocked} class="msg warn">{lockedMessage}</div>
+            <div lwc:if={noProducts} class="msg warn">This quote has no line items. Add products to the quote first, then configure it.</div>
+
+            <!-- ============ SCREEN 1: SELECTION ============ -->
+            <template lwc:if={isSelection}>
+                <!-- quote summary -->
+                <div class="hero">
+                    <div class="hero-main">
+                        <div class="hero-ic"><lightning-icon icon-name="standard:quotes" size="medium" alternative-text="Quote"></lightning-icon></div>
+                        <div>
+                            <div class="hero-name">{summary.name}</div>
+                            <div class="hero-sub">
+                                Quote #{summary.number}
+                        <span lwc:if={summary.account} class="hero-acc">&middot; {summary.account}</span>
+                        <span lwc:if={summary.customerCode} class="hero-acc" title="Customer code (Sold-To Party)">&middot; Customer {summary.customerCode}</span>
+                        <span lwc:if={summary.csr} class="hero-acc" title="Customer Service Representative (from Account)">&middot; CSR {summary.csr}</span>
+                        <span lwc:if={summary.revision} class="hero-acc" title="Quote revision (Create Revision)">&middot; {summary.revision}</span>
+                                <span class={summary.statusClass}>{summary.status}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="hero-btn" onclick={handleBackToQuote}>&larr; Back to Quote</button>
+                </div>
+
+                <div class="sec">
+                    <div class="sec-b">
+                        <c-pgp-field-grid fields={headerDetailFields} columns="6" onfieldchange={handleHeaderChange}></c-pgp-field-grid>
+                    </div>
+                </div>
+
+                <h3 class="h3">Select Pricing Method</h3>
+                <div class="cards">
+                    <button lwc:if={showProductCard} type="button" class="fcard" data-screen="mp" onclick={handleNavigate} disabled={noProducts}>
+                        <span class="ic">&#128230;</span>
+                        <span lwc:if={isProductMethod} class="curtag">Current method</span>
+                        <span class="fh">Product-Based Pricing</span>
+                        <span class="fp">Configure all products side by side. Get SAP prices per product (refresh icon) and pick the best pricing option per product.</span>
+                        <span class="feat">&#10003; All products in one view &nbsp; &#10003; SAP price options &nbsp; &#10003; Live totals</span>
+                        <span class="cta">Start &rarr;</span>
+                    </button>
+                    <button lwc:if={showMoqCard} type="button" class="fcard" data-screen="moq" onclick={handleNavigate} disabled={noProducts}>
+                        <span class="ic">&#128202;</span>
+                        <span lwc:if={isMoqMethod} class="curtag">Current method</span>
+                        <span class="fh">MOQ-Based Pricing</span>
+                        <span class="fp">Price each product by ascending MOQ tiers, one product at a time with &ldquo;Save &amp; Next&rdquo;.</span>
+                        <span class="feat">&#10003; Tier-by-tier pricing &nbsp; &#10003; Add tiers &nbsp; &#10003; Select the MOQ</span>
+                        <span class="cta">Start &rarr;</span>
+                    </button>
+                </div>
+            </template>
+
+            <!-- ============ SCREEN 2: PRODUCT-BASED ============ -->
+            <!-- one product per screen with a stepper and Save Draft & Next, like the MOQ screen (16-Oct-2026) -->
+            <template lwc:if={isProductScreen}>
+                <template lwc:if={hasProducts}>
+                    <div class="pbar moqbar">
+                        <div class="mb-title">
+                            <h2>Product-Based Quote Configuration</h2>
+                        </div>
+                        <div class="mb-steps">
+                            <c-pgp-stepper steps={product.steps} current-index={product.index} onstepclick={handleStepClick}></c-pgp-stepper>
+                        </div>
+                        <div class="btns">
+                            <lightning-button label="Back to Quote" icon-name="utility:back" onclick={handleBackToQuote}></lightning-button>
+                        </div>
+                    </div>
+
+                    <div class="sec">
+                        <div class="prodban">
+                            <div class="pb-left">
+                                <span class="pb-param">Parameter</span>
+                                <span class="pb-hint">{priceNote}</span>
+                            </div>
+                            <div class="pb-center">
+                                <span class="pb-num">{product.stepNumber}</span>
+                                <div class="pb-main">
+                                    <span class="pb-cap">Product {product.stepCount} &middot; Total {product.total}</span>
+                                    <span class="phwrap" tabindex="0" aria-label={product.productName}>
+                                        <span class="pb-name has-info">{product.productName}</span>
+                                        <span class="pop" role="tooltip">
+                                            <span class="pop-h">Product Information</span>
+                                            <template for:each={product.productInfo} for:item="i">
+                                                <span key={i.key} class="pop-r"><span class="pop-l">{i.label}</span><span class="pop-v">{i.value}</span></span>
+                                            </template>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="pb-right">
+                                <button type="button" class="pb-sync" title="SAP prices for this product" aria-label="SAP prices for this product" onclick={handleBannerSync}>
+                                    <lightning-icon icon-name="utility:refresh" size="xx-small"></lightning-icon>
+                                </button>
+                                <span class={product.syncClass}>{product.syncLabel}</span>
+                            </div>
+                        </div>
+                        <c-pgp-parameter-matrix
+                            columns={matrixColumns}
+                            sections={matrixSections}
+                            inline-pairs
+                            hide-header
+                            min-column-width="320"
+                            oncellchange={handleMatrixChange}
+                            oncolumnaction={handleMatrixAction}
+                        ></c-pgp-parameter-matrix>
+                    </div>
+
+                    <c-pgp-totals-bar items={productTotals}>
+                        <lightning-button label="Previous" onclick={handlePrevious}></lightning-button>
+                        <lightning-button label={product.nextLabel} variant="brand" onclick={handleSaveNext} disabled={submitDisabled}></lightning-button>
+                        <lightning-button label="Submit for Approval" variant="success" onclick={handleSubmit} disabled={submitDisabled}></lightning-button>
+                    </c-pgp-totals-bar>
+                </template>
+            </template>
+
+            <!-- ============ SCREEN 4: MOQ-BASED (MOQ 1..n on one line) ============ -->
+            <template lwc:if={isMoqScreen}>
+                <template lwc:if={hasProducts}>
+                    <!-- title, line stepper and actions in one compact bar -->
+                    <div class="pbar moqbar">
+                        <div class="mb-title">
+                            <h2>MOQ-Based Quote Configuration</h2>
+                        </div>
+                        <div class="mb-steps">
+                            <c-pgp-stepper steps={moq.steps} current-index={moq.index} onstepclick={handleStepClick}></c-pgp-stepper>
+                        </div>
+                        <div class="btns">
+                            <!-- Back / Save are in the sticky bottom bar only (15-Oct-2026) -->
+                            <lightning-button label="Back to Quote" icon-name="utility:back" onclick={handleBackToQuote}></lightning-button>
+                        </div>
+                    </div>
+
+                    <!-- Product Information: one header bar (Parameter | product | Qty + SAP sync) above the rows -->
+                    <div class="sec">
+                        <div class="prodban">
+                            <div class="pb-left">
+                                <span class="pb-param">Parameter</span>
+                                <span class="pb-hint">{priceNote}</span>
+                            </div>
+                            <div class="pb-center">
+                                <span class="pb-num">{moq.stepNumber}</span>
+                                <div class="pb-main">
+                                    <span class="pb-cap">Product {moq.stepCount}</span>
+                                    <span class="phwrap" tabindex="0" aria-label={moq.productName}>
+                                        <span class="pb-name has-info">{moq.productName}</span>
+                                        <span class="pop" role="tooltip">
+                                            <span class="pop-h">Product Information</span>
+                                            <template for:each={moq.productInfo} for:item="i">
+                                                <span key={i.key} class="pop-r"><span class="pop-l">{i.label}</span><span class="pop-v">{i.value}</span></span>
+                                            </template>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="pb-right">
+                                <button type="button" class="pb-sync" title="SAP prices for this product" aria-label="SAP prices for this product" onclick={handleBannerSync}>
+                                    <lightning-icon icon-name="utility:refresh" size="xx-small"></lightning-icon>
+                                </button>
+                                <span class={moq.syncClass}>{moq.syncLabel}</span>
+                            </div>
+                        </div>
+                        <c-pgp-parameter-matrix
+                            columns={moq.columns}
+                            sections={moq.infoSections}
+                            inline-pairs
+                            hide-header
+                            min-column-width="320"
+                            oncellchange={handleMatrixChange}
+                            oncolumnaction={handleMatrixAction}
+                        ></c-pgp-parameter-matrix>
+                    </div>
+                    <!-- MOQ grid: Standard / Customer Reference / MOQ 1..n -->
+                    <c-pgp-section title="MOQ" expanded flush>
+                        <c-pgp-moq-grid
+                            columns={moq.grid.columns}
+                            rows={moq.grid.rows}
+                            step={moq.grid.step}
+                            read-only={moq.grid.readOnly}
+                            can-add={moq.grid.canAdd}
+                            error={moq.grid.error}
+                            note={moq.grid.note}
+                            onqtychange={handleMoqQty}
+                            oncellchange={handleMoqCell}
+                            onrowchange={handleMoqRowChange}
+                            onselect={handleMoqSelect}
+                        ></c-pgp-moq-grid>
+                    </c-pgp-section>
+
+                    <!-- Total Price to Total Price After Taxes (same column as above) -->
+                    <div class="sec">
+                        <c-pgp-parameter-matrix
+                            columns={moq.columns}
+                            sections={moq.termsSections}
+                            inline-pairs
+                            hide-header
+                            min-column-width="320"
+                            oncellchange={handleMatrixChange}
+                        ></c-pgp-parameter-matrix>
+                    </div>
+
+                    <c-pgp-totals-bar items={moq.totals}>
+                        <lightning-button label="Previous" onclick={handlePrevious}></lightning-button>
+                        <lightning-button label={moq.nextLabel} variant="brand" onclick={handleSaveNext} disabled={submitDisabled}></lightning-button>
+                        <lightning-button label="Submit for Approval" variant="success" onclick={handleSubmit} disabled={submitDisabled}></lightning-button>
+                    </c-pgp-totals-bar>
+
+                    <c-pgp-section class="mt" title="All Products Summary" expanded flush>
+                        <div class="scroll">
+                            <table class="stbl">
+                                <thead>
+                                    <tr>
+                                        <th class="left">Product Description</th>
+                                        <th>Decoration</th>
+                                        <th>Selected MOQ</th>
+                                        <th>Total /1000 pcs</th>
+                                        <th>Qty</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={moq.summary} for:item="s">
+                                        <tr key={s.key} class={s.rowClass}>
+                                            <td class="pname">{s.name}</td>
+                                            <td class="ta-c">{s.decoration}</td>
+                                            <td class="ta-c">{s.moq}</td>
+                                            <td class="ta-r">{s.total}</td>
+                                            <td class="ta-r">{s.qty}</td>
+                                            <td class="ta-c"><span class={s.statusClass}>{s.statusLabel}</span></td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </c-pgp-section>
+                </template>
+            </template>
+        </template>
+        </div>
+    </div>
+</template>

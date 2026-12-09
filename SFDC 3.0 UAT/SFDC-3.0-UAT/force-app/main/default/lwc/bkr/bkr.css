@@ -1,0 +1,22 @@
+/* accountOwnerManager.css */  
+  
+/* Add some padding around the component for better spacing */  
+.slds-m-around_medium {  
+    padding: 1rem; /* Adds padding around the entire component */  
+}  
+  
+/* Add margin to the bottom of input fields for spacing */  
+.lightning-combobox, .lightning-dual-listbox {  
+    margin-bottom: 1rem;  
+}  
+  
+/* Style the button for better appearance */  
+.lightning-button {  
+    border-radius: 0.25rem;  
+}  
+  
+/* Ensure the button text is centered */  
+.lightning-button > span {  
+    display: block;  
+    text-align: center;  
+}

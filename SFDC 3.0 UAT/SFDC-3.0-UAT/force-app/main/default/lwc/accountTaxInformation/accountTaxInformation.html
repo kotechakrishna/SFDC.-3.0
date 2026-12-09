@@ -1,0 +1,135 @@
+<template>
+    <lightning-quick-action-panel header="Configure Tax Information">
+        <template lwc:if={isBusy}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+
+        <template lwc:if={approvalPending}>
+            <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_small" role="alert">
+                <h2>This Account is pending approval, so Tax Information cannot be changed until the approval is complete.</h2>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                <h2>{errorMessage}</h2>
+            </div>
+        </template>
+
+        <div class="main-content">
+            <div class="slds-grid slds-grid_vertical-align-end slds-p-around_x-small slds-m-bottom_x-small">
+                <div class="slds-col slds-size_4-of-12 slds-p-right_small country-search-container">
+                    <lightning-input
+                        type="search"
+                        label="Add Country"
+                        placeholder="Search country..."
+                        value={searchTerm}
+                        onchange={handleSearchChange}
+                        onfocus={handleSearchFocus}
+                        onblur={handleSearchBlur}
+                        disabled={addDisabled}>
+                    </lightning-input>
+                    <template lwc:if={showDropdown}>
+                        <div class="country-dropdown" role="listbox">
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={filteredCountryOptions} for:item="opt">
+                                    <li key={opt.value} class="slds-listbox__item" role="presentation">
+                                        <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+                                             role="option"
+                                             data-value={opt.value}
+                                             onmousedown={handleCountrySelect}>
+                                            <span class="slds-media__body">
+                                                <span class="slds-truncate">{opt.label}</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                                <template lwc:if={noCountryResults}>
+                                    <li class="slds-listbox__item" role="presentation">
+                                        <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small">
+                                            <span class="slds-media__body">
+                                                <span class="slds-truncate slds-text-color_weak">No matching countries</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+                <div class="slds-col">
+                    <h3 class="slds-text-heading_small slds-p-top_medium">Tax Information ({filledRowCount})</h3>
+                </div>
+            </div>
+
+            <template lwc:if={hasRows}>
+                <div class="table-container">
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-no-row-hover" aria-label="Tax Information">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col" class="row-number">#</th>
+                                <th scope="col" class="category-col">Category</th>
+                                <th scope="col" class="name-col">Name</th>
+                                <th scope="col" class="tax-number-col">Tax Number Long</th>
+                                <th scope="col" class="status-col">Tax Reg. Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={displayRows} for:item="row">
+                                <tr key={row.key} class={row.rowClass}>
+                                    <td class="row-number">{row.rowNumber}</td>
+                                    <td class="category-col">
+                                        <span class="slds-text-body_regular">{row.category}</span>
+                                    </td>
+                                    <td class="name-col">
+                                        <span class="slds-text-body_regular">{row.categoryName}</span>
+                                    </td>
+                                    <td class="tax-number-col">
+                                        <lightning-input
+                                            data-key={row.key}
+                                            data-field="taxNumberLong"
+                                            label="Tax Number Long"
+                                            variant="label-hidden"
+                                            value={row.taxNumberLong}
+                                            onchange={handleFieldChange}
+                                            disabled={row.inputDisabled}
+                                            max-length="60">
+                                        </lightning-input>
+                                    </td>
+                                    <td class="status-col">
+                                        <lightning-combobox
+                                            data-key={row.key}
+                                            data-field="taxRegStatus"
+                                            label="Tax Reg. Status"
+                                            variant="label-hidden"
+                                            placeholder="-- None --"
+                                            options={statusOptions}
+                                            value={row.taxRegStatus}
+                                            onchange={handleFieldChange}
+                                            disabled={row.inputDisabled}
+                                            dropdown-alignment="auto">
+                                        </lightning-combobox>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+            <template lwc:elseif={showEmpty}>
+                <p class="slds-text-color_weak slds-p-around_small">No Tax Information yet. Search and select a country above to add tax number categories.</p>
+            </template>
+        </div>
+
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={handleCancel} disabled={isSaving}></lightning-button>
+            <lightning-button
+                class="slds-m-left_x-small"
+                variant="brand"
+                label="Save"
+                onclick={handleSave}
+                disabled={saveDisabled}>
+            </lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

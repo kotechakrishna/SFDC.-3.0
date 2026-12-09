@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Increase_Percent__c</fullName>
+    <description>[NEW - Configure Quote] Source: sales rep. Use: price increase of this MOQ over MOQ 1; MOQ prices default to Standard x (1 + Increase %).</description>
+    <inlineHelpText>Source: sales rep. Use: price increase of this MOQ over MOQ 1; MOQ prices default to Standard x (1 + Increase %).</inlineHelpText>
+    <label>Increase %</label>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>01</fullName>
+        <default>false</default>
+        <label>01 - Germany (Standard)</label>
+    </customValue>
+    <customValue>
+        <fullName>02</fullName>
+        <default>false</default>
+        <label>02 - Germany (Schleswig-Holstein)</label>
+    </customValue>
+    <customValue>
+        <fullName>03</fullName>
+        <default>false</default>
+        <label>03 - Germany (Hamburg)</label>
+    </customValue>
+    <customValue>
+        <fullName>04</fullName>
+        <default>false</default>
+        <label>04 - Germany (Lower Saxony)</label>
+    </customValue>
+    <customValue>
+        <fullName>05</fullName>
+        <default>false</default>
+        <label>05 - Germany (Bremen)</label>
+    </customValue>
+    <customValue>
+        <fullName>06</fullName>
+        <default>false</default>
+        <label>06 - Germany (North Rhine-Westphalia)</label>
+    </customValue>
+    <customValue>
+        <fullName>07</fullName>
+        <default>false</default>
+        <label>07 - Germany (Hesse)</label>
+    </customValue>
+    <customValue>
+        <fullName>08</fullName>
+        <default>false</default>
+        <label>08 - Germany (Rhineland-Palatinate)</label>
+    </customValue>
+    <customValue>
+        <fullName>09</fullName>
+        <default>false</default>
+        <label>09 - Germany (Bavaria)</label>
+    </customValue>
+    <customValue>
+        <fullName>10</fullName>
+        <default>false</default>
+        <label>10 - Germany (Saarland)</label>
+    </customValue>
+    <customValue>
+        <fullName>11</fullName>
+        <default>false</default>
+        <label>11 - Germany (Berlin)</label>
+    </customValue>
+    <customValue>
+        <fullName>12</fullName>
+        <default>false</default>
+        <label>12 - Germany (Brandenburg)</label>
+    </customValue>
+    <customValue>
+        <fullName>13</fullName>
+        <default>false</default>
+        <label>13 - Germany (Saxony-Anhalt)</label>
+    </customValue>
+    <customValue>
+        <fullName>14</fullName>
+        <default>false</default>
+        <label>14 - Germany (Thuringia)</label>
+    </customValue>
+    <customValue>
+        <fullName>15</fullName>
+        <default>false</default>
+        <label>15 - Germany (Mecklenburg)</label>
+    </customValue>
+    <customValue>
+        <fullName>16</fullName>
+        <default>false</default>
+        <label>16 - Germany (Saxony)</label>
+    </customValue>
+    <customValue>
+        <fullName>99</fullName>
+        <default>false</default>
+        <label>99 - International</label>
+    </customValue>
+    <customValue>
+        <fullName>AE</fullName>
+        <default>false</default>
+        <label>AE - United Arab Emirates</label>
+    </customValue>
+    <customValue>
+        <fullName>AJ</fullName>
+        <default>false</default>
+        <label>AJ - Annual arrangement</label>
+    </customValue>
+    <customValue>
+        <fullName>AK</fullName>
+        <default>false</default>
+        <label>AK - Annual arrangement at the start of the year</label>
+    </customValue>
+    <customValue>
+        <fullName>AM</fullName>
+        <default>false</default>
+        <label>AM - Monthly settlement</label>
+    </customValue>
+    <customValue>
+        <fullName>AN</fullName>
+        <default>false</default>
+        <label>AN - Monthly arrangement at the start of the month</label>
+    </customValue>
+    <customValue>
+        <fullName>AO</fullName>
+        <default>false</default>
+        <label>AO - Arrangement Mondays and Fridays</label>
+    </customValue>
+    <customValue>
+        <fullName>AR</fullName>
+        <default>false</default>
+        <label>AR - Argentina</label>
+    </customValue>
+    <customValue>
+        <fullName>AT</fullName>
+        <default>false</default>
+        <label>AT - Austria</label>
+    </customValue>
+    <customValue>
+        <fullName>AU</fullName>
+        <default>false</default>
+        <label>AU - Australia</label>
+    </customValue>
+    <customValue>
+        <fullName>BE</fullName>
+        <default>false</default>
+        <label>BE - Belgium</label>
+    </customValue>
+    <customValue>
+        <fullName>BG</fullName>
+        <default>false</default>
+        <label>BG - Bulgaria</label>
+    </customValue>
+    <customValue>
+        <fullName>BR</fullName>
+        <default>false</default>
+        <label>BR - Brazil</label>
+    </customValue>
+    <customValue>
+        <fullName>CA</fullName>
+        <default>false</default>
+        <label>CA - Canada</label>
+    </customValue>
+    <customValue>
+        <fullName>CC</fullName>
+        <default>false</default>
+        <label>CC - Customer calendar for invoice list</label>
+    </customValue>
+    <customValue>
+        <fullName>CH</fullName>
+        <default>false</default>
+        <label>CH - Switzerland</label>
+    </customValue>
+    <customValue>
+        <fullName>CL</fullName>
+        <default>false</default>
+        <label>CL - Chile</label>
+    </customValue>
+    <customValue>
+        <fullName>CN</fullName>
+        <default>false</default>
+        <label>CN - China</label>
+    </customValue>
+    <customValue>
+        <fullName>CO</fullName>
+        <default>false</default>
+        <label>CO - Colombia</label>
+    </customValue>
+    <customValue>
+        <fullName>CZ</fullName>
+        <default>false</default>
+        <label>CZ - Czech Republic</label>
+    </customValue>
+    <customValue>
+        <fullName>DK</fullName>
+        <default>false</default>
+        <label>DK - Denmark</label>
+    </customValue>
+    <customValue>
+        <fullName>E1</fullName>
+        <default>false</default>
+        <label>E1 - Spain (Madrid)</label>
+    </customValue>
+    <customValue>
+        <fullName>E2</fullName>
+        <default>false</default>
+        <label>E2 - Spain (Catalonia)</label>
+    </customValue>
+    <customValue>
+        <fullName>EE</fullName>
+        <default>false</default>
+        <label>EE - Estonia</label>
+    </customValue>
+    <customValue>
+        <fullName>EL</fullName>
+        <default>false</default>
+        <label>EL - France (Alsace)</label>
+    </customValue>
+    <customValue>
+        <fullName>ES</fullName>
+        <default>false</default>
+        <label>ES - Spain (Standard)</label>
+    </customValue>
+    <customValue>
+        <fullName>EU</fullName>
+        <default>false</default>
+        <label>EU - European Currency Union (ECU)</label>
+    </customValue>
+    <customValue>
+        <fullName>FI</fullName>
+        <default>false</default>
+        <label>FI - Finland</label>
+    </customValue>
+    <customValue>
+        <fullName>FR</fullName>
+        <default>false</default>
+        <label>FR - France</label>
+    </customValue>
+    <customValue>
+        <fullName>GB</fullName>
+        <default>false</default>
+        <label>GB - Great Britain (England and Wales)</label>
+    </customValue>
+    <customValue>
+        <fullName>GN</fullName>
+        <default>false</default>
+        <label>GN - Northern Ireland</label>
+    </customValue>
+    <customValue>
+        <fullName>GR</fullName>
+        <default>false</default>
+        <label>GR - Greece</label>
+    </customValue>
+    <customValue>
+        <fullName>GS</fullName>
+        <default>false</default>
+        <label>GS - Great Britain (Scotland)</label>
+    </customValue>
+    <customValue>
+        <fullName>HK</fullName>
+        <default>false</default>
+        <label>HK - China (Hong Kong)</label>
+    </customValue>
+    <customValue>
+        <fullName>HR</fullName>
+        <default>false</default>
+        <label>HR - Croatia</label>
+    </customValue>
+    <customValue>
+        <fullName>HU</fullName>
+        <default>false</default>
+        <label>HU - Hungary</label>
+    </customValue>
+    <customValue>
+        <fullName>ID</fullName>
+        <default>false</default>
+        <label>ID - Indonesia</label>
+    </customValue>
+    <customValue>
+        <fullName>IE</fullName>
+        <default>false</default>
+        <label>IE - Ireland</label>
+    </customValue>
+    <customValue>
+        <fullName>IL</fullName>
+        <default>false</default>
+        <label>IL - Israel</label>
+    </customValue>
+    <customValue>
+        <fullName>IN</fullName>
+        <default>false</default>
+        <label>IN - India</label>
+    </customValue>
+    <customValue>
+        <fullName>IT</fullName>
+        <default>false</default>
+        <label>IT - Italy</label>
+    </customValue>
+    <customValue>
+        <fullName>JP</fullName>
+        <default>false</default>
+        <label>JP - Japan</label>
+    </customValue>
+    <customValue>
+        <fullName>KR</fullName>
+        <default>false</default>
+        <label>KR - South Korea</label>
+    </customValue>
+    <customValue>
+        <fullName>KZ</fullName>
+        <default>false</default>
+        <label>KZ - Kazakhstan</label>
+    </customValue>
+    <customValue>
+        <fullName>LT</fullName>
+        <default>false</default>
+        <label>LT - Lithuania</label>
+    </customValue>
+    <customValue>
+        <fullName>LU</fullName>
+        <default>false</default>
+        <label>LU - Luxembourg</label>
+    </customValue>
+    <customValue>
+        <fullName>LV</fullName>
+        <default>false</default>
+        <label>LV - Latvia</label>
+    </customValue>
+    <customValue>
+        <fullName>MX</fullName>
+        <default>false</default>
+        <label>MX - Mexico</label>
+    </customValue>
+    <customValue>
+        <fullName>MY</fullName>
+        <default>false</default>
+        <label>MY - Malaysia</label>
+    </customValue>
+    <customValue>
+        <fullName>NG</fullName>
+        <default>false</default>
+        <label>NG - Nigeria</label>
+    </customValue>
+    <customValue>
+        <fullName>NL</fullName>
+        <default>false</default>
+        <label>NL - Netherlands</label>
+    </customValue>
+    <customValue>
+        <fullName>NO</fullName>
+        <default>false</default>
+        <label>NO - Norway</label>
+    </customValue>
+    <customValue>
+        <fullName>NZ</fullName>
+        <default>false</default>
+        <label>NZ - New Zealand</label>
+    </customValue>
+    <customValue>
+        <fullName>PE</fullName>
+        <default>false</default>
+        <label>PE - Peru</label>
+    </customValue>
+    <customValue>
+        <fullName>PH</fullName>
+        <default>false</default>
+        <label>PH - Philippines</label>
+    </customValue>
+    <customValue>
+        <fullName>PL</fullName>
+        <default>false</default>
+        <label>PL - Poland</label>
+    </customValue>
+    <customValue>
+        <fullName>PT</fullName>
+        <default>false</default>
+        <label>PT - Portugal</label>
+    </customValue>
+    <customValue>
+        <fullName>QA</fullName>
+        <default>false</default>
+        <label>QA - Qatar</label>
+    </customValue>
+    <customValue>
+        <fullName>RO</fullName>
+        <default>false</default>
+        <label>RO - Romania</label>
+    </customValue>
+    <customValue>
+        <fullName>RU</fullName>
+        <default>false</default>
+        <label>RU - Russian Federation</label>
+    </customValue>
+    <customValue>
+        <fullName>SA</fullName>
+        <default>false</default>
+        <label>SA - Saudi Arabia</label>
+    </customValue>
+    <customValue>
+        <fullName>SE</fullName>
+        <default>false</default>
+        <label>SE - Sweden</label>
+    </customValue>
+    <customValue>
+        <fullName>SG</fullName>
+        <default>false</default>
+        <label>SG - Singapore</label>
+    </customValue>
+    <customValue>
+        <fullName>SI</fullName>
+        <default>false</default>
+        <label>SI - Slovenia</label>
+    </customValue>
+    <customValue>
+        <fullName>SK</fullName>
+        <default>false</default>
+        <label>SK - Slovak Republic</label>
+    </customValue>
+    <customValue>
+        <fullName>TH</fullName>
+        <default>false</default>
+        <label>TH - Thailand</label>
+    </customValue>
+    <customValue>
+        <fullName>TR</fullName>
+        <default>false</default>
+        <label>TR - Turkey</label>
+    </customValue>
+    <customValue>
+        <fullName>TW</fullName>
+        <default>false</default>
+        <label>TW - Taiwan</label>
+    </customValue>
+    <customValue>
+        <fullName>UA</fullName>
+        <default>false</default>
+        <label>UA - Ukraine</label>
+    </customValue>
+    <customValue>
+        <fullName>US</fullName>
+        <default>false</default>
+        <label>US - USA</label>
+    </customValue>
+    <customValue>
+        <fullName>VE</fullName>
+        <default>false</default>
+        <label>VE - Venezuela</label>
+    </customValue>
+    <customValue>
+        <fullName>W6</fullName>
+        <default>false</default>
+        <label>W6 - Germany (Baden-Wurttemberg) 6 workdays (Mo-Sa)</label>
+    </customValue>
+    <customValue>
+        <fullName>W7</fullName>
+        <default>false</default>
+        <label>W7 - Germany (Baden-Wurttemberg) 7 workdays (Mo-Su)</label>
+    </customValue>
+    <customValue>
+        <fullName>W8</fullName>
+        <default>false</default>
+        <label>W8 - Germany - All days are workdays</label>
+    </customValue>
+    <customValue>
+        <fullName>Z1</fullName>
+        <default>false</default>
+        <label>Z1 - Ansa Decoglass Pvt. Ltd. HO - Mumbai</label>
+    </customValue>
+    <customValue>
+        <fullName>Z2</fullName>
+        <default>false</default>
+        <label>Z2 - Ansa Decoglass Pvt. Ltd. Unit-1</label>
+    </customValue>
+    <customValue>
+        <fullName>Z3</fullName>
+        <default>false</default>
+        <label>Z3 - Ansa Decoglass Pvt. Ltd. Unit-2</label>
+    </customValue>
+    <customValue>
+        <fullName>Z4</fullName>
+        <default>false</default>
+        <label>Z4 - Ansa Decoglass Pvt. Ltd. Unit-3</label>
+    </customValue>
+    <customValue>
+        <fullName>Z5</fullName>
+        <default>false</default>
+        <label>Z5 - Ansa Decoglass Pvt. Ltd. Unit-4</label>
+    </customValue>
+    <customValue>
+        <fullName>Z6</fullName>
+        <default>false</default>
+        <label>Z6 - Factory Calendar for Bare Bottle Plan(6+1)</label>
+    </customValue>
+    <customValue>
+        <fullName>Z7</fullName>
+        <default>false</default>
+        <label>Z7 - Retro Plan Calendar(5+2)</label>
+    </customValue>
+    <customValue>
+        <fullName>ZA</fullName>
+        <default>false</default>
+        <label>ZA - South Africa</label>
+    </customValue>
+    <customValue>
+        <fullName>ZF</fullName>
+        <default>false</default>
+        <label>ZF - PGP FR factory calendar - 7 Days (France)</label>
+    </customValue>
+    <customValue>
+        <fullName>ZI</fullName>
+        <default>false</default>
+        <label>ZI - Piramal factory calendar India</label>
+    </customValue>
+    <customValue>
+        <fullName>ZM</fullName>
+        <default>false</default>
+        <label>ZM - Mold Department - 5 Days (US)</label>
+    </customValue>
+    <customValue>
+        <fullName>ZR</fullName>
+        <default>false</default>
+        <label>ZR - 10-day payment</label>
+    </customValue>
+    <customValue>
+        <fullName>ZS</fullName>
+        <default>false</default>
+        <label>ZS - Piramal Factory calendar Sri Lanka</label>
+    </customValue>
+    <customValue>
+        <fullName>ZU</fullName>
+        <default>false</default>
+        <label>ZU - Piramal factory calendar - 7 Days (US)</label>
+    </customValue>
+    <customValue>
+        <fullName>ZW</fullName>
+        <default>false</default>
+        <label>ZW - Williamstown - 4 Days (US)</label>
+    </customValue>
+    <customValue>
+        <fullName>ZZ</fullName>
+        <default>false</default>
+        <label>ZZ</label>
+    </customValue>
+    <description>This global picklist is used for Invoicing Dates and Invoicing List Schedule that needs to be sent to SAP.</description>
+    <masterLabel>Invoicing List</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

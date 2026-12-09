@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mapping_Type__c</fullName>
+    <description>&quot;Subject&quot;: Source Value is a phrase that, when contained in the email subject (case-insensitive), identifies a website inquiry (Target Value unused). &quot;Field&quot;: Source Value is an email label (e.g. Full Name) and Target Value the Lead field it fills (only the Lead fields whitelisted in WebsiteInquiryLeadController are honoured; Name is split into First/Last Name). &quot;LOB&quot;: Source Value is the website &quot;Interested In&quot; text and Target Value the Lead Line of Business API value. &quot;Country&quot;: Source Value is the website country text and Target Value the Country__c code. &quot;Body&quot;: Source Value is a phrase that, when contained in a body line, identifies the website (for forms without a fixed subject). &quot;Exclude&quot;: Source Value is a label that marks a form email that is not a sales inquiry (e.g. Job Role). &quot;Footer&quot;: Source Value is the text that starts the website footer; a value is cut where it appears (Target Value unused).</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Mapping Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Subject</fullName>
+                <default>false</default>
+                <label>Subject</label>
+            </value>
+            <value>
+                <fullName>Field</fullName>
+                <default>false</default>
+                <label>Field</label>
+            </value>
+            <value>
+                <fullName>LOB</fullName>
+                <default>false</default>
+                <label>LOB</label>
+            </value>
+            <value>
+                <fullName>Country</fullName>
+                <default>false</default>
+                <label>Country</label>
+            </value>
+            <value>
+                <fullName>Body</fullName>
+                <default>false</default>
+                <label>Body</label>
+            </value>
+            <value>
+                <fullName>Exclude</fullName>
+                <default>false</default>
+                <label>Exclude</label>
+            </value>
+            <value>
+                <fullName>Footer</fullName>
+                <default>false</default>
+                <label>Footer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

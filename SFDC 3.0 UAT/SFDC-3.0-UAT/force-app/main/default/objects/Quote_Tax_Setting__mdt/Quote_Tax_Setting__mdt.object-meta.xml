@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>[NEW - Configure Quote] Tax and import tariff per customer country (28-Oct-2026). Used as the default Tax % / Tariff % in Configure Quote and for the tax / tariff lines of the Price Quotation PDF and approval email. One row per country code (customer Account Country__c, e.g. IN, LK, US) plus one default row.</description>
+    <label>Quote Tax Setting</label>
+    <pluralLabel>Quote Tax Settings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

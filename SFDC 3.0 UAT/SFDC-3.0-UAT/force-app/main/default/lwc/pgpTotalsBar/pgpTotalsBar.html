@@ -1,0 +1,13 @@
+<template>
+    <div class="bar">
+        <template for:each={viewItems} for:item="i">
+            <div key={i.key} class={i.itemClass}>
+                <span class="l">{i.label}</span>
+                <span class="v">{i.value}</span>
+            </div>
+        </template>
+        <div class="actions">
+            <slot></slot>
+        </div>
+    </div>
+</template>

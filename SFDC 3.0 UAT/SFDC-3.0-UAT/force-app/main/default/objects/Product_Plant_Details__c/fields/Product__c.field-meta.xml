@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Identifies the product this plant record belongs to. This lookup relationship links Product Plant to its parent Product.</description>
+    <label>Product</label>
+    <referenceTo>Product2</referenceTo>
+    <relationshipName>Product_Plants</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

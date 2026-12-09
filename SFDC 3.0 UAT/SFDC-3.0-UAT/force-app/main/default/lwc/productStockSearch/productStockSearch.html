@@ -1,0 +1,70 @@
+<!-- productStockSearch.html: Displays SAP plant-level stock for products. -->
+<!-- Used on Product2 record page (auto-fetch) and as a standalone tab (multi-product selection). -->
+<template>
+    <lightning-card title={cardTitle} icon-name={cardIcon}>
+        <!-- Refresh button -->
+        <lightning-button-icon
+            icon-name="utility:refresh"
+            alternative-text="Refresh"
+            slot="actions"
+            onclick={handleRefresh}>
+        </lightning-button-icon>
+
+        <div class="slds-p-around_medium">
+            <!-- Loading spinner -->
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <!-- Inline error message banner -->
+            <template lwc:if={hasError}>
+                    <h2 class="slds-text-heading_small">{errorMessage}</h2>
+            </template>
+
+            <!-- Tab Mode: Product selection dual listbox and search button -->
+            <template lwc:if={isTabMode}>
+                <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_medium">
+                    <!-- Dual listbox for multi-product selection -->
+                    <div class="slds-col slds-size_8-of-12">
+                        <lightning-dual-listbox
+                            label="Select Products"
+                            source-label="Available Products"
+                            selected-label="Selected Products"
+                            field-level-help="Select one or more products to search stock availability across plants."
+                            options={productOptions}
+                            value={selectedProductCodes}
+                            onchange={handleProductSelection}>
+                        </lightning-dual-listbox>
+                    </div>
+                    <!-- Search button -->
+                    <div class="slds-col slds-size_4-of-12 slds-align_absolute-center">
+                        <lightning-button
+                            label="Search Stock"
+                            variant="brand"
+                            onclick={handleSearchStock}
+                            disabled={isSearchDisabled}
+                            class="search-button">
+                        </lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Results datatable -->
+            <template lwc:if={hasResults}>
+                <lightning-datatable
+                    key-field="id"
+                    data={stockData}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+
+            <!-- No results info message -->
+            <template lwc:if={showNoResults}>
+                <div class="slds-align_absolute-center slds-p-around_large slds-text-color_weak">
+                    {noResultsMessage}
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Website_Source__c</fullName>
+    <description>Which website this mapping row applies to. Blank = applies to every site (default for the original PGP First / Write to Us rows). Set to PGP_First / Write_to_Us / PGP_Ceylon to scope a row to one site only; the controller then only applies that row when the detected Subject row has the same value.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Website Source</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>PGP_First</fullName>
+                <default>false</default>
+                <label>PGP First</label>
+            </value>
+            <value>
+                <fullName>Write_to_Us</fullName>
+                <default>false</default>
+                <label>Write to Us</label>
+            </value>
+            <value>
+                <fullName>PGP_Ceylon</fullName>
+                <default>false</default>
+                <label>PGP Ceylon</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

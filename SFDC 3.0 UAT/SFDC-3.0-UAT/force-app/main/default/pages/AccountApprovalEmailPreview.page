@@ -1,0 +1,12 @@
+<apex:page showHeader="false"
+  sidebar="false"
+  standardStylesheets="false"
+  applyHtmlTag="false"
+  applyBodyTag="false"
+  cache="false"
+>
+  <!-- Renders the Account Approval Request email body for manual testing: /apex/AccountApprovalEmailPreview?id=<AccountId>[&approver=<UserId>] -->
+  <c:AccountApprovalEmailBody recordId="{!$CurrentPage.parameters.id}"
+    approverId="{!$CurrentPage.parameters.approver}"
+  />
+</apex:page>

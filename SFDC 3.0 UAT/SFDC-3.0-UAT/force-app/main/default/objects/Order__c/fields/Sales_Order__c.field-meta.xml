@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Order__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Sales Order created for this Order (filled automatically when the Sales Order is created).</description>
+    <label>Sales Order</label>
+    <referenceTo>SalesOrder__c</referenceTo>
+    <relationshipLabel>Orders</relationshipLabel>
+    <relationshipName>Source_Orders</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

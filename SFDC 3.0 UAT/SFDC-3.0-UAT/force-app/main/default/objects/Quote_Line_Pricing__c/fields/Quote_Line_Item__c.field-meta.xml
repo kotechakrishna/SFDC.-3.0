@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quote_Line_Item__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>[NEW - Configure Quote] Source: set automatically by Configure Quote. Use: the quote line (product) this pricing is for.</description>
+    <inlineHelpText>Source: set automatically by Configure Quote. Use: the quote line (product) this pricing is for.</inlineHelpText>
+    <label>Quote Line Item</label>
+    <referenceTo>QuoteLineItem</referenceTo>
+    <relationshipLabel>Quote Line Pricing</relationshipLabel>
+    <relationshipName>Quote_Line_Pricing</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

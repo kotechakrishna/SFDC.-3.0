@@ -1,0 +1,129 @@
+<!-- dmsDrawingRetrieval.html: Displays SAP DMS drawing/document files for a Product2 record. -->
+<!-- Auto-loads from CPI on page open. Shows file tiles with type icons; click to download. -->
+<template>
+    <lightning-card title={cardTitle} icon-name={cardIcon}>
+        <!-- Refresh button in card header actions -->
+        <lightning-button-icon
+            icon-name="utility:refresh"
+            alternative-text="Refresh"
+            slot="actions"
+            onclick={handleRefresh}>
+        </lightning-button-icon>
+
+        <div class="slds-p-around_medium">
+            <!-- Loading spinner while CPI callout is in progress -->
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <!-- Inline error message banner -->
+            <template lwc:if={hasError}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_medium" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <h2 class="slds-text-heading_small">{errorMessage}</h2>
+                    <lightning-button-icon
+                        icon-name="utility:close"
+                        alternative-text="Close"
+                        variant="bare-inverse"
+                        class="slds-notify__close"
+                        onclick={handleCloseError}>
+                    </lightning-button-icon>
+                </div>
+            </template>
+
+            <!-- File tiles grid - each tile shows icon, filename, and document metadata -->
+            <template lwc:if={hasFiles}>
+                <lightning-layout multiple-rows>
+                    <template for:each={files} for:item="file">
+                        <lightning-layout-item
+                            key={file.id}
+                            size="12"
+                            small-device-size="6"
+                            medium-device-size="4"
+                            large-device-size="3"
+                            padding="around-small">
+                            <!-- Clickable file tile - triggers download on click -->
+                            <div
+                                class="file-tile slds-box slds-box_link slds-text-align_center"
+                                data-index={file.id}
+                                onclick={handleFileDownload}>
+                                <!-- File type icon -->
+                                <lightning-icon
+                                    icon-name={file.icon}
+                                    size="large"
+                                    class="slds-m-bottom_x-small">
+                                </lightning-icon>
+                                <!-- Filename -->
+                                <p class="slds-text-body_regular slds-truncate" title={file.filename}>
+                                    {file.filename}
+                                </p>
+                                <!-- Document metadata: type, number, and version -->
+                                <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                                    {file.documentType} | v{file.documentVersion}
+                                </p>
+                            </div>
+                        </lightning-layout-item>
+                    </template>
+                </lightning-layout>
+            </template>
+
+            <!-- No results message when no files are returned -->
+            <template lwc:if={showNoResults}>
+                <div class="slds-align_absolute-center slds-p-around_large slds-text-color_weak">
+                    No documents exist for this product.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+
+    <!-- File Preview Modal -->
+    <template lwc:if={isPreviewOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large" aria-modal="true">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick={handleClosePreview}>
+                    <lightning-icon icon-name="utility:close" size="small" variant="inverse"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <div class="slds-modal__header">
+                    <h2 class="slds-modal__title slds-hyphenate">{previewFilename}</h2>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                        {previewMeta}
+                    </p>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium preview-content">
+                    <!-- PDF preview -->
+                    <template lwc:if={isPreviewPdf}>
+                        <iframe src={previewDataUrl} class="preview-frame" title="PDF Preview"></iframe>
+                    </template>
+                    <!-- Image preview -->
+                    <template lwc:if={isPreviewImage}>
+                        <div class="slds-align_absolute-center">
+                            <img src={previewDataUrl} alt={previewFilename} class="preview-image" />
+                        </div>
+                    </template>
+                    <!-- Text preview -->
+                    <template lwc:if={isPreviewText}>
+                        <pre class="preview-text">{previewTextContent}</pre>
+                    </template>
+                    <!-- No preview available -->
+                    <template lwc:if={isPreviewUnsupported}>
+                        <div class="slds-align_absolute-center slds-p-around_large">
+                            <div class="slds-text-align_center">
+                                <lightning-icon icon-name={previewIcon} size="large" class="slds-m-bottom_medium"></lightning-icon>
+                                <p class="slds-text-heading_small slds-m-top_medium">{previewFilename}</p>
+                                <p class="slds-text-body_regular slds-text-color_weak slds-m-top_small">
+                                    Preview is not available for this file type. Click Download to save it.
+                                </p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button label="Close" onclick={handleClosePreview} class="slds-m-right_x-small"></lightning-button>
+                    <lightning-button label="Download" variant="brand" icon-name="utility:download" onclick={handleDownloadFromPreview}></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" onclick={handleClosePreview}></div>
+    </template>
+</template>

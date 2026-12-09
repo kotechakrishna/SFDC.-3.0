@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Org__c</fullName>
+    <label>Sales Org</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>0001</fullName>
+                <default>false</default>
+                <label>0001 - Sales Org. 001</label>
+            </value>
+            <value>
+                <fullName>1100</fullName>
+                <default>false</default>
+                <label>1100 - PGPGPL IN</label>
+            </value>
+            <value>
+                <fullName>2100</fullName>
+                <default>false</default>
+                <label>2100 - PGP SL</label>
+            </value>
+            <value>
+                <fullName>4100</fullName>
+                <default>false</default>
+                <label>4100 - PGP US</label>
+            </value>
+            <value>
+                <fullName>5100</fullName>
+                <default>false</default>
+                <label>5100 - PGP FR</label>
+            </value>
+            <value>
+                <fullName>9100</fullName>
+                <default>false</default>
+                <label>9100 - Ansa Decoglass Pvt L</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

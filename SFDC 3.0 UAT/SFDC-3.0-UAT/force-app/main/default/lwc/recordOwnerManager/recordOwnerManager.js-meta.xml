@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata" fqn="recordOwnerManager">
+    <apiVersion>60.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Record Owner Manager</masterLabel>
+    <targets>
+        <target>lightning__Tab</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__RecordPage">
+            <property
+                name="objectApiName"
+                type="String"
+                default="Account"
+                label="Object API Name"
+                description="API name of the object to manage owners for, e.g. Account, Lead, or Opportunity."
+            />
+            <property
+                name="columnsConfig"
+                type="String"
+                label="Columns Configuration (JSON)"
+                description="Optional JSON array of column definitions, e.g. [{&quot;label&quot;:&quot;Name&quot;,&quot;fieldName&quot;:&quot;Name&quot;,&quot;type&quot;:&quot;text&quot;}]. Leave blank to use the built-in defaults for Account, Lead, and Opportunity."
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

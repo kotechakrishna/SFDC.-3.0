@@ -1,0 +1,877 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description>SAP Code (AccountNumber) is populated and Central Block is false: sets Account Status (Accout_Status__c) to Active.</description>
+        <name>ASSIGN_Account_Status_Active</name>
+        <label>ASSIGN Account Status Active</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Accout_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Should_Default_Currency</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>SAP Code (AccountNumber) is populated and Central Block (Central_Block__c) is true: sets Account Status (Accout_Status__c) to Inactive.</description>
+        <name>ASSIGN_Account_Status_Inactive</name>
+        <label>ASSIGN Account Status Inactive</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Accout_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Inactive</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Should_Default_Currency</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Manager fallback: sets Approver 1 to the running user&apos;s manager when zero or multiple matrix rows match.</description>
+        <name>ASSIGN_Approver_Manager_Fallback</name>
+        <label>ASSIGN Approver Manager Fallback</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Approver_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.ManagerId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approver_2__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approver_3__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Sets Approver 1, Approver 2 and Approver 3 on the Account from the single matched approval matrix row.</description>
+        <name>ASSIGN_Approvers_from_Matrix</name>
+        <label>ASSIGN Approvers from Matrix</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Approver_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GET_Approver_Matrix.Approver1__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approver_2__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GET_Approver_Matrix.Approver2__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approver_3__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GET_Approver_Matrix.Approver3__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Defaults the Account Currency (CurrencyIsoCode) from the currency mapped to this Account&apos;s Country2 (Country__c). The value stays editable afterwards.</description>
+        <name>ASSIGN_Currency_from_Account_Country</name>
+        <label>ASSIGN Currency from Account Country</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.CurrencyIsoCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GET_Currency_By_Account_Country.Currency_Iso_Code__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Approver_Matrix_Applicable</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Fallback: defaults the Account Currency (CurrencyIsoCode) from the currency mapped to the running user&apos;s country when this Account has no matching Country2. The value stays editable afterwards.</description>
+        <name>ASSIGN_Currency_from_Country</name>
+        <label>ASSIGN Currency from Country</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.CurrencyIsoCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GET_User_Country_Currency.Currency_Iso_Code__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Approver_Matrix_Applicable</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Converts the Account Name to uppercase on every create and update so it is always stored in capital letters.</description>
+        <name>ASSIGN_Name_Uppercase</name>
+        <label>ASSIGN Name Uppercase</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NameUppercase</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Owner_Changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>UFRS Misc-01: stores the previous owner&apos;s name in Previous Owner (Previous_Owner__c) so it is filled for every owner change, including the standard Change Owner button.</description>
+        <name>ASSIGN_Previous_Owner</name>
+        <label>ASSIGN Previous Owner</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Previous_Owner__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GET_Previous_Owner.Name</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Requested_Credit_Change_Approval</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>UFRS Account-58: Active (SAP-coded) Account whose Line of Credit Requested changed: sets Approval Status to Submitted For Approval and writes the change summary. Account_Approval then submits the Account for approval.</description>
+        <name>ASSIGN_Requested_Credit_Approval</name>
+        <label>ASSIGN Requested Credit Approval</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Approval_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Submitted For Approval</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approval_Change_Summary__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>RequestedCreditChangeSummary</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Status_Regression_Guard</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Approval Status changed to Approved on an Account with no SAP Code: sets Account Status (Accout_Status__c) to Activation Pending.</description>
+        <name>ASSIGN_Status_Activation_Pending</name>
+        <label>ASSIGN Status Activation Pending</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Accout_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Activation Pending</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_SAP_Code_Populated</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Approval Status changed to Rejected while Account Status is Under Approval and there is no SAP Code: sends the Account back to Data Enrichment. This is the only allowed move from Under Approval to Data Enrichment.</description>
+        <name>ASSIGN_Status_Data_Enrichment_Rejected</name>
+        <label>ASSIGN Status Data Enrichment Rejected</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Accout_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Data Enrichment</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_SAP_Code_Populated</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Anti-regression guard: Account Status was being moved back to Prospect or Data Enrichment from Under Approval, Activation Pending, Active or Inactive. Restores the prior Account Status (Accout_Status__c).</description>
+        <name>ASSIGN_Status_Keep_Prior</name>
+        <label>ASSIGN Status Keep Prior</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Accout_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record__Prior.Accout_Status__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_Status_Approval_Event</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Approval Status changed to Submitted For Approval, Under Secondary Approval or Under Final Approval on an Account with no SAP Code: sets Account Status (Accout_Status__c) to Under Approval.</description>
+        <name>ASSIGN_Status_Under_Approval</name>
+        <label>ASSIGN Status Under Approval</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Accout_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Under Approval</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CHECK_SAP_Code_Populated</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <description>This element is used to display error.</description>
+        <name>Display_Error</name>
+        <label>Display Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>Checks whether a Country Meta Data row was found for this Account&apos;s Country2 (Country__c) and carries a Currency ISO Code to apply. If not, falls back to the running user&apos;s country.</description>
+        <name>CHECK_Account_Country_Currency_Found</name>
+        <label>CHECK Account Country Currency Found</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>GET_User_Country_Currency</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Account_Country_Currency_Found_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Currency_By_Account_Country.Currency_Iso_Code__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Currency_from_Account_Country</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether this Account&apos;s Country2 or LOB change actually requires an approval matrix lookup.</description>
+        <name>CHECK_Approver_Matrix_Applicable</name>
+        <label>CHECK Approver Matrix Applicable</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Approver_Matrix_Applicable_Yes</name>
+            <conditionLogic>1 and 2</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Country__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Line_of_Business__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Approver_Matrix</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Fallback check: whether a Country Meta Data row was found for the running user&apos;s country and that it carries a Currency ISO Code to apply.</description>
+        <name>CHECK_Country_Currency_Found</name>
+        <label>CHECK Country Currency Found</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Approver_Matrix_Applicable</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Country_Currency_Found_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_User_Country_Currency.Currency_Iso_Code__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Currency_from_Country</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether a second active matrix row exists for the same combination. If a duplicate is found, the approver is ambiguous so the running user&apos;s manager is used as Approver 1 instead.</description>
+        <name>CHECK_Matrix_Duplicate</name>
+        <label>CHECK Matrix Duplicate</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>ASSIGN_Approvers_from_Matrix</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Duplicate</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Matrix_Duplicate_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Approver_Matrix_Duplicate.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Approver_Manager_Fallback</targetReference>
+            </connector>
+            <label>Duplicate Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether an approval matrix row was found for this Account&apos;s Country2 and LOB combination. No match triggers the manager fallback.</description>
+        <name>CHECK_Matrix_Row_Found</name>
+        <label>CHECK Matrix Row Found</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>ASSIGN_Approver_Manager_Fallback</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Match</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Matrix_Row_Found_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Approver_Matrix.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Approver_Matrix_Duplicate</targetReference>
+            </connector>
+            <label>Match Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>UFRS Misc-01: update where the Account Owner (OwnerId) changed. Runs first; every path continues to the requested credit check.</description>
+        <name>CHECK_Owner_Changed</name>
+        <label>CHECK Owner Changed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Requested_Credit_Change_Approval</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Owner_Changed_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.OwnerId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.OwnerId</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Previous_Owner</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>UFRS Account-58: update of an SAP-coded Account where Line of Credit Requested changed (including blank to a value), with no approval pending and no Approval Status change in this save, by a non-integration user. Runs first so the status lifecycle and the approver matrix lookup below see the new Approval Status.</description>
+        <name>CHECK_Requested_Credit_Change_Approval</name>
+        <label>CHECK Requested Credit Change Approval</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Status_Regression_Guard</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Requested_Credit_Change_Approval_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>RequestedCreditChangeNeedsApproval</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Requested_Credit_Approval</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Last word on Account Status (Accout_Status__c) for SAP-coded Accounts: SAP Code (AccountNumber) populated and Central Block (Central_Block__c) true gives Inactive; SAP Code populated and Central Block false gives Active. Runs after the status lifecycle rules so SAP always wins.</description>
+        <name>CHECK_SAP_Code_Populated</name>
+        <label>CHECK SAP Code Populated</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Should_Default_Currency</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_SAP_Code_Populated_Blocked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.AccountNumber</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Central_Block__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Account_Status_Inactive</targetReference>
+            </connector>
+            <label>SAP Code and Blocked</label>
+        </rules>
+        <rules>
+            <name>CHECK_SAP_Code_Populated_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.AccountNumber</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Account_Status_Active</targetReference>
+            </connector>
+            <label>SAP Code and Not Blocked</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the Account Currency should be defaulted from the user&apos;s country: on record creation, or whenever CurrencyIsoCode is blank.</description>
+        <name>CHECK_Should_Default_Currency</name>
+        <label>CHECK Should Default Currency</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Approver_Matrix_Applicable</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Should_Default_Currency_Yes</name>
+            <conditionLogic>1 or 2</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CurrencyIsoCode</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_Currency_By_Account_Country</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Account Status lifecycle step 2: reacts to a change of Approval Status (Approval_Status__c) on an Account with no SAP Code. Submitted/Secondary/Final approval gives Under Approval, Approved gives Activation Pending, Rejected from Under Approval gives Data Enrichment. Other saves leave the status untouched.</description>
+        <name>CHECK_Status_Approval_Event</name>
+        <label>CHECK Status Approval Event</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_SAP_Code_Populated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Approval Event</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Status_Approval_Event_Under_Approval</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>StatusRuleSubmittedUnderApproval</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Status_Under_Approval</targetReference>
+            </connector>
+            <label>Submitted or In Approval</label>
+        </rules>
+        <rules>
+            <name>CHECK_Status_Approval_Event_Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>StatusRuleApprovedActivationPending</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Status_Activation_Pending</targetReference>
+            </connector>
+            <label>Approved</label>
+        </rules>
+        <rules>
+            <name>CHECK_Status_Approval_Event_Rejected</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>StatusRuleRejectedDataEnrichment</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Status_Data_Enrichment_Rejected</targetReference>
+            </connector>
+            <label>Rejected</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Account Status lifecycle step 1 (update only): when Account Status is being moved to Prospect or Data Enrichment from Under Approval, Activation Pending, Active or Inactive, the prior status is kept. The Rejected path from Under Approval to Data Enrichment is applied afterwards by CHECK Status Approval Event, so it is not undone.</description>
+        <name>CHECK_Status_Regression_Guard</name>
+        <label>CHECK Status Regression Guard</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CHECK_Status_Approval_Event</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Regression</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_Status_Regression_Guard_Blocked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>StatusRegressionBlocked</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Status_Keep_Prior</targetReference>
+            </connector>
+            <label>Regression Blocked</label>
+        </rules>
+    </decisions>
+    <description>This before-save flow (1) defaults the Account Currency (CurrencyIsoCode), on create or whenever Currency is blank (value stays editable), from Country_Meta_Data__mdt: matched first on the Account&apos;s own Country2 (Country__c) via Country_Name__c, and if none matches, on the running user&apos;s country via DeveloperName = User.CountryCode, (2) autopopulates address + Line of Business from the Parent/Entity account to a Branch Account&apos;s fields when the branch account being created is the first branch, (3) populates Approver 1/2/3 from User_Approver_Matrix__mdt whenever Country2 (Country__c) or LOB changes, (4) drives Account Status (Accout_Status__c): an anti-regression guard keeps the prior status when it is moved back to Prospect or Data Enrichment from Under Approval, Activation Pending, Active or Inactive (update only); a change of Approval Status (Approval_Status__c) on an Account with no SAP Code sets Under Approval (Submitted For Approval / Under Secondary Approval / Under Final Approval), Activation Pending (Approved) or Data Enrichment (Rejected while Under Approval); finally, when SAP Code (AccountNumber) is populated the status is Inactive if Central Block (Central_Block__c) is true, otherwise Active. The former acc-53 Account defaults (Payment Terms Z035 for Sales Org 4100, Distribution Channel 01, Sales Group from Account_Default__mdt) no longer run here; they moved to Sales_Area_Before_Save on Sales Area insert (the Distribution Channel 01 default was dropped).</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>NameUppercase</name>
+        <dataType>String</dataType>
+        <expression>UPPER({!$Record.Name})</expression>
+    </formulas>
+    <formulas>
+        <description>True on update of an SAP-coded Account when Line of Credit Requested changed (including blank to a value), Approval Status is not changing and was not Submitted For Approval / Under Secondary Approval / Under Final Approval, and the running user is not the API integration profile.</description>
+        <name>RequestedCreditChangeNeedsApproval</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISNEW()) &amp;&amp; NOT(ISBLANK({!$Record.AccountNumber})) &amp;&amp; ISCHANGED({!$Record.Line_of_Credit_Requested__c}) &amp;&amp; NOT(ISCHANGED({!$Record.Approval_Status__c})) &amp;&amp; CASE(TEXT({!$Record__Prior.Approval_Status__c}), &quot;Submitted For Approval&quot;, 1, &quot;Under Secondary Approval&quot;, 1, &quot;Under Final Approval&quot;, 1, 0) = 0 &amp;&amp; {!$Profile.Name} &lt;&gt; &quot;Minimum Access - API Only Integrations&quot;</expression>
+    </formulas>
+    <formulas>
+        <description>Plain-text summary of the Line of Credit Requested change.</description>
+        <name>RequestedCreditChangeSummary</name>
+        <dataType>String</dataType>
+        <expression>&quot;Requested credit limit &quot; &amp; IF(ISBLANK({!$Record__Prior.Line_of_Credit_Requested__c}), &quot;(blank)&quot;, TEXT({!$Record__Prior.Line_of_Credit_Requested__c})) &amp; &quot; → &quot; &amp; IF(ISBLANK({!$Record.Line_of_Credit_Requested__c}), &quot;(blank)&quot;, TEXT({!$Record.Line_of_Credit_Requested__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>True on update when Account Status changes to Prospect or Data Enrichment and the prior status was Under Approval, Activation Pending, Active or Inactive.</description>
+        <name>StatusRegressionBlocked</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISNEW()) &amp;&amp; ISCHANGED({!$Record.Accout_Status__c}) &amp;&amp; CASE(TEXT({!$Record.Accout_Status__c}), &quot;Prospect&quot;, 1, &quot;Data Enrichment&quot;, 1, 0) = 1 &amp;&amp; CASE(TEXT({!$Record__Prior.Accout_Status__c}), &quot;Under Approval&quot;, 1, &quot;Activation Pending&quot;, 1, &quot;Active&quot;, 1, &quot;Inactive&quot;, 1, 0) = 1</expression>
+    </formulas>
+    <formulas>
+        <description>True when Approval Status changed to Approved, SAP Code is blank and Account Status is Prospect, Data Enrichment, Data Verification and Sales Recommendation or Under Approval.</description>
+        <name>StatusRuleApprovedActivationPending</name>
+        <dataType>Boolean</dataType>
+        <expression>(ISNEW() || ISCHANGED({!$Record.Approval_Status__c})) &amp;&amp; TEXT({!$Record.Approval_Status__c}) = &quot;Approved&quot; &amp;&amp; ISBLANK({!$Record.AccountNumber}) &amp;&amp; CASE(TEXT({!$Record.Accout_Status__c}), &quot;Prospect&quot;, 1, &quot;Data Enrichment&quot;, 1, &quot;Data Verification and Sales Recommendation&quot;, 1, &quot;Under Approval&quot;, 1, 0) = 1</expression>
+    </formulas>
+    <formulas>
+        <description>True when Approval Status changed to Rejected, SAP Code is blank and Account Status is Under Approval.</description>
+        <name>StatusRuleRejectedDataEnrichment</name>
+        <dataType>Boolean</dataType>
+        <expression>(ISNEW() || ISCHANGED({!$Record.Approval_Status__c})) &amp;&amp; TEXT({!$Record.Approval_Status__c}) = &quot;Rejected&quot; &amp;&amp; ISBLANK({!$Record.AccountNumber}) &amp;&amp; TEXT({!$Record.Accout_Status__c}) = &quot;Under Approval&quot;</expression>
+    </formulas>
+    <formulas>
+        <description>True when Approval Status changed to Submitted For Approval, Under Secondary Approval or Under Final Approval, SAP Code is blank and Account Status is not already Under Approval.</description>
+        <name>StatusRuleSubmittedUnderApproval</name>
+        <dataType>Boolean</dataType>
+        <expression>(ISNEW() || ISCHANGED({!$Record.Approval_Status__c})) &amp;&amp; CASE(TEXT({!$Record.Approval_Status__c}), &quot;Submitted For Approval&quot;, 1, &quot;Under Secondary Approval&quot;, 1, &quot;Under Final Approval&quot;, 1, 0) = 1 &amp;&amp; ISBLANK({!$Record.AccountNumber}) &amp;&amp; TEXT({!$Record.Accout_Status__c}) &lt;&gt; &quot;Under Approval&quot;</expression>
+    </formulas>
+    <interviewLabel>Before Account Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Before Account Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Finds the first active approval matrix row matching this Account&apos;s object type, Country2 and LOB.</description>
+        <name>GET_Approver_Matrix</name>
+        <label>GET Approver Matrix</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_Matrix_Row_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ObjectName__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Account</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>LOB__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Line_of_Business__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Country__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Country__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User_Matrix__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Checks whether a second active matrix row exists for the same combination (duplicate detection). If found, the first row is ambiguous and the manager fallback is used instead.</description>
+        <name>GET_Approver_Matrix_Duplicate</name>
+        <label>GET Approver Matrix Duplicate</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_Matrix_Duplicate</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ObjectName__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Account</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>LOB__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Line_of_Business__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Country__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Country__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>GET_Approver_Matrix.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User_Matrix__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Finds the Country Meta Data row whose Country Name matches this Account&apos;s Country2 (Country__c) picklist value, to read its mapped Currency ISO Code.</description>
+        <name>GET_Currency_By_Account_Country</name>
+        <label>GET Currency By Account Country</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_Account_Country_Currency_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Country_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Country__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Country_Meta_Data__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>UFRS Misc-01: reads the previous owner (prior OwnerId) for Previous Owner. A failed lookup skips the step and never blocks the save.</description>
+        <name>GET_Previous_Owner</name>
+        <label>GET Previous Owner</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>ASSIGN_Previous_Owner</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>CHECK_Requested_Credit_Change_Approval</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record__Prior.OwnerId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Fallback: finds the Country Meta Data row whose DeveloperName matches the running user&apos;s User.CountryCode, to read its mapped Currency ISO Code.</description>
+        <name>GET_User_Country_Currency</name>
+        <label>GET User Country Currency</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_Country_Currency_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Display_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.CountryCode</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Country_Meta_Data__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>ASSIGN_Name_Uppercase</targetReference>
+        </connector>
+        <filterFormula>NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Account_Flows__c})</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

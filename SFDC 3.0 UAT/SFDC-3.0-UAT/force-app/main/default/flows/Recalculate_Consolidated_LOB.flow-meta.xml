@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description>Appends the current Branch Account&apos;s Line of Business to the consolidated text and remembers it as the last value added.</description>
+        <name>ASSIGN_Line_of_Business</name>
+        <label>ASSIGN Line of Business</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>consolidatedLOBText</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>buildLOBString</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>lastLOBText</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>currentLOBText</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>LOOP_Over_Branch_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Checks that the parent Account exists and that the recalculated value differs from what is stored, so the parent is only updated when it changes.</description>
+        <name>CHECK_If_Consolidated_LOB_Changed</name>
+        <label>CHECK If Consolidated LOB Changed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_If_Consolidated_LOB_Changed_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GET_Parent_Account</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GET_Parent_Account.Consolidated_Line_of_Business__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>consolidatedLOBText</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UPDATE_Parent_Account</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Branch Accounts are sorted by Line of Business, so a value is new only when it differs from the last value added. The Account being deleted (excludeAccountId) is skipped.</description>
+        <name>CHECK_If_New_Line_of_Business</name>
+        <label>CHECK If New Line of Business</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>LOOP_Over_Branch_Accounts</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CHECK_If_New_Line_of_Business_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>LOOP_Over_Branch_Accounts.Id</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>excludeAccountId</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>currentLOBText</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>lastLOBText</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASSIGN_Line_of_Business</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Recalculates the Consolidated Line of Business of a parent Account from the unique Line of Business values of its current Branch Accounts. Called from After_Account_Save (new and old parent) and Before_Account_Delete.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Consolidated text with the current Line of Business appended, separated by &quot;; &quot;.</description>
+        <name>buildLOBString</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    ISBLANK({!consolidatedLOBText}),
+    {!currentLOBText},
+    {!consolidatedLOBText} &amp; &quot;; &quot; &amp; {!currentLOBText}
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Picklist Line of Business of the current Branch Account as text.</description>
+        <name>currentLOBText</name>
+        <dataType>String</dataType>
+        <expression>TEXT({!LOOP_Over_Branch_Accounts.Line_of_Business__c})</expression>
+    </formulas>
+    <interviewLabel>Recalculate Consolidated LOB {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Recalculate Consolidated LOB</label>
+    <loops>
+        <description>Loops over the Branch Accounts of the parent, sorted by Line of Business.</description>
+        <name>LOOP_Over_Branch_Accounts</name>
+        <label>LOOP Over Branch Accounts</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>GET_Branch_Account_Records</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>CHECK_If_New_Line_of_Business</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>GET_Parent_Account</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Retrieves the current Branch Accounts of the parent that have a Line of Business, sorted so equal values are adjacent.</description>
+        <name>GET_Branch_Account_Records</name>
+        <label>GET Branch Account Records</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>LOOP_Over_Branch_Accounts</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ParentId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>parentAccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Record_Type_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Branch</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Line_of_Business__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Account</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Line_of_Business__c</queriedFields>
+        <sortField>Line_of_Business__c</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves the parent Account&apos;s stored Consolidated Line of Business for comparison.</description>
+        <name>GET_Parent_Account</name>
+        <label>GET Parent Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CHECK_If_Consolidated_LOB_Changed</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>parentAccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Consolidated_Line_of_Business__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Updates the parent Account&apos;s Consolidated Line of Business with the unique Line of Business values of its Branch Accounts.</description>
+        <name>UPDATE_Parent_Account</name>
+        <label>UPDATE Parent Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GET_Parent_Account.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Consolidated_Line_of_Business__c</field>
+            <value>
+                <elementReference>consolidatedLOBText</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>GET_Branch_Account_Records</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Unique Line of Business values of the Branch Accounts, joined with &quot;; &quot;.</description>
+        <name>consolidatedLOBText</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Id of a Branch Account to leave out, used when the Branch Account is being deleted.</description>
+        <name>excludeAccountId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Last Line of Business value added to the consolidated text.</description>
+        <name>lastLOBText</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Id of the parent Account to recalculate.</description>
+        <name>parentAccountId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,292 @@
+<template>
+    <lightning-card class="comp-card">
+        <div class="slds-p-horizontal_medium">
+            <!-- Page header -->
+            <div class="slds-page-header page-header slds-m-bottom_medium">
+                <div class="slds-page-header__row">
+                    <div class="slds-page-header__col-title">
+                        <div class="slds-media slds-media_center">
+                            <div class="slds-media__figure">
+                                <lightning-icon icon-name={contextIcon} alternative-text={contextObject} size="medium"></lightning-icon>
+                            </div>
+                            <div class="slds-media__body">
+                                <h1 class="slds-page-header__title slds-truncate" title="Add competitors">Add competitors</h1>
+                                <p class="slds-page-header__name-meta slds-truncate">
+                                    <template if:true={contextLabel}><span class="context-label">{contextLabel}</span> · </template>{stepSubtitle}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Step 1: select competitors ===== -->
+            <template if:true={displayParent}>
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-gutters_x-small slds-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-m-bottom_x-small">
+                        <lightning-input type="search" data-id="Name" value={filters.Name}
+                            label="Search competitors" placeholder="Search competitor name" onchange={handlefilterChange}
+                            variant="label-hidden">
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-m-bottom_x-small">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-end slds-gutters_x-small">
+                            <div class="slds-col">
+                                <lightning-button label="New competitor" icon-name="utility:add" variant="neutral"
+                                    onclick={handleCreateCompetitor}>
+                                </lightning-button>
+                            </div>
+                            <div class="slds-col">
+                                <lightning-button-icon-stateful icon-name="utility:filterList" selected={showfilter}
+                                    alternative-text="Filter by country" title="Filter by country" onclick={handleFilter}>
+                                </lightning-button-icon-stateful>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <template if:true={hasCountryFilter}>
+                    <div class="chip-bar slds-m-bottom_small">
+                        <span class="slds-text-title_caps hint-text">Filters</span>
+                        <lightning-pill-container items={countryPills} variant="bare" onitemremove={handleCountryPillRemove}
+                            class="chip-list"></lightning-pill-container>
+                        <lightning-button variant="base" label="Clear all" onclick={handleClearFilters}></lightning-button>
+                    </div>
+                </template>
+
+                <div class="filter-panel">
+                    <template if:true={showfilter}>
+                        <div class="slds-panel slds-size_medium slds-panel_docked slds-panel_docked-right slds-is-open">
+                            <div class="slds-panel__header">
+                                <h2 class="slds-panel__header-title slds-text-heading_small slds-truncate" title="Quick filters">Quick filters
+                                    <lightning-helptext content="Quick filters can't be saved and apply only to your current session. Quick filters that you apply don't affect anyone else's view."></lightning-helptext>
+                                </h2>
+                                <div class="slds-panel__header-actions">
+                                    <lightning-button-icon icon-name="utility:close" alternative-text="Close filters" title="Close"
+                                        variant="bare" onclick={closeFilter}></lightning-button-icon>
+                                </div>
+                            </div>
+                            <div class="slds-panel__body filter-scrollable">
+                                <lightning-checkbox-group name="Country" label="Countries" options={countries}
+                                    value={selectedCurrency} onchange={handleCheckboxChange}></lightning-checkbox-group>
+                            </div>
+                            <div class="slds-panel__footer slds-grid slds-grid_align-end">
+                                <lightning-button label="Close" variant="neutral" onclick={closeFilter}></lightning-button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <div class="filter-table slds-is-relative">
+                        <div class="selection-bar slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <lightning-badge label={selectedLabel} icon-name="utility:check" class="selected-badge"></lightning-badge>
+                            <div class="chip-list" aria-live="polite">
+                                <template if:true={hasSelection}>
+                                    <lightning-pill-container items={selectedPills} variant="bare"
+                                        onitemremove={handleSelectedPillRemove}></lightning-pill-container>
+                                </template>
+                                <template if:false={hasSelection}>
+                                    <span class="slds-text-body_small hint-text">{selectionHint}</span>
+                                </template>
+                            </div>
+                        </div>
+                        <template if:true={isLoading}>
+                            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                        </template>
+                        <template if:true={hasNoResults}>
+                            <div class="slds-text-align_center slds-p-around_x-large" aria-live="polite">
+                                <lightning-icon icon-name="utility:search" size="small" alternative-text=""></lightning-icon>
+                                <h3 class="slds-text-heading_small slds-m-top_small">No competitors found</h3>
+                                <p class="slds-text-body_small hint-text">Try a different name or clear the country filter.</p>
+                            </div>
+                        </template>
+                        <template if:true={hasResults}>
+                            <lightning-datatable data-id="datatable" key-field="Id" data={paginatedData}
+                                columns={columns}
+                                onloadmore={handleLoadMore}
+                                onsave={handleRowSelection} selected-rows={selectedRows}
+                                onrowselection={getRowSelection}>
+                            </lightning-datatable>
+                            <div class="pagination-bar slds-grid slds-grid_vertical-align-center slds-p-around_x-small">
+                                <span class="slds-text-body_small hint-text slds-p-left_small slds-col_bump-right">{showingLabel}</span>
+                                <lightning-button-icon icon-name="utility:chevronleft" variant="bare" alternative-text="Previous page"
+                                    onclick={handlePreviousPage} disabled={disablePrevious}></lightning-button-icon>
+                                <span class="slds-text-body_small hint-text slds-p-horizontal_small">Page {currentPage} of {totalPages}</span>
+                                <lightning-button-icon icon-name="utility:chevronright" variant="bare" alternative-text="Next page"
+                                    onclick={handleNextPage} disabled={disableNext}></lightning-button-icon>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <!-- ===== Step 2: competitor details ===== -->
+            <template if:true={displayChild}>
+                <div class="child-content slds-is-relative">
+                    <template if:true={isSaving}>
+                        <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+                    </template>
+                    <template if:true={errorMessage}>
+                        <div class="slds-notify slds-notify_alert slds-theme_warning slds-m-bottom_small" role="alert">
+                            <h2>{errorMessage}</h2>
+                        </div>
+                    </template>
+                            <div class="detail-toolbar slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_small">
+                                <h2 class="slds-text-heading_small detail-title">Competitor details</h2>
+                                <label class="slds-checkbox_toggle view-toggle">
+                                    <span class={horizontalLabelClass}>Horizontal</span>
+                                    <input type="checkbox" name="viewMode" checked={isVertical} onchange={handleViewToggle} />
+                                    <span class="slds-checkbox_faux_container"><span class="slds-checkbox_faux"></span></span>
+                                    <span class={verticalLabelClass}>Vertical</span>
+                                </label>
+                            </div>
+
+                            <div class="table-scroll-wrapper">
+                            <table class={tableClass}>
+                                <template if:true={isHorizontal}>
+                                    <thead>
+                                        <tr>
+                                            <template for:each={detailFields} for:item="f">
+                                                <th scope="col" key={f.key}>
+                                                    <div class="slds-truncate">{f.label}
+                                                        <lightning-helptext content={f.help}></lightning-helptext></div>
+                                                </th>
+                                            </template>
+                                        </tr>
+                                    </thead>
+                                </template>
+                                <tbody>
+                                    <template for:each={gridRows} for:item="gr">
+                                        <tr key={gr.key}>
+                                            <template if:true={isVertical}>
+                                                <th scope="row" class="field-label">
+                                                    <div class="slds-truncate">{gr.label}
+                                                        <lightning-helptext content={gr.help}></lightning-helptext></div>
+                                                </th>
+                                            </template>
+                                            <template for:each={gr.cells} for:item="c">
+                                                <td key={c.key}>
+                                                    <template if:true={c.isName}>
+                                                        <div class="name-cell">
+                                                            <lightning-button-icon icon-name="utility:add" alternative-text="Add row"
+                                                                title="Add another product row for this competitor" data-id={c.index}
+                                                                onclick={handleAddLine} variant="brand" size="x-small">
+                                                            </lightning-button-icon>
+                                                            <lightning-button-icon icon-name="utility:dash" alternative-text="Remove row"
+                                                                title="Remove this row" data-id={c.index}
+                                                                onclick={handleRemoveLine} variant="border-filled" size="x-small">
+                                                            </lightning-button-icon>
+                                                            <template if:true={c.pickCompetitor}>
+                                                                <lightning-combobox class="comp-picker" value={c.competitorId} options={competitorOptions}
+                                                                    data-id={c.index} onchange={handleCompetitorPick} label="Competitor"
+                                                                    variant="label-hidden" placeholder="Select competitor" dropdown-alignment="left">
+                                                                </lightning-combobox>
+                                                            </template>
+                                                            <template if:false={c.pickCompetitor}>
+                                                                <span class="comp-name slds-truncate" title={c.value}>{c.value}</span>
+                                                            </template>
+                                                        </div>
+                                                    </template>
+                                                    <template if:true={c.isOli}>
+                                                        <lightning-combobox value={c.value} options={oliOptions} data-id={c.index}
+                                                            onchange={handleOliChange} label={c.label} variant="label-hidden"
+                                                            placeholder="Opportunity Level" dropdown-alignment="left">
+                                                        </lightning-combobox>
+                                                    </template>
+                                                    <template if:true={c.isDecoration}>
+                                                        <lightning-combobox value={c.value} options={decorationOptions} data-id={c.index}
+                                                            onchange={handleDecorationChange} label={c.label} variant="label-hidden"
+                                                            dropdown-alignment="left">
+                                                        </lightning-combobox>
+                                                    </template>
+                                                    <template if:true={c.isIncoTerms}>
+                                                        <lightning-combobox value={c.value} options={incoTermsOptions} data-id={c.index}
+                                                            data-field={c.field} onchange={handleComboChange} label={c.label}
+                                                            variant="label-hidden" placeholder="Select Inco Terms" dropdown-alignment="left">
+                                                        </lightning-combobox>
+                                                    </template>
+                                                    <template if:true={c.isCompCountry}>
+                                                        <div class="country-cell">
+                                                            <lightning-combobox value={c.value} options={c.options} data-id={c.index}
+                                                                data-field={c.field} onchange={handleComboChange} label={c.label}
+                                                                variant="label-hidden" placeholder="Select country" dropdown-alignment="left">
+                                                            </lightning-combobox>
+                                                            <lightning-button-icon icon-name="utility:add" alternative-text="Add another country"
+                                                                title="Show all countries to add one to this competitor" data-id={c.index}
+                                                                onclick={handleShowAllCountries} size="small">
+                                                            </lightning-button-icon>
+                                                        </div>
+                                                    </template>
+                                                    <template if:true={c.isText}>
+                                                        <lightning-input type="text" value={c.value} data-id={c.index} data-field={c.field}
+                                                            label={c.label} variant="label-hidden" onchange={handleInputChange}></lightning-input>
+                                                    </template>
+                                                    <template if:true={c.isSuggest}>
+                                                        <div class="suggestion-wrapper">
+                                                            <lightning-input type="text" value={c.value} data-id={c.index} data-field={c.field}
+                                                                label={c.label} variant="label-hidden"
+                                                                onfocus={handleSuggestionFocus} onchange={handleSuggestionInput}
+                                                                onblur={handleSuggestionBlur}></lightning-input>
+                                                            <template if:true={c.showSuggestions}>
+                                                                <div class="suggestion-dropdown" role="listbox">
+                                                                    <template for:each={filteredSuggestions} for:item="opt">
+                                                                        <div key={opt.value} class="suggestion-option" role="option"
+                                                                            data-value={opt.value} onmousedown={handleSuggestionSelect}>
+                                                                            {opt.label}
+                                                                        </div>
+                                                                    </template>
+                                                                </div>
+                                                            </template>
+                                                        </div>
+                                                    </template>
+                                                    <template if:true={c.isNumber}>
+                                                        <lightning-input type="number" value={c.value} data-id={c.index} data-field={c.field}
+                                                            label={c.label} variant="label-hidden" onchange={handleInputChange}
+                                                            step={c.step}></lightning-input>
+                                                    </template>
+                                                    <template if:true={c.isPrice}>
+                                                        <lightning-input type="number" value={c.value} data-id={c.index} data-field={c.field}
+                                                            label={c.label} variant="label-hidden" onchange={handlePriceChange}
+                                                            step="0.01" formatter="currency"></lightning-input>
+                                                    </template>
+                                                    <template if:true={c.isCurrency}>
+                                                        <lightning-input type="number" value={c.value} data-id={c.index} data-field={c.field}
+                                                            label={c.label} variant="label-hidden" onchange={handleInputChange}
+                                                            step="0.01" formatter="currency"></lightning-input>
+                                                    </template>
+                                                    <template if:true={c.isCheckbox}>
+                                                        <lightning-input type="checkbox" checked={c.value} data-id={c.index} data-field={c.field}
+                                                            label={c.label} variant="label-hidden" onchange={handleInputChange}></lightning-input>
+                                                    </template>
+                                                </td>
+                                            </template>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                            </div>
+                </div>
+            </template>
+        </div>
+
+        <div slot="footer" class="footer-bar">
+            <div>
+                <template if:true={displayChild}>
+                    <lightning-button variant="neutral" label="Back" icon-name="utility:chevronleft"
+                        onclick={handleBack} disabled={isSaving}></lightning-button>
+                </template>
+            </div>
+            <div class="footer-actions">
+                <lightning-button variant="neutral" label="Cancel"
+                    onclick={navigateBackToOpportunity}></lightning-button>
+                <template if:true={displayParent}>
+                    <lightning-button variant="brand" label="Next" icon-name="utility:chevronright" icon-position="right"
+                        onclick={handleNext}></lightning-button>
+                </template>
+                <template if:true={displayChild}>
+                    <lightning-button variant="brand" label="Submit" onclick={handleSave}
+                        disabled={isSaving}></lightning-button>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

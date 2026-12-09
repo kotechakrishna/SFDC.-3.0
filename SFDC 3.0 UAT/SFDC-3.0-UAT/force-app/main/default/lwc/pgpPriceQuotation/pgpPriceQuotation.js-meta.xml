@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <isExposed>true</isExposed>
+    <apiVersion>68.0</apiVersion>
+    <masterLabel>PGP Price Quotation</masterLabel>
+    <description>Renders the PGP Glass price quotation for a Quote and exports it as a PDF.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__RecordAction</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="gstRate"
+                      type="Integer"
+                      default="18"
+                      min="0"
+                      max="28"
+                      label="GST Rate (%)"
+                      description="GST percentage applied to the quotation total."/>
+            <objects>
+                <object>Quote</object>
+            </objects>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,141 @@
+<apex:component controller="AccountApprovalEmailController" access="global">
+  <apex:attribute name="recordId"
+    type="Id"
+    assignTo="{!accountId}"
+    description="Account being approved"
+  />
+  <apex:attribute name="approverId"
+    type="Id"
+    assignTo="{!approverUserId}"
+    description="Approver (email recipient)"
+  />
+  <!-- Standard email card (EmailCard kit). Email-client safe: tables and inline styles only; Accept / Reject are Outlook-safe ("bulletproof") buttons. -->
+  <c:EmailCard headerLabel="Salesphere · Account Approval"
+    title="{!IF(isReapproval, 'Account re-approval request', 'Account approval request')}"
+    badgeText="{!IF(isReapproval, 'Re-approval Needed', 'Approval Needed')}"
+    badgeTone="warning"
+    intro="Dear {!approverName},"
+    footerText="This is an automated Salesphere notification sent to you as an approver of this account."
+  >
+    <!-- acc-58 re-approval of an active SAP customer: only what changed -->
+    <apex:outputPanel rendered="{!isReapproval}" layout="none">
+      <p style="margin: 0 0 14px">
+        A change on the account <b>{!account.Name}</b> (SAP customer
+        {!account.AccountNumber}) needs your re-approval. The change is
+        not sent to SAP until it is approved.
+      </p>
+      <p style="margin: 18px 0 6px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d">What changed</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse; border: 1px solid #dde3ea">
+        <tr>
+          <td bgcolor="#f4f6f9" style="background: #f4f6f9; padding: 8px 10px; border-bottom: 1px solid #dde3ea; font-size: 12px; color: #5b6b7d; font-weight: bold">Field</td>
+          <td bgcolor="#f4f6f9" style="background: #f4f6f9; padding: 8px 10px; border-bottom: 1px solid #dde3ea; font-size: 12px; color: #5b6b7d; font-weight: bold">Where</td>
+          <td bgcolor="#f4f6f9" style="background: #f4f6f9; padding: 8px 10px; border-bottom: 1px solid #dde3ea; font-size: 12px; color: #5b6b7d; font-weight: bold">Before</td>
+          <td bgcolor="#f4f6f9" style="background: #f4f6f9; padding: 8px 10px; border-bottom: 1px solid #dde3ea; font-size: 12px; color: #5b6b7d; font-weight: bold">After (needs approval)</td>
+        </tr>
+        <apex:repeat value="{!changeRows}" var="r">
+          <tr>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #e3e8ef; font-weight: bold; vertical-align: top">{!r.field}</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #e3e8ef; vertical-align: top">{!r.location}</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #e3e8ef; color: #5b6b7d; vertical-align: top">{!r.oldValue}</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #e3e8ef; color: #1f2a37; font-weight: bold; vertical-align: top">{!r.newValue}</td>
+          </tr>
+        </apex:repeat>
+      </table>
+      <apex:outputPanel rendered="{!NOT(ISBLANK(changedBy))}" layout="none">
+        <p style="margin: 10px 0 0">Changed by: {!changedBy}</p>
+      </apex:outputPanel>
+    </apex:outputPanel>
+
+    <!-- new account approval (acc-21): the whole account -->
+    <apex:outputPanel rendered="{!NOT(isReapproval)}" layout="none">
+      <p style="margin: 0 0 14px">
+        The Account approval request for <b>{!account.Name}</b> has been
+        initiated following confirmation of the business and receipt of
+        the Purchase Order.
+      </p>
+      <p style="margin: 0 0 14px">
+        Kindly review the Account details and applicable commercial and
+        credit-related information provided below and proceed with your
+        approval.
+      </p>
+
+      <p style="margin: 18px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d">Account Details</p>
+      <apex:repeat value="{!accountDetails}" var="r">
+        <c:EmailRow label="{!r.label}" value="{!r.value}" />
+      </apex:repeat>
+
+      <p style="margin: 18px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d">Commercial &amp; Credit Information</p>
+      <apex:repeat value="{!commercialInfo}" var="r">
+        <c:EmailRow label="{!r.label}" value="{!r.value}" />
+      </apex:repeat>
+
+      <p style="margin: 18px 0 4px; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: #5b6b7d">Sales Recommendation</p>
+      <apex:repeat value="{!salesRecommendation}" var="r">
+        <c:EmailRow label="{!r.label}" value="{!r.value}" />
+      </apex:repeat>
+
+      <!-- documents: links, not attachments -->
+      <apex:outputPanel rendered="{!hasFiles}" layout="none">
+        <p style="margin: 18px 0 6px">
+          For your review, the customer documents are available on the
+          account:
+        </p>
+        <ul style="margin: 0 0 0 18px; padding: 0">
+          <apex:repeat value="{!fileRows}" var="f">
+            <li style="margin: 0 0 3px">
+              <a href="{!f.url}" style="color: #0176d3; text-decoration: underline"><span style="color: #0176d3">{!f.title}</span></a><apex:outputPanel rendered="{!NOT(ISBLANK(f.docType))}" layout="none"> ({!f.docType})</apex:outputPanel>
+            </li>
+          </apex:repeat>
+          <apex:outputPanel rendered="{!moreFiles > 0}" layout="none">
+            <li style="margin: 0 0 3px">
+              <a href="{!filesUrl}" style="color: #0176d3; text-decoration: underline"><span style="color: #0176d3">+{!moreFiles} more</span></a>
+            </li>
+          </apex:outputPanel>
+        </ul>
+      </apex:outputPanel>
+      <apex:outputPanel rendered="{!NOT(hasFiles)}" layout="none">
+        <p style="margin: 18px 0 6px">
+          No customer documents are uploaded on the account yet.
+        </p>
+      </apex:outputPanel>
+    </apex:outputPanel>
+
+    <p style="margin: 18px 0 14px">
+      Please review the information and provide your approval. If any
+      additional information or clarification is required, please let
+      me know.
+    </p>
+
+    <!-- buttons: Outlook-safe ("bulletproof") -->
+    <apex:outputPanel rendered="{!NOT(ISBLANK(approveHref))}" layout="none">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 4px 0 0">
+        <tr>
+          <td bgcolor="#2e844a" style="background: #2e844a; border: 1px solid #2e844a; border-radius: 6px; padding: 12px 34px; mso-padding-alt: 12px 34px">
+            <a href="{!approveHref}" style="color: #ffffff; text-decoration: none; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; display: inline-block"><span style="color: #ffffff">Accept</span></a>
+          </td>
+          <td width="12" style="font-size: 0; line-height: 0">&nbsp;</td>
+          <td bgcolor="#ba0517" style="background: #ba0517; border: 1px solid #ba0517; border-radius: 6px; padding: 12px 34px; mso-padding-alt: 12px 34px">
+            <a href="{!rejectHref}" style="color: #ffffff; text-decoration: none; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; display: inline-block"><span style="color: #ffffff">Reject</span></a>
+          </td>
+        </tr>
+      </table>
+      <div style="font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 18px; color: #5b6b7d; margin-top: 12px">
+        Opens a new email &ndash; add a comment if you like and press
+        Send. You will get a confirmation. &nbsp;&middot;&nbsp;
+        <a href="{!approvalUrl}" style="color: #0176d3; text-decoration: none"><span style="color: #0176d3">Open in Salesforce</span></a>
+      </div>
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{!ISBLANK(approveHref)}" layout="none">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 4px 0 0">
+        <tr>
+          <td bgcolor="#0176d3" style="background: #0176d3; border-radius: 6px; padding: 12px 30px; mso-padding-alt: 12px 30px">
+            <a href="{!approvalUrl}" style="color: #ffffff; text-decoration: none; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; display: inline-block"><span style="color: #ffffff">Open the account in Salesforce to approve or reject</span></a>
+          </td>
+        </tr>
+      </table>
+    </apex:outputPanel>
+
+    <p style="margin: 18px 0 14px">Thank you for your time and review.</p>
+    <p style="margin: 0">Kind regards,<br /><b>Salesphere</b></p>
+  </c:EmailCard>
+</apex:component>

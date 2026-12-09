@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Quote Price Generator">
+        <div class="slds-p-around_medium">
+            <lightning-button
+                label="Fetch Quote Price"
+                variant="brand"
+                onclick={handleClick}
+                disabled={isLoading}>
+            </lightning-button>
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Processing"
+                    size="small">
+                </lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

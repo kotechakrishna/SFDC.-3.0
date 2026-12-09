@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Org__c</fullName>
+    <description>Retired: stores the Sales Org name, not the SAP code. Use Sales Organization (Sales_Organization__c).</description>
+    <label>Sales Org (Old)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>PGPGPL IN</fullName>
+                <default>false</default>
+                <label>1100 - PGPGPL IN</label>
+            </value>
+            <value>
+                <fullName>PGP SL</fullName>
+                <default>false</default>
+                <label>2100 - PGP SL</label>
+            </value>
+            <value>
+                <fullName>PGP US</fullName>
+                <default>false</default>
+                <label>4100 - PGP US</label>
+            </value>
+            <value>
+                <fullName>PGP FR</fullName>
+                <default>false</default>
+                <label>5100 - PGP FR</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

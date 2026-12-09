@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Website Inquiry to Lead</masterLabel>
+    <description>Outlook/Gmail integration email application pane component: reads a website "Write to Us" inquiry email, previews it as an editable Lead and creates the Lead on Accept (nothing on Reject). Mappings: Website_Inquiry_Mapping__mdt.</description>
+    <targets>
+        <target>lightning__Inbox</target>
+    </targets>
+</LightningComponentBundle>

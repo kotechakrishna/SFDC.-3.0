@@ -1,0 +1,13 @@
+<template>
+    <lightning-modal-header>
+        <div class="confirm-title">Account Owner Change</div>
+    </lightning-modal-header>
+    <lightning-modal-body>
+        <p class="confirm-message">Do you want to send an email notification about this Account Owner change?</p>
+        <p class= "confirm-note">The email will be sent to all contacts of this Account (Direct and Related).</p>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="No" onclick={handleNo} class="slds-m-right_small"></lightning-button>
+        <lightning-button label="Yes" variant="brand" onclick={handleYes}></lightning-button>
+    </lightning-modal-footer>
+</template>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Address_Type__c</fullName>
+    <description>Determines which address to auto-populate in the shipping address section. Values: Contact Address, Corporate Address, Ship To Address, Other Address.</description>
+    <label>Address Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Contact Address</fullName>
+                <default>false</default>
+                <label>Contact Address</label>
+            </value>
+            <value>
+                <fullName>Corporate Address</fullName>
+                <default>false</default>
+                <label>Corporate Address</label>
+            </value>
+            <value>
+                <fullName>Ship To Address</fullName>
+                <default>false</default>
+                <label>Ship To Address</label>
+            </value>
+            <value>
+                <fullName>Other Address</fullName>
+                <default>false</default>
+                <label>Other Address</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

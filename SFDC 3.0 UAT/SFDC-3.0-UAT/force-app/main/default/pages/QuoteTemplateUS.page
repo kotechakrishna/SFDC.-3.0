@@ -1,0 +1,20 @@
+<apex:page standardController="Quote" extensions="QuoteTemplateControllerUS" showHeader="true" sidebar="false">
+
+    <apex:form >
+        <!-- PDF Preview wrapped in scrollable div -->
+        <div style="height:calc(100vh - 60px); overflow-y:auto; border:1px solid #ddd;">
+            <iframe src="/apex/QuoteTemplatePDFUS?id={!Quote.Id}" 
+                    width="100%" 
+                    height="100%" 
+                    frameborder="0">
+            </iframe>
+        </div>
+
+        <!-- Fixed Footer Button -->
+        <div style="position:fixed; bottom:0; left:0; right:0; background:#f3f3f3; 
+                    border-top:1px solid #ccc; padding:10px; text-align:end; z-index:999;">
+            <apex:commandButton value="Download PDF" action="{!savePdfToQuoteDocument}" rerender="msg"/>
+            <apex:pageMessages id="msg"/>
+        </div>
+    </apex:form>
+</apex:page>

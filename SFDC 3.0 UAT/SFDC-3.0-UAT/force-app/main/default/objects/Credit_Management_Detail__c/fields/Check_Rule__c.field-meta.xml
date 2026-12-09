@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Rule__c</fullName>
+    <description>SAP check rule used for the credit check of the customer.</description>
+    <inlineHelpText>Select the credit check rule.</inlineHelpText>
+    <label>Check Rule</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>03</fullName>
+                <default>false</default>
+                <label>03 - Credit Limit Check Only (Dynamic)</label>
+            </value>
+            <value>
+                <fullName>02</fullName>
+                <default>false</default>
+                <label>02 - Credit Limit Check Only (Statistical)</label>
+            </value>
+            <value>
+                <fullName>01</fullName>
+                <default>false</default>
+                <label>01 - Default - All Checks Active (Stat. Credit Limit)</label>
+            </value>
+            <value>
+                <fullName>Z001</fullName>
+                <default>false</default>
+                <label>Z001 - PGL - All Checks Active (Stat. Credit Limit)</label>
+            </value>
+            <value>
+                <fullName>Z003</fullName>
+                <default>false</default>
+                <label>Z003 - PGL - Credit check with Overdue Items</label>
+            </value>
+            <value>
+                <fullName>Z002</fullName>
+                <default>false</default>
+                <label>Z002 - PGL - Credit check with value and Overdue Items</label>
+            </value>
+            <value>
+                <fullName>Z010</fullName>
+                <default>false</default>
+                <label>Z010 - PGPUS-Subordinate Checkrule</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
