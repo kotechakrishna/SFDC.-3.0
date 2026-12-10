@@ -315,12 +315,7 @@ private class AccountDocSyncHandlerTest {
   @IsTest
   static void testPreventCustomerDocDeletion() {
     AccountDocSyncHandler.adminOverride = false;
-    Account acc = [
-      SELECT Id
-      FROM Account
-      WHERE Name = 'Test Account DocSync'
-      LIMIT 1
-    ];
+    Account acc = approvedAccount(null);
 
     ContentVersion cv = new ContentVersion(
       Title = 'Customer Drawing',
@@ -375,6 +370,63 @@ private class AccountDocSyncHandlerTest {
       [SELECT COUNT() FROM ContentDocument WHERE Id = :docId],
       'Admin deleted the Account file'
     );
+  }
+
+  @IsTest
+  static void docOnUnapprovedAccountCanBeDeleted() {
+    AccountDocSyncHandler.adminOverride = false;
+    Account acc = [
+      SELECT Id
+      FROM Account
+      WHERE Name = 'Test Account DocSync'
+      LIMIT 1
+    ];
+    Id docId = accountDoc(acc.Id);
+
+    Test.startTest();
+    Database.DeleteResult result = Database.delete(docId, false);
+    Test.stopTest();
+
+    Assert.isTrue(result.isSuccess(), String.valueOf(result.getErrors()));
+  }
+
+  @IsTest
+  static void approverCanDeleteDocOnApprovedAccount() {
+    AccountDocSyncHandler.adminOverride = false;
+    Account acc = approvedAccount(UserInfo.getUserId());
+    Id docId = accountDoc(acc.Id);
+
+    Test.startTest();
+    Database.DeleteResult result = Database.delete(docId, false);
+    Test.stopTest();
+
+    Assert.isTrue(result.isSuccess(), String.valueOf(result.getErrors()));
+  }
+
+  private static Account approvedAccount(Id approverId) {
+    Account acc = new Account(
+      Name = 'Approved Account DocSync',
+      Country__c = 'IN',
+      RecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName()
+        .get('Branch')
+        .getRecordTypeId(),
+      Approval_Status__c = 'Approved',
+      Approver_1__c = approverId
+    );
+    insert acc;
+    return acc;
+  }
+
+  private static Id accountDoc(Id accountId) {
+    ContentVersion cv = new ContentVersion(
+      Title = 'Account Doc',
+      PathOnClient = 'AccountDoc.pdf',
+      VersionData = Blob.valueOf('content'),
+      FirstPublishLocationId = accountId
+    );
+    insert cv;
+    return [SELECT ContentDocumentId FROM ContentVersion WHERE Id = :cv.Id]
+    .ContentDocumentId;
   }
 
   @IsTest

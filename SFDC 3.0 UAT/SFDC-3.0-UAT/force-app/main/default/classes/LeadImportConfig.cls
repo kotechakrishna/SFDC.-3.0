@@ -112,6 +112,56 @@ public with sharing class LeadImportConfig extends ImportObjectConfig {
   public override Set<String> templateExcludedFields() {
     return new Set<String>{ 'Status' };
   }
+  public override Map<String, List<String>> importOptions() {
+    Map<String, Schema.SObjectField> leadFields = Schema.SObjectType.Lead.fields.getMap();
+    Map<String, List<String>> opts = new Map<String, List<String>>();
+    List<String> salutations = activeEntries(
+      leadFields.get('Salutation'),
+      false,
+      VALID_SALUTATIONS
+    );
+    opts.put(
+      'Salutation',
+      salutations.isEmpty() ? new List<String>(VALID_SALUTATIONS) : salutations
+    );
+    opts.put(
+      'Lead_Type__c',
+      activeEntries(leadFields.get('Lead_Type__c'), false, VALID_LEAD_TYPES)
+    );
+    opts.put('LOB__c', activeEntries(leadFields.get('LOB__c'), true, null));
+    opts.put(
+      'CurrencyIsoCode',
+      activeEntries(leadFields.get('CurrencyIsoCode'), false, null)
+    );
+    opts.put('LeadSource', activeEntries(leadFields.get('LeadSource'), false, null));
+    List<String> countries = activeEntries(leadFields.get('CountryCode'), true, null);
+    if (!countries.isEmpty()) {
+      opts.put('Country', countries);
+    }
+    return opts;
+  }
+  // Active picklist entries in picklist order (labels or values), optionally
+  // limited to an allowed set. Describe only; a missing field gives an empty list.
+  private static List<String> activeEntries(
+    Schema.SObjectField field,
+    Boolean useLabel,
+    Set<String> allowed
+  ) {
+    List<String> result = new List<String>();
+    if (field == null) {
+      return result;
+    }
+    for (Schema.PicklistEntry entry : field.getDescribe().getPicklistValues()) {
+      if (!entry.isActive()) {
+        continue;
+      }
+      if (allowed != null && !allowed.contains(entry.getValue())) {
+        continue;
+      }
+      result.add(useLabel ? entry.getLabel() : entry.getValue());
+    }
+    return result;
+  }
   public override Set<String> selfManagedFields() {
     // Placed onto the Lead explicitly in applyDefaults (Name fallback,
     // constant Status, Country resolved via CountryCode, Country__c = that code).

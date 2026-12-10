@@ -8981,6 +8981,10 @@
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
+        <flow>Account_Approver_Team_Access</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>false</enabled>
         <flow>Account_Entity_Create_Branch_Account</flow>
     </flowAccesses>
     <flowAccesses>
@@ -9026,6 +9030,10 @@
     <flowAccesses>
         <enabled>false</enabled>
         <flow>Contact_After_Save</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>false</enabled>
+        <flow>Contact_Before_Save_Corporate_Country</flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>

@@ -62,6 +62,12 @@ public with sharing abstract class ImportObjectConfig {
         return new Map<String, String>();
     }
 
+    // Allowed values per field for the template dropdowns / edit UI. Keys = field
+    // API names; values = the exact text a user should enter. Never used for validation.
+    public virtual Map<String, List<String>> importOptions() {
+        return new Map<String, List<String>>();
+    }
+
     // Field-set members to keep out of the sample template / accepted columns
     // even though they are createable (e.g. Lead.Status, set by the import).
     public virtual Set<String> templateExcludedFields() {

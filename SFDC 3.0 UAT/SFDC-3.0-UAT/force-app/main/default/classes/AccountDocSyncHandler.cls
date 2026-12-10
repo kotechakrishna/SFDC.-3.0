@@ -133,13 +133,29 @@ public without sharing class AccountDocSyncHandler {
     return confidentialDocIds;
   }
 
-  public static void preventCustomerDocDeletion(List<ContentDocument> docs) {
-    Set<Id> docIds = new Set<Id>();
-    for (ContentDocument doc : docs) {
-      docIds.add(doc.Id);
-    }
+  // Approval Status values from submission onwards: files on these Accounts are locked.
+  @TestVisible
+  private static final Set<String> LOCKED_APPROVAL_STATUSES = new Set<String>{
+    'Submitted For Approval',
+    'Under Secondary Approval',
+    'Under Final Approval',
+    'Approved'
+  };
+  // Account Status values of existing customers (incl. SAP customers loaded before the approval process).
+  @TestVisible
+  private static final Set<String> LOCKED_ACCOUNT_STATUSES = new Set<String>{
+    'Active',
+    'Inactive'
+  };
 
-    Set<Id> linkedToAccounts = new Set<Id>();
+  // Files on an approved Account (in approval, Approved, or an Active/Inactive customer) can only be
+  // deleted by a System Administrator or one of that Account's approvers (Approver 1/2/3).
+  // Before approval (prospect, draft, rejected new account) anyone may delete them.
+  public static void preventCustomerDocDeletion(List<ContentDocument> docs) {
+    Set<Id> docIds = new Map<Id, ContentDocument>(docs).keySet();
+
+    Map<Id, Set<Id>> accountIdsByDoc = new Map<Id, Set<Id>>();
+    Set<Id> allAccountIds = new Set<Id>();
     for (ContentDocumentLink cdl : [
       SELECT ContentDocumentId, LinkedEntityId
       FROM ContentDocumentLink
@@ -149,20 +165,59 @@ public without sharing class AccountDocSyncHandler {
         cdl.LinkedEntityId != null &&
         cdl.LinkedEntityId.getSObjectType() == Account.SObjectType
       ) {
-        linkedToAccounts.add(cdl.ContentDocumentId);
+        if (!accountIdsByDoc.containsKey(cdl.ContentDocumentId)) {
+          accountIdsByDoc.put(cdl.ContentDocumentId, new Set<Id>());
+        }
+        accountIdsByDoc.get(cdl.ContentDocumentId).add(cdl.LinkedEntityId);
+        allAccountIds.add(cdl.LinkedEntityId);
       }
     }
 
     // Admins (System Administrator profile) may delete Account files
-    if (linkedToAccounts.isEmpty() || isSystemAdmin()) {
+    if (allAccountIds.isEmpty() || isSystemAdmin()) {
+      return;
+    }
+
+    Id userId = UserInfo.getUserId();
+    Set<Id> lockedAccountIds = new Set<Id>();
+    for (Account acc : [
+      SELECT
+        Id,
+        Approval_Status__c,
+        Accout_Status__c,
+        Approver_1__c,
+        Approver_2__c,
+        Approver_3__c
+      FROM Account
+      WHERE Id IN :allAccountIds
+    ]) {
+      Boolean approved =
+        LOCKED_APPROVAL_STATUSES.contains(acc.Approval_Status__c) ||
+        LOCKED_ACCOUNT_STATUSES.contains(acc.Accout_Status__c);
+      Boolean isApprover =
+        userId == acc.Approver_1__c ||
+        userId == acc.Approver_2__c ||
+        userId == acc.Approver_3__c;
+      if (approved && !isApprover) {
+        lockedAccountIds.add(acc.Id);
+      }
+    }
+    if (lockedAccountIds.isEmpty()) {
       return;
     }
 
     for (ContentDocument doc : docs) {
-      if (linkedToAccounts.contains(doc.Id)) {
-        doc.addError(
-          'Customer documents cannot be deleted. Please upload a new version instead, or ask a System Administrator to delete it.'
-        );
+      Set<Id> accountIds = accountIdsByDoc.get(doc.Id);
+      if (accountIds == null) {
+        continue;
+      }
+      for (Id accountId : accountIds) {
+        if (lockedAccountIds.contains(accountId)) {
+          doc.addError(
+            'Documents on an approved account cannot be deleted. Please upload a new version instead, or ask the account\'s approver or a System Administrator to delete it.'
+          );
+          break;
+        }
       }
     }
   }

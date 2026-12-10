@@ -32,6 +32,7 @@ public with sharing class GenericImportController {
         @AuraEnabled public String label;
         @AuraEnabled public String dataType;
         @AuraEnabled public Boolean isReference;
+        @AuraEnabled public List<String> options;
     }
 
     public class ImportMetadata {
@@ -95,6 +96,11 @@ public with sharing class GenericImportController {
         meta.objectLabel = config.objectLabel();
         meta.fields = new List<ImportFieldInfo>();
         Set<String> excluded = lowerSet(config.templateExcludedFields());
+        Map<String, List<String>> configOptions = config.importOptions();
+        Map<String, List<String>> optionsByField = new Map<String, List<String>>();
+        for (String optKey : configOptions.keySet()) {
+            optionsByField.put(optKey.toLowerCase(), configOptions.get(optKey));
+        }
         for (Schema.DescribeFieldResult dfr : orderedFieldSetDescribes(config)) {
             if (excluded.contains(dfr.getName().toLowerCase())) {
                 continue;
@@ -107,6 +113,7 @@ public with sharing class GenericImportController {
             info.label = dfr.getLabel();
             info.dataType = dfr.getType().name();
             info.isReference = dfr.getType() == Schema.DisplayType.REFERENCE;
+            info.options = optionsByField.get(dfr.getName().toLowerCase());
             meta.fields.add(info);
         }
         meta.mandatoryApiNames = config.mandatoryFields();

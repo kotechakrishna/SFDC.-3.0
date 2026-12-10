@@ -11,7 +11,7 @@
     <enableEACForEveryonePref>true</enableEACForEveryonePref>
     <enableEnforceEacSharingPref>false</enableEnforceEacSharingPref>
     <enableInboxActivitySharing>false</enableInboxActivitySharing>
-    <enableInsightsInTimeline>true</enableInsightsInTimeline>
+    <enableInsightsInTimeline>false</enableInsightsInTimeline>
     <enableInsightsInTimelineEacStd>false</enableInsightsInTimelineEacStd>
     <provisionProductivityFeatures>false</provisionProductivityFeatures>
     <relationshipGraphPref>false</relationshipGraphPref>

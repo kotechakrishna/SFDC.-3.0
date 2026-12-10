@@ -339,6 +339,16 @@
   word-break: break-word;
 }
 
+/* ---------------- Edit row popup / action ---------------- */
+
+.il-edit-button {
+  display: block;
+}
+
+.il-action-cell lightning-radio-group + .il-edit-button {
+  margin-top: 0.35rem;
+}
+
 /* ---------------- Buttons ---------------- */
 
 lightning-button {

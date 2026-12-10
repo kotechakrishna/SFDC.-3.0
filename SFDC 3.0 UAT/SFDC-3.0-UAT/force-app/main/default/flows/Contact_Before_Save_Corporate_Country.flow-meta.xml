@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <name>SET_Corporate_Country</name>
+        <label>SET Corporate Country</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Corporate_Country_Value__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Country__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>contact-03: before save, on create of a Contact with a Country (Country__c) but no Corporate Country (Corporate_Country_Value__c), copies Country into Corporate Country. Lead conversion maps the Lead Country only to Contact Country, so the Corporate Country shown on the Contact page stayed blank until the Branch Account address next changed (After_Account_Save sync). Never overwrites a value already set.</description>
+    <environments>Default</environments>
+    <interviewLabel>Contact Before Save Corporate Country {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact Before Save Corporate Country</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>SET_Corporate_Country</targetReference>
+        </connector>
+        <filterFormula>AND(NOT({!$Setup.Flow_On_Off_Settings__c.Skip_Contact_Flows__c}), ISBLANK(TEXT({!$Record.Corporate_Country_Value__c})), NOT(ISBLANK(TEXT({!$Record.Country__c}))))</filterFormula>
+        <object>Contact</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

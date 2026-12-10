@@ -43,6 +43,31 @@ function isPrefixMatch(a, b) {
   return a.length > 0 && b.length > 0 && (a.startsWith(b) || b.startsWith(a));
 }
 
+// Excel template: dropdown validation is applied to rows 2..TEMPLATE_LAST_ROW.
+const TEMPLATE_LAST_ROW = 1001;
+const XLSX_MIME =
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+// 0-based column index -> Excel column letters (0 = A, 25 = Z, 26 = AA).
+function columnLetter(index) {
+  let n = index + 1;
+  let letters = "";
+  while (n > 0) {
+    const rem = (n - 1) % 26;
+    letters = String.fromCharCode(65 + rem) + letters;
+    n = Math.floor((n - 1) / 26);
+  }
+  return letters;
+}
+
+function escapeXmlAttr(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 export default class GenericImport extends LightningElement {
   // Chosen by the thin per-object wrapper (importLeads / importCompetitors) or
   // by a Lightning App Builder property. Defaults to Lead so a bare tab works.
@@ -69,6 +94,13 @@ export default class GenericImport extends LightningElement {
   duplicateModalLoading = false;
   duplicateModalError = "";
   duplicateModalRowNumber = null;
+
+  // Edit-row popup (Lead with option lists only).
+  showEditModal = false;
+  editRowNumber = null;
+  editRowError = "";
+  @track editFields = [];
+  editValues = {};
 
   // From GenericImportController.getImportMetadata — the single source of truth
   // for template headers, header matching, mandatory columns and the duplicate
@@ -200,6 +232,24 @@ export default class GenericImport extends LightningElement {
   get isImportDisabled() {
     return this.isBusy || this.parsedRows.length === 0;
   }
+  // True when the server supplied pick-list options for at least one field.
+  get hasFieldOptions() {
+    return this.templateFields.some(
+      (f) => Array.isArray(f.options) && f.options.length > 0
+    );
+  }
+  // Excel template, row editing and Fix & Retry: Lead with option lists only.
+  get isOptionsModeEnabled() {
+    return this.configKey === "Lead" && this.hasFieldOptions;
+  }
+  get showRetryButton() {
+    return (
+      this.isOptionsModeEnabled && this.importCompleted && this.failureCount > 0
+    );
+  }
+  get editModalHeading() {
+    return `Edit Row ${this.editRowNumber}`;
+  }
 
   // ---------------- drag & drop / file selection ----------------
 
@@ -286,7 +336,9 @@ export default class GenericImport extends LightningElement {
       });
   }
 
-  runPreview() {
+  // carriedActions: optional Map rowNumber -> duplicateAction, kept for rows
+  // that are still duplicates after a re-preview.
+  runPreview(carriedActions) {
     const rows = this.parsedRows.map((r) => this.toApexRow(r));
     return previewRecordsApex({
       configKey: this.configKey,
@@ -294,7 +346,7 @@ export default class GenericImport extends LightningElement {
     })
       .then((summary) => {
         this.results = summary.results || [];
-        this.displayRows = this.buildDisplayRows(this.results);
+        this.displayRows = this.buildDisplayRows(this.results, carriedActions);
       })
       .catch((error) => {
         this.showToast(
@@ -536,11 +588,12 @@ export default class GenericImport extends LightningElement {
       rowsJson: JSON.stringify(rows)
     })
       .then((summary) => {
+        // importCompleted first: buildDisplayRows uses it to hide row Edit.
+        this.importCompleted = true;
         this.results = summary.results || [];
         this.displayRows = this.buildDisplayRows(this.results);
         this.successCount = summary.successCount || 0;
         this.failureCount = summary.failureCount || 0;
-        this.importCompleted = true;
         this.showImportSummaryToast(this.successCount, this.failureCount);
       })
       .catch((error) => {
@@ -668,6 +721,154 @@ export default class GenericImport extends LightningElement {
     this.duplicateModalRowNumber = null;
   }
 
+  // ---------------- edit row / fix & retry (Lead with option lists) ----------------
+
+  optionsForApiName(apiName) {
+    const field = this.templateFields.find(
+      (f) => f.apiName.toLowerCase() === apiName.toLowerCase()
+    );
+    return field && Array.isArray(field.options) ? field.options : [];
+  }
+
+  inputTypeFor(apiName) {
+    const lower = apiName.toLowerCase();
+    if (lower === "email") {
+      return "email";
+    }
+    return /phone|mobile|fax/.test(lower) ? "tel" : "text";
+  }
+
+  buildEditField(col, rawValue) {
+    const value = rawValue || "";
+    const options = this.optionsForApiName(col.key);
+    const field = { key: col.key, label: col.label, value };
+    if (options.length === 0) {
+      return {
+        ...field,
+        isCombobox: false,
+        isInput: true,
+        inputType: this.inputTypeFor(col.key)
+      };
+    }
+    const match = options.find((o) => o.toLowerCase() === value.toLowerCase());
+    const list = [
+      { label: "--None--", value: "" },
+      ...options.map((o) => ({ label: o, value: o }))
+    ];
+    if (value && !match) {
+      // Keep the unrecognised value visible so the user sees what was wrong.
+      list.unshift({ label: `${value} (not in list)`, value });
+    }
+    return {
+      ...field,
+      value: match || value,
+      isCombobox: true,
+      isInput: false,
+      options: list
+    };
+  }
+
+  handleEditRow(event) {
+    const rowNumber = Number(event.currentTarget.dataset.row);
+    const parsedRow = this.parsedRows.find((r) => r.rowNumber === rowNumber);
+    if (!parsedRow) {
+      return;
+    }
+    const displayRow = this.displayRows.find((r) => r.rowNumber === rowNumber);
+    this.editRowNumber = rowNumber;
+    this.editRowError = (displayRow && displayRow.errorMessage) || "";
+    this.editFields = this.resolvedColumns.map((col) =>
+      this.buildEditField(col, parsedRow.cells[col.key])
+    );
+    this.editValues = {};
+    this.editFields.forEach((f) => {
+      this.editValues[f.key] = f.value;
+    });
+    this.showEditModal = true;
+  }
+
+  handleEditFieldChange(event) {
+    this.editValues[event.currentTarget.dataset.key] = event.detail.value;
+  }
+
+  handleCancelEdit() {
+    this.showEditModal = false;
+    this.editRowNumber = null;
+    this.editRowError = "";
+    this.editFields = [];
+    this.editValues = {};
+  }
+
+  handleSaveEdit() {
+    const fieldsValid = [
+      ...this.template.querySelectorAll(".il-edit-field")
+    ].every((el) => el.reportValidity());
+    if (!fieldsValid) {
+      return;
+    }
+    const parsedRow = this.parsedRows.find(
+      (r) => r.rowNumber === this.editRowNumber
+    );
+    const editedRowNumber = this.editRowNumber;
+    if (parsedRow) {
+      Object.keys(this.editValues).forEach((key) => {
+        const value = (this.editValues[key] || "").toString().trim();
+        parsedRow.cells[key] = value;
+        if (value) {
+          parsedRow.otherFields[key] = value;
+        } else {
+          delete parsedRow.otherFields[key];
+        }
+      });
+    }
+    this.handleCancelEdit();
+    // Keep the other rows' duplicate choices; the edited row starts over.
+    const carriedActions = new Map(
+      this.displayRows
+        .filter((r) => r.isDuplicate && r.rowNumber !== editedRowNumber)
+        .map((r) => [r.rowNumber, r.duplicateAction])
+    );
+    this.recheckRows(carriedActions);
+  }
+
+  recheckRows(carriedActions) {
+    this.isBusy = true;
+    this.spinnerText = "Re-checking rows...";
+    return this.runPreview(carriedActions).finally(() => {
+      this.isBusy = false;
+    });
+  }
+
+  handleFixAndRetry() {
+    const failedRowNumbers = new Set(
+      this.displayRows
+        .filter((r) => r.status === "Failed")
+        .map((r) => r.rowNumber)
+    );
+    // Only failed rows go back to the preview, so nothing is created twice.
+    this.parsedRows = this.parsedRows.filter((r) =>
+      failedRowNumbers.has(r.rowNumber)
+    );
+    this.resetResultsKeepingColumns();
+    if (this.parsedRows.length === 0) {
+      return;
+    }
+    this.showToast(
+      "Fix & Retry",
+      `${this.parsedRows.length} failed row(s) are back in the preview. Edit them and click Import again.`,
+      "info"
+    );
+    this.recheckRows();
+  }
+
+  resetResultsKeepingColumns() {
+    this.results = [];
+    this.displayRows = [];
+    this.successCount = 0;
+    this.failureCount = 0;
+    this.importCompleted = false;
+  }
+
   statusClassFor(status) {
     if (status === "Success") {
       return "slds-badge slds-theme_success";
@@ -694,7 +895,7 @@ export default class GenericImport extends LightningElement {
     return 2;
   }
 
-  buildDisplayRows(results) {
+  buildDisplayRows(results, carriedActions) {
     const resultByRow = new Map((results || []).map((r) => [r.rowNumber, r]));
     const rows = this.parsedRows.map((row) => {
       const result = resultByRow.get(row.rowNumber);
@@ -718,7 +919,13 @@ export default class GenericImport extends LightningElement {
           ? `/lightning/r/${this.objectApiName}/${recordId}/view`
           : "",
         isDuplicate,
-        duplicateAction: isDuplicate ? "Discard" : "",
+        canEdit:
+          this.isOptionsModeEnabled &&
+          !this.importCompleted &&
+          (status === "Failed" || isDuplicate),
+        duplicateAction: isDuplicate
+          ? (carriedActions && carriedActions.get(row.rowNumber)) || "Discard"
+          : "",
         actionInputName: `duplicateAction-${row.rowNumber}`,
         cells
       };
@@ -738,6 +945,10 @@ export default class GenericImport extends LightningElement {
       );
       return;
     }
+    if (this.isOptionsModeEnabled) {
+      this.downloadXlsxTemplate(headers);
+      return;
+    }
     this.downloadCsv(
       headers,
       [],
@@ -748,6 +959,119 @@ export default class GenericImport extends LightningElement {
       "Sample import template downloaded.",
       "success"
     );
+  }
+
+  // Lead template: Excel workbook with dropdown (list) validation on the
+  // option fields. Falls back to the plain CSV template on any failure.
+  downloadXlsxTemplate(headers) {
+    this.loadSheetJs()
+      .then(() => {
+        const base64 = this.buildXlsxTemplate(headers);
+        // Data URL download (SheetJS's Salesforce/Locker-safe approach).
+        const link = document.createElement("a");
+        link.href = `data:${XLSX_MIME};base64,${base64}`;
+        link.download = `${this.objectLabel}_Import_Sample_Template.xlsx`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        this.showToast(
+          "Template downloaded",
+          "Sample import template downloaded.",
+          "success"
+        );
+      })
+      .catch((error) => {
+        // eslint-disable-next-line no-console
+        console.error("Excel template error", error);
+        this.downloadCsv(
+          headers,
+          [],
+          `${this.objectLabel}_Import_Sample_Template.csv`
+        );
+        this.showToast(
+          "Excel template unavailable",
+          "A CSV template was downloaded instead (no dropdown lists).",
+          "warning"
+        );
+      });
+  }
+
+  buildXlsxTemplate(headers) {
+    const XLSX = window.XLSX;
+    const optionFields = [];
+    this.templateFields.forEach((f, idx) => {
+      if (Array.isArray(f.options) && f.options.length > 0) {
+        optionFields.push({ colIndex: idx, label: f.label, options: f.options });
+      }
+    });
+    const listRows = [optionFields.map((f) => f.label)];
+    const maxOptions = Math.max(...optionFields.map((f) => f.options.length));
+    for (let r = 0; r < maxOptions; r++) {
+      listRows.push(optionFields.map((f) => f.options[r]));
+    }
+    const dataSheet = XLSX.utils.aoa_to_sheet([headers]);
+    dataSheet["!cols"] = headers.map((h) => ({
+      wch: Math.max(String(h).length + 2, 14)
+    }));
+    const sheetName =
+      `${this.objectLabel}s`.replace(/[\\/?*[\]:]/g, "").slice(0, 31) ||
+      "Sheet1";
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, dataSheet, sheetName);
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(listRows), "Lists");
+    wb.Workbook = { Sheets: [{ Hidden: 0 }, { Hidden: 1 }] };
+    // Binary strings only (no typed arrays / TextDecoder / Blob): those fail
+    // inside Salesforce's Locker / Lightning Web Security sandbox.
+    const out = XLSX.write(wb, { bookType: "xlsx", type: "binary" });
+
+    // SheetJS community edition cannot write data validations: patch them
+    // into sheet1.xml inside the generated zip.
+    const CFB = XLSX.CFB;
+    const zip = CFB.read(out, { type: "binary" });
+    const i = zip.FullPaths.findIndex((p) =>
+      p.endsWith("xl/worksheets/sheet1.xml")
+    );
+    if (i < 0) {
+      throw new Error("sheet1.xml not found in generated workbook");
+    }
+    const entry = zip.FileIndex[i];
+    // Byte string (one char per byte): the inserted markup is ASCII, so any
+    // UTF-8 text already in the sheet passes through unchanged.
+    let xml = "";
+    for (let k = 0; k < entry.content.length; k++) {
+      xml += String.fromCharCode(entry.content[k]);
+    }
+    const validations = optionFields
+      .map((f, listIdx) => {
+        const col = columnLetter(f.colIndex);
+        const listCol = columnLetter(listIdx);
+        return (
+          '<dataValidation type="list" allowBlank="1" showErrorMessage="1" ' +
+          'errorStyle="stop" errorTitle="Invalid value" ' +
+          `error="${escapeXmlAttr("Please pick a value from the list.")}" ` +
+          'showInputMessage="0" ' +
+          `sqref="${col}2:${col}${TEMPLATE_LAST_ROW}">` +
+          `<formula1>Lists!$${listCol}$2:$${listCol}$${f.options.length + 1}</formula1>` +
+          "</dataValidation>"
+        );
+      })
+      .join("");
+    const block = `<dataValidations count="${optionFields.length}">${validations}</dataValidations>`;
+    let patched;
+    if (xml.includes("</sheetData>")) {
+      patched = xml.replace("</sheetData>", () => `</sheetData>${block}`);
+    } else if (xml.includes("<sheetData/>")) {
+      patched = xml.replace("<sheetData/>", () => `<sheetData/>${block}`);
+    } else {
+      throw new Error("sheetData element not found in sheet1.xml");
+    }
+    const bytes = [];
+    for (let k = 0; k < patched.length; k++) {
+      bytes.push(patched.charCodeAt(k) & 0xff);
+    }
+    entry.content = bytes;
+    entry.size = bytes.length;
+    return CFB.write(zip, { fileType: "zip", type: "base64" });
   }
 
   // For Lead, "Download Import Results" should surface only the rows that need

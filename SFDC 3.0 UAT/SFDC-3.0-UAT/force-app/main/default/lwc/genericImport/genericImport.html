@@ -105,6 +105,14 @@
         <div class="il-results-header">
           <h2 class="slds-text-heading_small">{resultsHeading}</h2>
           <div class="il-results-header-buttons">
+            <template if:true={showRetryButton}>
+              <lightning-button
+                label="Fix &amp; Retry Failed Rows"
+                icon-name="utility:retry"
+                onclick={handleFixAndRetry}
+              >
+              </lightning-button>
+            </template>
             <lightning-button
               variant="brand"
               label="Download Import Results"
@@ -181,6 +189,17 @@
                         onchange={handleDuplicateActionChange}
                       >
                       </lightning-radio-group>
+                    </template>
+                    <template if:true={row.canEdit}>
+                      <lightning-button
+                        variant="base"
+                        label="Edit"
+                        title="Edit this row"
+                        data-row={row.rowNumber}
+                        onclick={handleEditRow}
+                        class="il-edit-button"
+                      >
+                      </lightning-button>
                     </template>
                   </td>
                 </tr>
@@ -271,6 +290,97 @@
             <lightning-button
               label="Close"
               onclick={handleCloseDuplicateModal}
+            ></lightning-button>
+          </footer>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Edit row popup (Lead with option lists) -->
+    <template if:true={showEditModal}>
+      <section
+        role="dialog"
+        tabindex="-1"
+        aria-modal="true"
+        aria-labelledby="il-edit-modal-heading"
+        class="slds-modal slds-fade-in-open slds-modal_medium il-duplicate-modal il-edit-modal"
+      >
+        <div class="slds-modal__container">
+          <header class="slds-modal__header il-modal-header">
+            <button
+              class="slds-button slds-button_icon slds-button_icon-small slds-modal__close il-modal-close"
+              title="Close"
+              onclick={handleCancelEdit}
+            >
+              <lightning-icon
+                icon-name="utility:close"
+                size="small"
+                alternative-text="Close"
+                class="il-modal-close-icon"
+              ></lightning-icon>
+              <span class="slds-assistive-text">Close</span>
+            </button>
+            <h2
+              id="il-edit-modal-heading"
+              class="slds-text-heading_medium slds-hyphenate"
+            >
+              {editModalHeading}
+            </h2>
+          </header>
+          <div
+            class="slds-modal__content slds-p-around_medium il-duplicate-modal-content"
+          >
+            <template if:true={editRowError}>
+              <p
+                class="slds-text-color_error slds-m-bottom_small"
+                role="alert"
+              >
+                {editRowError}
+              </p>
+            </template>
+            <div class="slds-grid slds-wrap">
+              <template for:each={editFields} for:item="f">
+                <div
+                  key={f.key}
+                  class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-horizontal_x-small"
+                >
+                  <template if:true={f.isCombobox}>
+                    <lightning-combobox
+                      class="il-edit-field"
+                      name={f.key}
+                      label={f.label}
+                      data-key={f.key}
+                      value={f.value}
+                      options={f.options}
+                      onchange={handleEditFieldChange}
+                    ></lightning-combobox>
+                  </template>
+                  <template if:true={f.isInput}>
+                    <lightning-input
+                      class="il-edit-field"
+                      name={f.key}
+                      label={f.label}
+                      data-key={f.key}
+                      type={f.inputType}
+                      value={f.value}
+                      onchange={handleEditFieldChange}
+                    ></lightning-input>
+                  </template>
+                </div>
+              </template>
+            </div>
+          </div>
+          <footer class="slds-modal__footer">
+            <lightning-button
+              label="Cancel"
+              onclick={handleCancelEdit}
+              class="slds-m-right_x-small"
+            ></lightning-button>
+            <lightning-button
+              variant="brand"
+              label="Save"
+              onclick={handleSaveEdit}
             ></lightning-button>
           </footer>
         </div>
